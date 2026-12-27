@@ -559,8 +559,13 @@ def bulb_step(M, c, f):
             tubes(wood, path, 0.0018, 0.0007, lin("#efe4cb"), lin("#cdb893"), 4)
         up = move(month, (12.4, 0.05), (14.0, 1)) if month > 11.2 else 0
         if up > 0.02:
-            path = stalk(p + [0, 0, size * 1.1], 0, np.pi / 2, up * (0.172 - size * 2.3), 0, 5)
-            tubes(leaf, path, size * 0.25, size * 0.15, lin("#f2eed2"), lin("#a9c46a"), 10)
+            path = stalk(p + [0, -0.008, size * 1.0], 0, np.pi / 2, up * (0.176 - size * 2.2), 0, 7)  # in front of the rough cut, so that it stays whole
+            over = move(month, (13.5, 0), (14.1, 1))
+            if over > 0.02:  # up over the edge to the leaves
+                u = np.linspace(0.25, 1, 4)[None, :, None] * over
+                path = np.concatenate([path, path[:, -1:] + u * [0, 0.043, 0] + np.sin(u * np.pi / 2) * [0, 0, 0.024]], 1)
+            tubes(leaf, path, size * 0.27, size * 0.19, lin("#f2eed2"), lin("#a9c46a"), 10)
+            balls(leaf, path[:, -1], np.tile([size * 0.19, size * 0.19, size * 0.5], (5, 1)), lin("#a9c46a"), lin("#a9c46a"), a=10, b=8)  # a pointed tip
     if month > 13:
         plants.tulip(leaf, bloom, t, ROW)
     if f < 92:
