@@ -1,5 +1,6 @@
 """The gardener: an own small figure of overlapping rounded shapes that Blender melts into one body per piece of clothing.
 Hands wear gloves. The figure faces the viewer (-y); all lengths are metres of a 1.70 m adult."""
+import bpy
 import numpy as np
 import man
 from mesh import *
@@ -93,7 +94,7 @@ def gardener(pelvis, neck, hands, knees, feet, look, twist=0.0):
     side = unit(np.array([np.cos(twist), np.sin(twist), 0.0])); side = unit(side - (side @ up) * up)
     front = np.cross(up, side) * -1  # towards the viewer
     front = front if front[1] < 0 else -front
-    parts = {k: Bag() for k in ("shirt", "trousers", "apron", "glove", "skin", "hat", "band", "sole", "collar")}
+    parts = {k: Bag() for k in ("shirt", "trousers", "apron", "glove", "skin", "hat", "band", "sole", "collar", "strap")}
     white = np.ones(3)
     s = parts["shirt"]
     L = np.linalg.norm(N - P)
@@ -124,20 +125,30 @@ def gardener(pelvis, neck, hands, knees, feet, look, twist=0.0):
     g = 14
     u = np.linspace(0, 1, 26)
     lap = (np.asarray(knees[0], float) + np.asarray(knees[1], float)) / 2
-    top, mid, low = P + up * L * 0.74 + front * 0.120, P + up * L * 0.18 + front * 0.128, lap + np.array([0, -0.02, 0.075])
-    q = [top, P + up * L * 0.45 + front * 0.126, mid, (mid + low) / 2 + np.array([0, -0.01, 0.03]), low, low + np.array([0, -0.05, -0.07])]
+    top, mid, low = P + up * L * 0.74 + front * 0.120, P + up * L * 0.18 + front * 0.128, lap + np.array([0, -0.075, 0.085])
+    q = [top, P + up * L * 0.45 + front * 0.126, mid, (mid + low) / 2 + np.array([0, -0.01, 0.04]), low, low + np.array([0, -0.035, -0.095])]
     q = np.array(q); s_ = np.linspace(0, len(q) - 1, 40); line = np.stack([np.interp(s_, np.arange(len(q)), q[:, j]) for j in range(3)], -1)
     for _ in range(6):
         line[1:-1] = (line[:-2] + line[2:] + 2 * line[1:-1]) / 4
-    wide = np.interp(s_, [0, 1, 1.4, 2, 5], [0.085, 0.12, 0.165, 0.185, 0.20])
+    wide = np.interp(s_, [0, 1, 1.4, 2, 5], [0.085, 0.12, 0.165, 0.195, 0.225])
     v = np.linspace(-1, 1, 21)
     nrm = unit(np.cross(np.gradient(line, axis=0), side)); nrm = nrm * np.where(nrm @ front < 0, -1, 1)[:, None]
-    for off in (0.0, 0.006):
-        pts = line[:, None] + side * (wide[:, None] * v)[..., None] + nrm[:, None] * (off - 0.055 * np.abs(v) ** 2.2 + 0.006 * np.sin(v * 9 + s_[:, None]) * np.clip(s_[:, None] / 0.8, 0, 1))[..., None]
-        parts["apron"].grid(pts[None], white)
+    for _ in range(14):  # the cloth bends softly where he sits
+        nrm[1:-1] = unit(nrm[:-2] + nrm[2:] + 2 * nrm[1:-1])
+    hang = np.clip((s_ - 1.6) / 1.8, 0, 1)[:, None]  # below, the cloth hangs over the knees and does not turn with his chest
+    across = unit(side * (1 - hang) + np.array([1.0, 0, 0]) * hang)
+    pts = line[:, None] + across[:, None] * (wide[:, None] * v)[..., None] + nrm[:, None] * (0.004 - (0.055 - 0.030 * hang) * np.abs(v) ** 2.2 + 0.006 * np.sin(v * 9 + s_[:, None]) * np.clip(s_[:, None] / 0.8, 0, 1))[..., None]
+    parts["apron"].grid(pts[None], white)
+    # Two straps run from the bib over the shoulders and cross on his back; they lie on the shirt (see place).
     for sg in (-1, 1):
-        a = top + side * sg * 0.070 - up * 0.035 - front * 0.030
-        loft(parts["apron"], [a, top + side * sg * 0.072 + up * 0.004 - front * 0.024, N - up * 0.075 + side * sg * 0.088 + front * 0.080, N - up * 0.012 + side * sg * 0.090 - front * 0.02, N - up * 0.10 + side * sg * 0.05 - front * 0.135], [0.0145] * 5, white, 12, 0.18, side)
+        o = N + side * sg * 0.112 - up * 0.066 - front * 0.012
+        over = [o + front * 0.076 * np.cos(q) + up * 0.076 * np.sin(q) for q in np.radians([25, 55, 90, 125, 155])]
+        way = [top + side * sg * 0.068 - up * 0.030 - front * 0.016, top + side * sg * 0.074 + up * 0.004 - front * 0.014, *over, P + up * L * 0.62 + side * sg * 0.035 - front * 0.165, P + up * L * 0.36 - side * sg * 0.055 - front * 0.160]
+        way = np.array(way); s_ = np.linspace(0, len(way) - 1, 90); line = np.stack([np.interp(s_, np.arange(len(way)), way[:, j]) for j in range(3)], -1)
+        for _ in range(12):
+            line[1:-1] = (line[:-2] + line[2:] + 2 * line[1:-1]) / 4
+        t = unit(np.gradient(line, axis=0)); across = unit(side - (t @ side)[:, None] * t)
+        parts["strap"].grid((line[:, None] + across[:, None] * np.linspace(-0.0155, 0.0155, 7)[None, :, None])[None], white)
     # Head under a straw hat: the head itself is a finished object, here is only where it sits.
     f = unit(np.asarray(look, float)); hs = unit(np.cross(f, [0, 0, 1.0])); hu = np.cross(hs, f)
     if hu[2] < 0: hu, hs = -hu, -hs
@@ -165,9 +176,9 @@ CLOTH = dict(shirt=("#dfe4e0", 0.9), trousers=("#4a5a6e", 0.92), apron=("#5d7a52
 
 def materials(base):
     M = {}
-    for name in ("shirt", "trousers", "apron", "glove", "skin", "hat", "band", "sole", "collar"):
-        c, rough = CLOTH.get("shirt" if name == "collar" else name, ("#ffffff", 0.85))
-        m = base("person-" + name, rough, 0, 0.14 if name in ("shirt", "trousers", "apron", "hat", "band", "collar") else 0.08, 700, snow=0, spec=0.25, sheen=0.25 if name in ("shirt", "apron", "collar") else 0)
+    for name in ("shirt", "trousers", "apron", "glove", "skin", "hat", "band", "sole", "collar", "strap"):
+        c, rough = CLOTH.get(dict(collar="shirt", strap="apron").get(name, name), ("#ffffff", 0.85))
+        m = base("person-" + name, rough, 0, 0.14 if name in ("shirt", "trousers", "apron", "hat", "band", "collar", "strap") else 0.08, 700, snow=0, spec=0.25, sheen=0.25 if name in ("shirt", "apron", "collar", "strap") else 0)
         if name not in ("hat", "band"):  # melting drops the colours of the points
             col = next(n for n in m.node_tree.nodes if n.type == "ATTRIBUTE")
             rgb = m.node_tree.nodes.new("ShaderNodeRGB"); rgb.outputs[0].default_value = (*lin(c), 1)
@@ -182,6 +193,8 @@ def materials(base):
 
 VOXEL = dict(shirt=0.0055, trousers=0.010, glove=0.0035, skin=0.005, sole=0.008)
 
+LIES = dict(strap=[("shirt", 0.0035)], apron=[("shirt", 0.006), ("trousers", 0.013)])  # cloth that rests on other cloth
+
 
 def place(put, M, parts, offset=(0, 0, 0)):
     R, O, B, base = parts.pop("head")
@@ -191,7 +204,14 @@ def place(put, M, parts, offset=(0, 0, 0)):
         if True:
             ob = put("person-" + name, bag, M[name])
             ob.location = offset
-            if name == "collar" and not ob.modifiers:
+            if name in LIES and not ob.modifiers:
+                for step in (*LIES[name], None, *LIES[name]):
+                    if step is None:
+                        e = ob.modifiers.new("even", "SMOOTH"); e.factor, e.iterations = 0.5, 4
+                        continue
+                    w = ob.modifiers.new("lie", "SHRINKWRAP"); w.wrap_method, w.wrap_mode = "NEAREST_SURFACEPOINT", "OUTSIDE"
+                    w.target, w.offset = bpy.data.objects["person-" + step[0]], step[1]
+            if name in ("collar", "strap", "apron") and not ob.modifiers.get("cloth"):
                 w = ob.modifiers.new("cloth", "SOLIDIFY"); w.thickness, w.offset = 0.0024, 0
                 e = ob.modifiers.new("fine", "SUBSURF"); e.levels = e.render_levels = 1
             if name in VOXEL and not ob.modifiers:

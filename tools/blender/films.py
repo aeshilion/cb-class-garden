@@ -305,7 +305,7 @@ def path(f, *keys):
 
 
 DOWN = (0.0, -0.45, -1.0)
-KNEE = [(-0.155, -0.20, 0.285), (0.155, -0.20, 0.285)]
+KNEE = [(-0.150, -0.285, 0.335), (0.150, -0.285, 0.335)]  # on the apron, above the knees
 
 
 def person(put, G, left, right, upright=0.0, look=None):
@@ -492,7 +492,8 @@ def plant_step(M, c, f):
     FLOOR = (0, -0.25, -1.0)
     s0, lo, le, mu = P["dig"], P["loosen"], P["level"], P["mulch"]
     lean = A([-0.27, -0.52, base + 0.036])
-    left = path(f, (0, rim(-1), DOWN, IN(-1), 0.35), (34, rim(-1), DOWN, IN(-1), 0.35), (58, lean, FW(-1), FLOOR, 0.1), (lo - 58, lean, FW(-1), FLOOR, 0.1), (lo - 44, rim(-1), DOWN, IN(-1), 0.35),
+    behind, over = here + A([0.0, 0.18, 0.10]), A([-0.32, -0.36, base + 0.24])  # around the bucket, not through it
+    left = path(f, (0, rim(-1), DOWN, IN(-1), 0.35), (34, rim(-1), DOWN, IN(-1), 0.35), (43, behind, DOWN, IN(-1), 0.2), (50, over, FW(-1), FLOOR, 0.1), (60, lean, FW(-1), FLOOR, 0.1), (lo - 62, lean, FW(-1), FLOOR, 0.1), (lo - 56, over, FW(-1), FLOOR, 0.1), (lo - 50, behind, DOWN, IN(-1), 0.2), (lo - 44, rim(-1), DOWN, IN(-1), 0.35),
                 (lo + 6, rim(-1), FW(-1), IN(-1), 0.35), (lo + 14, here + A([-0.040, 0.03, 0.045]), FW(-1), IN(-1), 0.75), (lo + 32, here + A([-0.040, 0.03, 0.045]), FW(-1), IN(-1), 0.75), (lo + 40, ball_(-1), FW(-1), IN(-1), 0.35),
                 (le + 36, ball_(-1), FW(-1), IN(-1), 0.35), (le + 45, cane(-0.20), FW(-1), FLOOR, 0.75), (le + 94, cane(-0.20), FW(-1), FLOOR, 0.75), (F + 20, shove(-1, 6), FW(-1), (0.8, -0.2, -0.5), 0.3), (F + 58, shove(-1, 6), FW(-1), (0.8, -0.2, -0.5), 0.3),
                 (F + 68, flat(-1), FW(-1), FLOOR, 0.1), (F + 108, flat(-1), FW(-1), FLOOR, 0.1), (F + 120, KNEE[0], (0.1, -1, -0.45), FLOOR, 0.2), (mu - 10, KNEE[0], (0.1, -1, -0.45), FLOOR, 0.2),
