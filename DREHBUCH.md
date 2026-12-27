@@ -13,4 +13,4 @@
 
 **Ton:** Die Filme haben keine Stimme. Sprechtexte für später liegen in `speech/` (Filme) und neben jeder Folie als `.md`.
 
-**Mensch im Bild:** Das Video in Modul 2 zeigt einen echten Gärtner. In unseren eigenen Filmen arbeiten nur die Werkzeuge.
+**Mensch im Bild:** Das Video in Modul 2 zeigt einen echten Gärtner. Der Gärtner im Pflanzfilm (Modul 5) ist erfunden und mit KI gemacht. Bei Hecke und Zwiebeln arbeiten nur die Werkzeuge.
