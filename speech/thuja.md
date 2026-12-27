@@ -32,4 +32,4 @@ Fill the hole, tread it down, and let it settle for a few weeks. Then top it up.
 
 ## 00:31 to 00:37 Room for a border
 
-Loosen the soil, mix in compost. There. Room for a border.
+Dig out the others the same way. There. Room for a border.

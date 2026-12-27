@@ -14,6 +14,10 @@ h1 { font: 700 2.35rem/1 ui-serif, "New York", Georgia, serif; letter-spacing: -
 .year .says, .relay .says { display: flex; flex-direction: row-reverse; align-items: baseline; gap: .8rem; text-align: right; }
 .year .says p { margin: 0; }
 .year .says > * { white-space: nowrap; }
+.phone .year .says { flex-direction: column; align-items: flex-end; gap: 0; }
+/* there the line reaches down to the flowers, so it brings its own light */
+.phone .year .says p { --glow: #E4E8DF; text-shadow: 0 0 10px var(--glow), 0 0 10px var(--glow), 0 0 18px var(--glow), 0 0 26px var(--glow), 0 0 36px var(--glow); }
+.phone .below .says p { --glow: var(--soil); }
 .relay h1 { max-width: 760px; font-size: 1.6rem; }
 button, .go { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .go { display: inline-flex; align-items: center; justify-content: center; min-height: 128px; padding: 0 1.5rem; background: var(--leaf); color: #fff; font-weight: 650; text-decoration: none; }
@@ -84,7 +88,7 @@ button, .go { font: inherit; color: inherit; background: none; border: 0; paddin
 .film.up .says, .film.up .big { top: 34px; bottom: auto; left: auto; right: 44px; color: var(--ink); text-align: right; }
 .film.up .says h1, .film.up .big { max-width: 480px; }
 .phone .film.up .says, .phone .film.up .big { right: 32px; }
-.phone .film.up .big { font-size: 1.4rem; }
+.phone .film.up .says h1, .phone .film.up .big { max-width: 520px; font-size: 1.4rem; }
 .film .says, .film .big { z-index: 2; }
 .tap { position: absolute; inset: 0; width: 100%; height: 646px; }
 .big { position: absolute; left: 44px; bottom: 108px; pointer-events: none; }

@@ -58,7 +58,7 @@ function year() {
     raf = requestAnimationFrame(step);
   }
 
-  const alive = (p, m) => { const x = ((m % 12) + 12) % 12; return x >= p.seen[0] && x <= p.seen[1]; };
+  const alive = (p, m) => { const x = ((m % 12) + 12) % 12; return [x, x + 12].some((y) => y >= p.seen[0] && y <= p.seen[1]); };
   function name(x, y) {
     let best = null, near = root.classList.contains('phone') ? 230 : 130;
     for (const p of plants) if (alive(p, t)) for (const s of p.spots) {

@@ -258,7 +258,7 @@ def nasturtium(leaf, bloom, t):
     wig = noise(np.stack([row * 3.1, reach * 5 + 0 * row, 0 * row], -1), 7) * 0.10 * np.minimum(1, reach * 4)
     x = root[:, :1] + (goal[:, :1] - root[:, :1]) * reach + wig
     y = root[:, 1:] + (goal[:, 1:] - root[:, 1:]) * reach
-    share = float(curve(t, (3, 0), (5.6, 0.62), (6.5, 1), (12, 1)))
+    share = float(curve(t, (3, 0), (5.6, 0.62), (6.5, 1), (10.2, 1), (10.45, 0)))  # it comes down with the gypsophila
     z = _over(x, np.maximum(y, FRONT), share) + 0.018
     past = np.clip(FRONT + 0.02 - y, 0, None)  # over the front edge it hangs down
     z = z - past * 1.0

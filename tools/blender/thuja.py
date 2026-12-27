@@ -13,6 +13,7 @@ Y0 = FRONT + 0.27
 TALL, LEVER, PLATE = 1.62, 0.86, 0.27
 # Chapter starts in pictures; tools/build.mjs reads the same numbers from data/films.json.
 CUT = dict(look=0, strip=48, trench=204, roots=324, rock=420, out=528, fill=624, rest=708, end=756)
+SAWN = (0, 9, 18, 27, 36, 45, 55, 67, 79)  # when the saw comes to each root
 
 
 def bough(rng, length):
@@ -285,7 +286,7 @@ def step(M, c, f):
     if s[MID]["trench"] > 0.05 and s[MID]["fill"] < 0.6:
         b = Bag()
         for j in range(n):
-            cut = f > C["roots"] + 8 + j * 9
+            cut = f > C["roots"] + SAWN[j] + 6
             r0, r1 = PLATE - 0.03, PLATE + 0.20
             for lo, hi in (((r0, r1),) if not cut else ((PLATE + 0.075, r1),)):
                 rr = np.linspace(lo, hi, 8)
@@ -305,8 +306,8 @@ def step(M, c, f):
         ang = move(g / 17, *[(j + (0.0 if j == 0 else -0.25), a) for j, a in enumerate(spot)], (6.6, spot[-1]))
         raise_ = move(k, (0, 1), (0.36, 0), (0.5, 0), (1, 1))
         away = move(g, (-10, 1), (0, 0), (102, 0), (112, 1))
-        r = PLATE + 0.055
-        p = np.array([r * np.cos(ang), Y0 + r * np.sin(ang), base0 - 0.15 * move(g, (0, 0.2), (100, 1)) + 0.02 + 0.8 * away])
+        r = PLATE + 0.055 + 0.15 * raise_  # lifted clear of the trunk
+        p = np.array([r * np.cos(ang), Y0 + r * np.sin(ang), base0 - 0.15 * move(g, (0, 0.2), (100, 1)) + 0.02 + 0.10 * raise_ + 0.8 * away])
         rot = turn("z", ang + np.pi / 2 + np.pi) @ turn("x", 0.55 - 1.15 * raise_)
         st, wd = c["mattock"]
         piv = np.array([0, 0.23, 0.8])
@@ -317,12 +318,13 @@ def step(M, c, f):
             q = q + p + [0, 0, 0.01] + np.outer(rng.uniform(0.3, 1, 46), [0, 0, 0.42]) * (h * (1 - h) * 2.2)
             balls(soil, q, rng.uniform(0.006, 0.017, 46), vary(rng, lin("#4d3828"), 46, 0.04, 0.2), a=4, b=7, rough=0.45)
     g = f - C["roots"]
-    if -8 < g < 94:
-        ang = move(g, *[(j * 9 + 2, a) for j, a in enumerate(az)], (100, az[-1]))
-        away = move(g, (-8, 1), (0, 0), (82, 0), (94, 1))
+    if -8 < g < 95:
+        ang = move(g, *[(SAWN[j] + k, a) for j, a in enumerate(az) for k in (0, 6)])
+        hop = max(np.sin(np.pi * np.clip((g - a - 6) / (b - a - 6), 0, 1)) for a, b in zip(SAWN, SAWN[1:]))  # lifted from root to root
+        away = move(g, (-8, 1), (0, 0), (85, 0), (95, 1))
         slide = 0.07 * np.sin(g * 2.1)
-        p = np.array([(PLATE + 0.055) * np.cos(ang), Y0 + (PLATE + 0.055) * np.sin(ang), base0 - 0.035 + 0.7 * away])
-        rot = turn("z", ang + np.pi / 2) @ turn("y", -0.30)
+        p = np.array([(PLATE + 0.055) * np.cos(ang), Y0 + (PLATE + 0.055) * np.sin(ang), base0 - 0.035 + 0.09 * hop + 0.7 * away])
+        rot = turn("z", ang + np.pi / 2) @ turn("y", 0.26)
         st, gr = c["saw"]
         off = rot @ np.array([-0.17 + slide, 0, 0.012])
         carry(steel, st, p + off, rot); carry(red, gr, p + off, rot)

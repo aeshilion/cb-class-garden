@@ -59,7 +59,7 @@
             "Snowdrop"
           ],
           "correctIndex": 2,
-          "explanation": "It flowers in February, when the other plants are still below ground."
+          "explanation": "It flowers in February, when most other plants are still below ground."
         },
         {
           "questionText": "The border looks empty in January. What happened?",
@@ -204,7 +204,7 @@
               "text": "Poppies!"
             }
           ],
-          "speech": "Snowdrops first, then tulips. Both grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.\n\nThen come the big orange poppies. After flowering their leaves die back and leave a gap. Remember that gap for the summer.\n\nLook, don't taste: all three are harmful if eaten. Wear gloves when you handle the bulbs. Tulips can irritate the skin."
+          "speech": "Snowdrops first, then tulips. Both grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.\n\nThen come the big red poppies. After flowering their leaves die back and leave a gap. Remember that gap for the summer.\n\nLook, don't taste: all three are harmful if eaten. Wear gloves when you handle the bulbs. Tulips can irritate the skin."
         }
       ],
       "page": [
@@ -490,7 +490,7 @@
           "id": "bulbs",
           "kind": "film",
           "film": "bulbs",
-          "title": "Bury some tulips",
+          "title": "Bury tulips",
           "poster": "assets/bulbs.jpg",
           "sources": [
             {

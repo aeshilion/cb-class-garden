@@ -327,9 +327,9 @@ def plant_prepare(M, scene, after=False):
     scene.look(bpy.context.scene.camera, (0.80, -4.75, 1.02), (0.02, -0.36, 0.318), 51)
     soil = Soil(0.17, 2200)
     rng = np.random.default_rng(41)
-    n = 260
-    r, a = 0.115 + 0.15 * np.sqrt(rng.random(n)), rng.uniform(0, TAU, n)
-    chips = dict(xy=np.stack([HOLE[0] + r * np.cos(a), HOLE[1] + r * np.sin(a)], -1), land=rng.uniform(0, 1, n), az=rng.uniform(0, TAU, n), size=rng.uniform(0.016, 0.034, n), tone=vary(rng, lin("#8a5a34"), n, 0.05, 0.22), tilt=rng.normal(0, 0.35, n))
+    n = 1500  # a closed layer with a free ring round the stems
+    r, a = np.sqrt(rng.uniform(0.12 ** 2, 0.31 ** 2, n)), rng.uniform(0, TAU, n)
+    chips = dict(xy=np.stack([HOLE[0] + r * np.cos(a), HOLE[1] + r * np.sin(a)], -1), land=rng.uniform(0, 1, n), az=rng.uniform(0, TAU, n), size=rng.uniform(0.016, 0.034, n), tone=vary(rng, lin("#8a5a34"), n, 0.05, 0.22), tilt=rng.normal(0, 0.35, n), rise=0.008 + 0.045 * np.clip(np.minimum(r - 0.11, 0.32 - r) / 0.05, 0, 1))
     keep = (chips["xy"][:, 1] > FRONT + 0.012) & (np.hypot(*(chips["xy"] - POT).T) > 0.13)
     chips = {k: v[keep] for k, v in chips.items()}
     return dict(scene=scene, soil=soil, pot=pot(), can=can(), trowel=trowel(), chips=chips, after=after, G=None if after else gardener.materials(scene.material))
@@ -355,7 +355,7 @@ def plant_step(M, c, f):
     y = move(f, (P["loosen"] - 26, by), (P["loosen"] + 6, CROWN[1]))
     z = move(f, (0, floor + 0.42), (28, floor + 0.215), (P["loosen"] - 44, floor + 0.215), (P["loosen"] - 22, floor + 0.44), (P["loosen"] + 8, base + 0.27), (P["loosen"] + 20, base + 0.35), (P["loosen"] + 32, base + 0.35), (P["loosen"] + 42, base + 0.27), (P["level"] + 6, base + 0.27), (P["level"] + 36, base + 0.004))
     grow = move(f, (P["wait"], 1), (P["end"] - 24, 1.6))
-    bl = move(f, (P["wait"] + 4, 0.55), (P["wait"] + 36, 0.05), (P["end"] - 40, 0.1), (P["end"] - 12, 1))
+    bl = move(f, (P["wait"] + 4, 0.55), (P["end"] - 24, 1))
     leaf, bloom = Bag(), Bag()
     a, b = daisy(grow, bl)
     for src, dst in ((a, leaf), (b, bloom)):
@@ -439,8 +439,8 @@ def plant_step(M, c, f):
         away = move(g, (-3, 1), (12, 0), (66, 0), (82, 1))
         tilt = move(g, (6, 0), (20, 0.62), (58, 0.62), (68, 0))
         body, mouth, d = c["can"]
-        rot = turn("y", -tilt)
-        cp = np.array([0.44, HOLE[1] - 0.01, base + 0.44]) * (1 - away) + np.array([*CAN, high(CAN)]) * away + np.array([0, 0, 0.12 * np.sin(np.pi * away)])
+        rot = turn("z", 0.80 * (1 - away)) @ turn("y", -tilt)  # from behind, past the pot, to the foot of the plant
+        cp = np.array([HOLE[0] + 0.40, HOLE[1] + 0.41, base + 0.17]) * (1 - away) + np.array([*CAN, high(CAN)]) * away + np.array([0, 0, 0.12 * np.sin(np.pi * away)])
         carry(paint, body, cp, rot)
         bow = cp + rot @ np.array([0.080, 0, 0.196])
         if 16 < g < 64:
@@ -464,7 +464,7 @@ def plant_step(M, c, f):
         k = np.clip((g - t0) / 8, 0, 1)
         ok = k > 0
         if ok.any():
-            q = np.stack([m["xy"][:, 0], m["xy"][:, 1], c["soil"].height(m["xy"][:, 0], m["xy"][:, 1], depth, heap) + 0.012 + 0.014 * m["land"] + 0.20 * (1 - k ** 2)], -1)
+            q = np.stack([m["xy"][:, 0], m["xy"][:, 1], c["soil"].height(m["xy"][:, 0], m["xy"][:, 1], depth, heap) + 0.010 + m["rise"] * m["land"] + 0.20 * (1 - k ** 2)], -1)
             age = move(f, (P["wait"], 0), (P["end"], 0.35))
             blades(wood, q[ok], (m["az"] + 5 * (1 - k))[ok], (m["tilt"] * (1 + 4 * (1 - k)))[ok], m["size"][ok] * 1.5, m["size"][ok] * 0.75, 0.25, prof=strap, c0=mix(m["tone"], lin("#5d4a38"), age)[ok], nu=3, nv=1, roll=m["tilt"][ok])
     for name, bag, mat in (("leaf", leaf, "leaf"), ("bloom", bloom, "bloom"), ("wood", wood, "wood"), ("clay", clay, "clay"), ("steel", steel, "steel"), ("paint", paint, "paint"), ("waterline", water, "water"), ("drops", drops, "drop"), ("loose", crumbs, "soil")):

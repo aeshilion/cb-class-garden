@@ -18,7 +18,9 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 const unit = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
 const ahead = unit(sub(target, eye)), right = unit(cross(ahead, [0, 0, 1])), above = cross(right, ahead);
 const project = (p) => { const d = sub(p, eye), z = dot(d, ahead), k = lens / sensor * 1280 / z; return [Math.round(640 + dot(d, right) * k), Math.round(360 - dot(d, above) * k)]; };
-const inPicture = plants.map(({ name, note, seen, spots }) => ({ name, note, seen, spots: spots.map(project) }));
+const FRONT = -0.75; // the cut face, where the bulbs show
+const inPicture = plants.flatMap(({ name, note, seen, spots, bulbs, deep }) => [{ name, note, seen, spots: spots.map(project) },
+  ...(bulbs ? [{ name: `${name} bulb`, note, seen: [0, 12], spots: bulbs.map((x) => project([x, FRONT, -deep])) }] : [])]);
 
 const PER_MONTH = 2; // seconds of film
 const page = (kind, title, data, body, cls = '') => `<!doctype html>

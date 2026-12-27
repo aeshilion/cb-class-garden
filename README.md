@@ -34,3 +34,5 @@ Rendering takes a few hours. `render.sh` runs one Blender at a time and keeps fi
 ## Credits
 
 The gardener is invented and shows no real person. His head uses the MakeHuman base mesh and shape files and the skin "Middleage Slavic Male" by jartur69 from the MakeHuman community, all CC0 (public domain). Everything else was built for this class.
+
+The gardener in the planting film is invented too. Its pictures were made with AI from the 3D model of this class.

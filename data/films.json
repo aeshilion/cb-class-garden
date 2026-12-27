@@ -12,7 +12,7 @@
       {"at": 420, "word": "Rock it", "text": "Push the tall trunk back and forth. It is your lever. Where it still holds, there is one more root.", "speech": "Now you know why the trunk is still tall. It is your lever. Rock it. If it still holds, there is one more root."},
       {"at": 528, "word": "Out it comes", "text": "The flat plate of roots tips over in one piece. It is heavy: work in pairs and stand to the side.", "speech": "And over it goes. The whole plate of roots, in one piece. It is heavy, so do this in pairs."},
       {"at": 624, "word": "Fill and wait", "text": "Fill the hole with soil and tread it down. Let it settle for some weeks, then top it up.", "speech": "Fill the hole, tread it down, and let it settle for a few weeks. Then top it up."},
-      {"at": 744, "word": "Room for a border", "text": "Loosen the soil and mix in compost. Now there is space for something new.", "speech": "Loosen the soil, mix in compost. There. Room for a border."}
+      {"at": 744, "word": "Room for a border", "text": "Dig out the others the same way. Now there is space for something new.", "speech": "Dig out the others the same way. There. Room for a border."}
     ],
     "seconds": 37
   },
@@ -34,7 +34,7 @@
   },
   "bulbs": {
     "title": "Plant tulip bulbs",
-    "head": "Bury some tulips",
+    "head": "Bury tulips",
     "file": "modules/05-autumn/instructions/bulbs.mp4",
     "chapters": [
       {"at": 0, "word": "Dig deep", "text": "The hole is two to three times as deep as the bulb is tall. Wear gloves: tulip bulbs can irritate the skin.", "speech": "Tulips go in deep. Two to three times as deep as the bulb is tall."},
