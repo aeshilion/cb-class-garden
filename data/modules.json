@@ -828,22 +828,22 @@
           "list": [
             {
               "name": "The flower on the roof",
-              "image": null,
-              "alt": "Old picture of irises",
+              "image": "assets/story-roof.jpg",
+              "alt": "Old Japanese print: pink and white irises with long leaves",
               "twist": "It helps to hold the roof.",
               "text": "In Japan and in Normandy, irises grew on top of straw roofs. Their roots hold the top together."
             },
             {
               "name": "The iris festival",
-              "image": null,
-              "alt": "Old picture of a Japanese roof edge with long leaves, for the festival in May",
+              "image": "assets/story-festival.jpg",
+              "alt": "Old Japanese painting: green leaves hang from the edge of a straw roof",
               "twist": "The plant isn't an iris.",
               "text": "For a festival in May, people in Japan hung long leaves from the roof and put them in the bath, against bad luck. Many call them iris. They are sweet flag."
             },
             {
               "name": "The lily of France",
-              "image": null,
-              "alt": "Old picture of a French king in a robe with golden lilies",
+              "image": "assets/story-lily.jpg",
+              "alt": "Old painting of the French king Louis XV as a boy, golden lilies all over his blue robe",
               "twist": "It looks more like an iris.",
               "text": "King Clovis is said to have received it from heaven, around the year 500. That story turned up about 850 years later."
             },
@@ -855,6 +855,18 @@
             }
           ],
           "sources": [
+            {
+              "title": "Picture 1: Katsushika Hokusai, White and Purple Irises (detail), Cleveland Museum of Art, CC0",
+              "url": "https://www.clevelandart.org/art/1943.6"
+            },
+            {
+              "title": "Picture 2: Kikuchi Yōsai, Eaves Decorated with Irises for the Tango Festival, 1867 (detail), The Metropolitan Museum of Art, public domain",
+              "url": "https://www.metmuseum.org/art/collection/search/55295"
+            },
+            {
+              "title": "Picture 3: After Hyacinthe Rigaud, Louis XV as a Child, around 1716–24 (detail), The Metropolitan Museum of Art, public domain",
+              "url": "https://www.metmuseum.org/art/collection/search/437464"
+            },
             {
               "title": "Edward S. Morse: Japanese Homes and Their Surroundings (1886)",
               "url": "https://www.gutenberg.org/cache/epub/52868/pg52868-images.html"
