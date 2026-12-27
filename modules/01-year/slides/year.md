@@ -1,4 +1,4 @@
-# One border. Four seasons.
+# Four seasons
 
 This is one border, a bed of plants in front of a wall. Drag the picture and a whole year goes by. Tap a plant to learn its name.
 

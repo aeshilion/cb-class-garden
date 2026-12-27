@@ -66,7 +66,7 @@ ${says(f.head)}
 <div class="steps">${f.chapters.map((c) => `<button type="button" aria-label="${esc(c.word)}"></button>`).join('')}</div>`, s.words === 'up' ? 'film up' : ''); },
   walk: (s) => page('walk', s.title, { seconds: s.seconds, moments: s.moments },
     `${video('shared/walk.mp4', s.poster)}
-${says(s.moments[0].text)}
+${says(s.title)}
 ${slider('Walk along the border', 100)}
 <div class="track" aria-hidden="true"><i></i></div>`),
   frost: (s) => page('frost', s.title, {},
