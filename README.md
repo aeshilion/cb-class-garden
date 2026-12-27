@@ -15,6 +15,7 @@ A class for the Class Builder: one garden border through a whole year. The class
 node tools/build.mjs
 tools/render.sh /path/for/pictures
 tools/films.sh /path/for/pictures
+python3 tools/cover.py /path/for/pictures/year assets/cover.jpg
 ```
 
 Rendering takes a few hours. `render.sh` runs one Blender at a time and keeps finished pictures.
