@@ -1,5 +1,7 @@
 # Spring
 
-Snowdrops first, then tulips, then the big orange poppies. Each one uses its moment and leaves.
+Snowdrops first, then tulips. Both grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.
 
-Watch the tulips. They were planted last autumn, and they are gone before summer starts.
+Then come the big orange poppies. After flowering their leaves die back and leave a gap. Remember that gap for the summer.
+
+Look, don't taste: snowdrops and tulips are harmful if eaten, Oriental Poppies are poisonous. Tulips can also irritate the skin.
