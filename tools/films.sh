@@ -11,7 +11,8 @@ seekable="-g 6 -keyint_min 6 -sc_threshold 0 -bf 0"  # dragging jumps to any pic
 poster() { ffmpeg -nostdin -v error -y -i "$in/$1.png" -vf scale=1280:720:flags=lanczos -q:v 3 -update 1 "assets/$2.jpg"; }
 for set in iris:0407:0000 bloom:0143:0143 depth:0095:0000; do
   IFS=: read -r name last still <<< "$set"
-  [ -f "$in/$name/$last.png" ] && poster "$name/$still" "$name" && ffmpeg -nostdin -v error -y -framerate 24 -i "$in/$name/%04d.png" -vf "scale=1920:1080:flags=lanczos,hqdn3d=1:1:2:2" $x264 -crf 23 $seekable "shared/$name.mp4"
+  if [ -f "$in/$name/$last.png" ]; then poster "$name/$still" "$name" && ffmpeg -nostdin -v error -y -framerate 24 -i "$in/$name/%04d.png" -vf "scale=1920:1080:flags=lanczos,hqdn3d=1:1:2:2" $x264 -crf 23 $seekable "shared/$name.mp4"
+  elif [ -d "$in/$name" ]; then echo "$name skipped: no picture $last.png"; fi
 done
 hd="scale=1920:1080:flags=lanczos,format=yuv420p"
 work() { ffmpeg -nostdin -v error -y -framerate 24 -i "$in/$1/%04d.png" $silence -vf "$hd" $x264 -crf 22 -g 24 -c:a aac -b:a 32k -shortest "$2"; }

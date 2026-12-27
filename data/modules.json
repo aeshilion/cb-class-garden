@@ -850,7 +850,7 @@
             {
               "name": "And the scent of violets?",
               "last": true,
-              "twist": "It comes from an iris.",
+              "twist": "It can come from an iris.",
               "text": "Its dried rhizome smells of violets, but only after years in storage. You find it in expensive perfume."
             }
           ],
@@ -862,6 +862,10 @@
             {
               "title": "Japanese Wiki Corpus: Thatch",
               "url": "https://www.japanesewiki.com/building/Thatch.html"
+            },
+            {
+              "title": "My French Country Home: French irises on rooftops",
+              "url": "https://sharonsantoni.com/2013/05/french-irises-on-rooftops/"
             },
             {
               "title": "Techno-Science: Chaumière (in French)",
