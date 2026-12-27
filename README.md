@@ -16,8 +16,10 @@ A class for the Class Builder: one garden border through a whole year. The class
 node tools/build.mjs
 tools/render.sh /path/for/pictures
 tools/films.sh /path/for/pictures
+tools/blender/run.sh scene.py --out /path/for/pictures/card --months 0.58,3.75,7.75,9.17 --size 1600x1200
 python3 tools/cover.py /path/for/pictures/card assets/card.webp 1600 1200 0.25 0.5 0.75
-python3 tools/cover.py /path/for/pictures/banner assets/banner.webp 1920 1080 0.25 0.5 0.75
+tools/blender/run.sh scene.py --out /path/for/pictures/banner --months 0.58,3.75,7.75,9.17 --size 1920x1080 --eye 1.75,-8.6,2.55 --target 0.03,0.05,0.21 --lens 36
+python3 tools/cover.py /path/for/pictures/banner assets/banner.webp 1920 1080 0.366 0.5 0.642
 ```
 
 Rendering takes a few hours. `render.sh` runs one Blender at a time and keeps finished pictures.
