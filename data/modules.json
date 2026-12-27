@@ -98,26 +98,7 @@
               "url": "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/arbor-vitae/"
             }
           ],
-          "speech": "Before the border there was an old hedge of thuja, a plant that stays green all year. It comes out by hand. Its roots grow wide and flat, so you dig a ring around the trunk. The trick is the tall trunk: it is your lever.\n\nLook for birds' nests first. In the UK the main nesting season runs from early March to early August. Other countries have their own rules, so check yours. Check that no cables or pipes run where you dig.\n\nWear strong shoes, thick gloves and eye protection. Thuja is poisonous if eaten, also for animals, and its sap can irritate skin and eyes. Tall hedge, or a house close by? Ask someone who does this for a living."
-        },
-        {
-          "id": "gardener",
-          "kind": "real",
-          "title": "Now for real",
-          "text": "The same job in a real garden.",
-          "poster": "assets/thuja-out.jpg",
-          "yt": "tSgfvSwTFaM",
-          "film": "Thuja entfernen mit Wurzel, alles von Hand",
-          "by": "Garten-mit-Rendite",
-          "start": 558,
-          "end": 842,
-          "sources": [
-            {
-              "title": "Film by Garten-mit-Rendite on YouTube: Thuja entfernen mit Wurzel, alles von Hand",
-              "url": "https://www.youtube.com/watch?v=tSgfvSwTFaM"
-            }
-          ],
-          "speech": "A gardener does the same job in his own garden. The film is in German, but you will follow it: dig around, cut the roots, rock the trunk, and over it goes. He works alone, but a second pair of hands makes it safer.\n\nThe film comes from YouTube, which may show ads."
+          "speech": "Before the border there was an old hedge of thuja, a plant that stays green all year. It comes out by hand. Its roots grow wide and flat, so you dig a ring around the trunk. The trick is the tall trunk: it is your lever.\n\nLook for birds' nests first. In the UK the main nesting season runs from early March to early August. Other countries have their own rules, so check yours. Check that no cables or pipes run where you dig.\n\nWear strong shoes, thick gloves and eye protection. Thuja is poisonous if eaten, also for animals, and its sap can irritate skin and eyes. Tall hedge, or a house close by? Ask someone who does this for a living. A second pair of hands makes the job safer."
         }
       ],
       "instructions": [

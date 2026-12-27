@@ -74,20 +74,10 @@
               "url": "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/arbor-vitae/"
             }
           ]
-        },
-        {
-          "file": "modules/02-room/slides/gardener.html",
-          "sources": [
-            {
-              "title": "Film by Garten-mit-Rendite on YouTube: Thuja entfernen mit Wurzel, alles von Hand",
-              "url": "https://www.youtube.com/watch?v=tSgfvSwTFaM"
-            }
-          ]
         }
       ],
       "narration": [
-        "modules/02-room/slides/hedge.md",
-        "modules/02-room/slides/gardener.md"
+        "modules/02-room/slides/hedge.md"
       ],
       "instructions": [
         {
