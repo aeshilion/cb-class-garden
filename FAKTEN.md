@@ -41,7 +41,7 @@ Monate nach „Wood and Garden“: Tulpen letzte Aprilwoche (S. 55), Mohn im Mai
 4. Giftig für Mensch und Tier, Saft reizt Haut und Augen: [BfR, Arbor vitae](https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/arbor-vitae/).
 5. Flache, breite Wurzeln: Fachseiten für Hecken (Heckenmeister, Bosch DIY), keine amtliche Quelle.
 6. Kabel und Leitungen, zu zweit arbeiten: allgemeine Vorsicht, ohne Quelle.
-7. Vorbild für die Arbeitsschritte und das eingebettete Video: „Thuja entfernen mit Wurzel, alles von Hand“, Garten-mit-Rendite, [YouTube](https://www.youtube.com/watch?v=tSgfvSwTFaM). Nichts davon ist kopiert.
+7. Vorbild für die Arbeitsschritte und das eingebettete Video: „Thuja entfernen mit Wurzel, alles von Hand“, Garten-mit-Rendite, [YouTube](https://www.youtube.com/watch?v=tSgfvSwTFaM). Nichts davon ist kopiert. **Vor einem Verkauf der Klasse:** Zustimmung des Kanals einholen oder das Video herausnehmen.
 
 ## 4 Pflanzen, Zwiebeln, Winter
 
