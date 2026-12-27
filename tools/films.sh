@@ -1,10 +1,10 @@
 #!/bin/bash
-# Pictures to films: tools/films.sh PICTURES (folders year, walk, thuja, plant, bulbs)
+# Pictures to films: tools/films.sh PICTURES (folders year, walk, thuja, plant, bulbs; the hedge film needs year/0307.png)
 in=$1; cd "$(dirname "$0")/.." || exit 1
 x264="-c:v libx264 -preset slow -pix_fmt yuv420p -movflags +faststart"
 silence="-f lavfi -i anullsrc=r=48000:cl=stereo"
 seekable="-g 6 -keyint_min 6 -sc_threshold 0 -bf 0"  # dragging jumps to any picture
-[ -d "$in/year" ] && ffmpeg -nostdin -v error -y -framerate 24 -i "$in/year/%04d.png" -vf hqdn3d=1:1:2:2 $x264 -crf 26 $seekable shared/year.mp4
+[ -f "$in/year/0000.png" ] && ffmpeg -nostdin -v error -y -framerate 24 -i "$in/year/%04d.png" -vf hqdn3d=1:1:2:2 $x264 -crf 26 $seekable shared/year.mp4
 [ -d "$in/walk" ] && ffmpeg -nostdin -v error -y -framerate 24 -i "$in/walk/%04d.png" -vf hqdn3d=1:1:2:2 $x264 -crf 24 $seekable shared/walk.mp4
 hd="scale=1920:1080:flags=lanczos,format=yuv420p"
 work() { ffmpeg -nostdin -v error -y -framerate 24 -i "$in/$1/%04d.png" $silence -vf "$hd" $x264 -crf 22 -g 24 -c:a aac -b:a 32k -shortest "$2"; }
