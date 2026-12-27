@@ -321,7 +321,7 @@
             {
               "name": "Everlasting Pea",
               "month": 7.1,
-              "text": "The pea climbs up what is left of them.",
+              "text": "The pea climbs the old stems.",
               "at": [
                 -1.5,
                 0.25,
@@ -334,7 +334,7 @@
             },
             {
               "name": "Clematis",
-              "month": 7.9,
+              "month": 8.05,
               "text": "Last comes the clematis.",
               "at": [
                 -1.5,
@@ -451,6 +451,10 @@
             {
               "title": "Iowa State University: How to plant perennials",
               "url": "https://yardandgarden.extension.iastate.edu/how-to/how-plant-perennials"
+            },
+            {
+              "title": "BBC Gardeners' World: How to plant outdoors",
+              "url": "https://www.gardenersworld.com/how-to/grow-plants/how-to-plant-outdoors/"
             }
           ],
           "speech": "Autumn is a good time to plant. The soil is still warm, and there is usually enough rain. This is a young Michaelmas Daisy.\n\nThe most important step is the quiet one: the plant goes in as deep as it sat in its pot.",

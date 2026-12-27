@@ -45,7 +45,7 @@ Monate nach „Wood and Garden“: Tulpen letzte Aprilwoche (S. 55), Mohn im Mai
 
 ## 4 Pflanzen, Zwiebeln, Winter
 
-1. Topf wässern, Loch so tief wie der Topf, Wurzeln lockern, gleiche Höhe wie im Topf, andrücken, gießen: [RHS, Planting perennials](https://www.rhs.org.uk/advice/profile?pid=867), [Iowa State University](https://yardandgarden.extension.iastate.edu/how-to/how-plant-perennials).
+1. Topf vorher in Wasser stellen ([Gardeners' World, How to plant outdoors](https://www.gardenersworld.com/how-to/grow-plants/how-to-plant-outdoors/)), Loch so tief wie der Topf, Wurzeln lockern, gleiche Höhe wie im Topf, andrücken, gießen, auch wenn Regen kommt: [RHS, Planting perennials](https://www.rhs.org.uk/advice/profile?pid=867), [Iowa State University](https://yardandgarden.extension.iastate.edu/how-to/how-plant-perennials).
 2. Mulch 5 bis 7 cm, etwa 10 cm Abstand zu den Stängeln: [RHS, Planting perennials](https://www.rhs.org.uk/advice/profile?pid=867).
 3. Tulpenzwiebeln im Herbst, zwei- bis dreimal so tief wie die Zwiebel hoch ist, Spitze nach oben, mindestens zwei Zwiebelbreiten Abstand: [RHS, How to grow tulips](https://www.rhs.org.uk/plants/tulip/growing-guide), [RHS, Bulbs growing guide](https://www.rhs.org.uk/plants/types/bulbs/growing-guide).
 4. Dahlien nach dem ersten Frost zurückschneiden, ausgraben, trocknen, frostfrei lagern: [RHS, How to grow dahlias](https://www.rhs.org.uk/plants/dahlia/growing-guide).
