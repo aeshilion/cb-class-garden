@@ -72,7 +72,11 @@ function year() {
     tag.firstChild.textContent = p.name; tag.lastChild.textContent = p.note; tag.lastChild.hidden = !p.note;
     tag.hidden = false;
     const w = tag.offsetWidth, h = tag.offsetHeight, left = clamp(sx - w / 2, 16, 1264 - w);
-    tag.style.left = `${left}px`; tag.style.top = `${clamp(sy - h - 46, 8, 640)}px`;
+    const over = clamp(sy - h - 46, 8, 640), box = stage.getBoundingClientRect();
+    // where the month stands, the label hangs below the flower instead
+    const hides = [head, line].some((el) => { const r = el.getBoundingClientRect(); return r.width && left < (r.right - box.left) / scale + 12 && left + w > (r.left - box.left) / scale - 12 && over < (r.bottom - box.top) / scale + 8; });
+    tag.classList.toggle('under', hides);
+    tag.style.left = `${left}px`; tag.style.top = `${hides ? sy + 46 : over}px`;
     tag.style.setProperty('--foot', `${clamp(sx - left, 12, w - 12)}px`);
   }
 

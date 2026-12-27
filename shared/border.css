@@ -37,6 +37,7 @@ button, .go { font: inherit; color: inherit; background: none; border: 0; paddin
 .name span { font-size: .8rem; }
 .phone .name { max-width: 1000px; }
 .name::after { content: ""; position: absolute; left: var(--foot, 50%); top: 100%; width: 6px; height: 46px; margin-left: -3px; background: var(--soil); }
+.name.under::after { top: auto; bottom: 100%; }
 .below video { transform: scale(1.62); transform-origin: 50% 88%; }
 
 /* the walk: the words stand on the dark soil */
