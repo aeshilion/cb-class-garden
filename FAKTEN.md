@@ -49,7 +49,7 @@ Monate nach „Wood and Garden“: Tulpen letzte Aprilwoche (S. 55), Mohn im Mai
 2. Mulch 5 bis 7 cm, etwa 10 cm Abstand zu den Stängeln: [RHS, Planting perennials](https://www.rhs.org.uk/advice/profile?pid=867).
 3. Tulpenzwiebeln im Herbst, zwei- bis dreimal so tief wie die Zwiebel hoch ist, Spitze nach oben, mindestens zwei Zwiebelbreiten Abstand: [RHS, How to grow tulips](https://www.rhs.org.uk/plants/tulip/growing-guide), [RHS, Bulbs growing guide](https://www.rhs.org.uk/plants/types/bulbs/growing-guide).
 4. Dahlien nach dem ersten Frost zurückschneiden, ausgraben, trocknen, frostfrei lagern: [RHS, How to grow dahlias](https://www.rhs.org.uk/plants/dahlia/growing-guide).
-5. Alte Stängel als Unterschlupf für Insekten, Samenstände als Futter für Vögel: [RHS, Cutting back perennials](https://www.rhs.org.uk/advice/profile?pid=362), [RHS, Winter gardens](https://www.rhs.org.uk/garden-inspiration/plants-we-love/hylotelephium-your-winter-gardens-wildlife-wonder-plant).
+5. Alte Stängel als Unterschlupf für Insekten, Samenstände als Futter für Vögel: [RHS, Cutting back perennials](https://www.rhs.org.uk/advice/profile?pid=362), [RHS, Winter gardens](https://www.rhs.org.uk/garden-inspiration/plants-we-love/hylotelephium-your-winter-gardens-wildlife-wonder-plant). Im ersten Frühling wenige oder keine Blüten: [American Iris Society](https://irises.org/growing-bearded-iris/).
 
 ## 5 Die Schwertlilie (Modul 7)
 
