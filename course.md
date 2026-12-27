@@ -4,4 +4,4 @@ For everyone who looks at a garden and wonders what is going on. No garden neede
 
 Some of the plants are harmful if eaten. The class tells you which ones we know of. Look, don't taste any of them.
 
-The best tricks come from Gertrude Jekyll's book [Colour in the Flower Garden](https://www.gutenberg.org/ebooks/50764) (1908). One film is by [Garten-mit-Rendite](https://www.youtube.com/watch?v=tSgfvSwTFaM), embedded from YouTube, which may show ads. This class is not affiliated with them.
+The best tricks come from Gertrude Jekyll's book [Colour in the Flower Garden](https://www.gutenberg.org/ebooks/50764) (1908). This class is not affiliated with her estate or publisher.

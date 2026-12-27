@@ -51,15 +51,13 @@ button, .go { font: inherit; color: inherit; background: none; border: 0; paddin
 .phone .walk .says { bottom: 48px; }
 
 /* where the picture is busy, the words get a dark ground */
-.film::after, .below::before, .real::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+.film::after, .below::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
 .film::after { bottom: 0; background: linear-gradient(transparent, rgb(30 19 11 / .86) 62%); }
-.below::before, .real::before { top: 0; height: 230px; z-index: 1; background: linear-gradient(rgb(30 19 11 / .86) 45%, transparent); }
-.real::before { height: 100%; background: linear-gradient(90deg, rgb(30 19 11 / .88) 30%, transparent 75%); }
-.below .says, .real .says, .real .go, .film .says, .film .steps { z-index: 2; }
-.below .says, .real .says, .film .says, .film .big { color: #fff; }
+.below::before { top: 0; height: 230px; z-index: 1; background: linear-gradient(rgb(30 19 11 / .86) 45%, transparent); }
+.below .says, .film .says, .film .steps { z-index: 2; }
+.below .says, .film .says, .film .big { color: #fff; }
 .film .says { top: auto; bottom: 108px; }
 .film .says h1 { font-size: 1.75rem; }
-.real .credit, .real .screen { z-index: 3; }
 .phone .film .says { top: auto; bottom: 130px; }
 
 /* the relay */
@@ -100,13 +98,6 @@ button, .go { font: inherit; color: inherit; background: none; border: 0; paddin
 .bar::after { content: "↔"; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 1.6rem; font-weight: 700; }
 .side { position: absolute; bottom: 40px; color: #fff; font-weight: 700; padding: .1rem .5rem .18rem; background: var(--soil); pointer-events: none; }
 
-/* a real gardener */
-.screen { position: absolute; inset: 0; background: #000; }
-.screen iframe { position: absolute; left: 0; top: 0; border: 0; width: calc(100% / 2.6); height: calc(100% / 2.6); transform: scale(2.6); transform-origin: 0 0; }
-.phone .screen iframe { width: 25%; height: 25%; transform: scale(4); }
-.credit { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 44px 22px; background: var(--soil); color: #fff; font-size: .82rem; }
-.credit a { color: inherit; }
-.phone .credit { padding: 10px 32px 14px; font-size: .62rem; }
 /* the iris: beside the flower the words keep to the free right side */
 .flower .says { left: auto; right: 44px; width: 500px; text-align: right; }
 .flower h1 { font-size: 1.4rem; }

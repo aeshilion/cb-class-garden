@@ -91,13 +91,7 @@ ${s.list.map((x) => { const picture = (alt) => (x.image ? `<img src="../../../${
 ${says(s.title)}
 <div class="bar"></div>
 <p class="side" style="left:44px">Evening</p><p class="side" style="right:44px">Morning</p>
-${slider('Slide between evening and morning', 100)}`).replace('class="frost"', 'class="frost" style="--x:50%"'),
-  real: (s) => page('real', s.title, { id: s.yt, title: s.film, start: s.start, end: s.end },
-    `<img class="still" src="../../../${s.poster}" alt="">
-${says(s.title, s.text)}
-<button class="go" type="button" style="position:absolute;left:44px;top:272px">Play</button>
-<p class="credit">Film: <a href="https://www.youtube.com/watch?v=${s.yt}" target="_blank" rel="noopener">${esc(s.film)}</a> by ${esc(s.by)}, on YouTube, in German.</p>
-<div class="screen" hidden></div>`)
+${slider('Slide between evening and morning', 100)}`).replace('class="frost"', 'class="frost" style="--x:50%"')
 };
 
 const clock = (t) => { const ms = Math.round(t * 1000); return `${String(Math.floor(ms / 3600000)).padStart(2, '0')}:${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}.${String(ms % 1000).padStart(3, '0')}`; };

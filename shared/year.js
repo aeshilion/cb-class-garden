@@ -192,20 +192,6 @@ function frost() {
   if (!calm) whenSeen(() => { const began = performance.now() + 900; const step = (now) => { const k = clamp((now - began) / 2600, 0, 1); show(96 - 46 * (k * k * (3 - 2 * k))); if (k < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); });
 }
 
-// ---------- a real gardener, from YouTube, only after a tap ----------
-function real() {
-  $('.go').addEventListener('click', () => {
-    const frame = document.createElement('iframe');
-    frame.title = data.title;
-    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = `https://www.youtube-nocookie.com/embed/${data.id}?playsinline=1&rel=0&autoplay=1&start=${data.start}&end=${data.end}`;
-    $('.screen').hidden = false;
-    $('.screen').append(frame);
-  });
-}
-
 // ---------- one flower: turn it, look into its tunnel, send a bee ----------
 function flower() {
   const video = $('video'), seek = seeker(video), drag = $('.drag'), head = $('h1'), line = $('.says p'), buttons = $$('.steps button');
@@ -329,4 +315,4 @@ function stories() {
   addEventListener('keydown', (e) => { const card = $('.card.open'); if (e.key === 'Escape' && card) turn(card, false); });
 }
 
-({ year, relay, film, walk, frost, real, flower, scrub, stories })[stage.dataset.kind]();
+({ year, relay, film, walk, frost, flower, scrub, stories })[stage.dataset.kind]();
