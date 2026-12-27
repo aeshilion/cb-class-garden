@@ -14,6 +14,11 @@
     {
       "id": "01-year",
       "title": "A whole year in your hand",
+      "topics": [
+        {"id": "what-a-border-is", "title": "What a border is"},
+        {"id": "eleven-plants-that-take-turns", "title": "Eleven plants that take turns"},
+        {"id": "what-waits-below-ground", "title": "What waits below ground"}
+      ],
       "slides": [
         {
           "id": "year",
@@ -70,6 +75,11 @@
     {
       "id": "02-room",
       "title": "Make room",
+      "topics": [
+        {"id": "check-for-nests-first", "title": "Check for nests first"},
+        {"id": "dig-out-an-old-hedge-by-hand", "title": "Dig out an old hedge by hand"},
+        {"id": "the-trunk-as-a-lever", "title": "The trunk as a lever"}
+      ],
       "slides": [
         {
           "id": "hedge",
@@ -156,6 +166,11 @@
     {
       "id": "03-spring",
       "title": "Spring: who gets up first?",
+      "topics": [
+        {"id": "snowdrops-and-tulips", "title": "Snowdrops and tulips"},
+        {"id": "a-bulb-is-a-packed-lunch", "title": "A bulb is a packed lunch"},
+        {"id": "the-poppy-leaves-a-gap", "title": "The poppy leaves a gap"}
+      ],
       "slides": [
         {
           "id": "spring",
@@ -234,6 +249,11 @@
     {
       "id": "04-summer",
       "title": "Summer: the relay",
+      "topics": [
+        {"id": "one-gap-three-plants", "title": "One gap, three plants"},
+        {"id": "old-stems-as-a-ladder", "title": "Old stems as a ladder"},
+        {"id": "from-cool-colours-to-hot", "title": "From cool colours to hot"}
+      ],
       "slides": [
         {
           "id": "relay",
@@ -426,6 +446,11 @@
     {
       "id": "05-autumn",
       "title": "Autumn: one cold night",
+      "topics": [
+        {"id": "what-the-first-frost-does", "title": "What the first frost does"},
+        {"id": "plant-a-michaelmas-daisy", "title": "Plant a Michaelmas Daisy"},
+        {"id": "bury-tulip-bulbs", "title": "Bury tulip bulbs"}
+      ],
       "slides": [
         {
           "id": "frost",
@@ -534,6 +559,11 @@
     {
       "id": "06-winter",
       "title": "Winter: look below",
+      "topics": [
+        {"id": "shoots-under-the-snow", "title": "Shoots under the snow"},
+        {"id": "why-old-stems-stay", "title": "Why old stems stay"},
+        {"id": "your-own-year-in-photos", "title": "Your own year in photos"}
+      ],
       "slides": [
         {
           "id": "below",

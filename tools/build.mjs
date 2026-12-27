@@ -100,7 +100,7 @@ const map = modules.list.map((m, i) => {
   }
   write(`${dir}/quiz.json`, JSON.stringify(m.quiz.map((q) => ({ kind: 'Final', ...q })), null, 2) + '\n');
   write(`${dir}/README.md`, `${m.page.join('\n\n')}\n`);
-  return { number: i + 1, id: m.id, title: m.title, knowledge: `${dir}/README.md`,
+  return { number: i + 1, id: m.id, title: m.title, knowledge: `${dir}/README.md`, topics: m.topics,
     slides: m.slides.map((s) => (s.sources ? { file: `${dir}/slides/${s.id}.html`, sources: s.sources } : `${dir}/slides/${s.id}.html`)),
     narration: m.slides.map((s) => `${dir}/slides/${s.id}.md`),
     ...(m.instructions ? { instructions: m.instructions.map((id) => ({ title: films[id].title, video: films[id].file, index: films[id].file.replace('.mp4', '.vtt') })) } : {}),
