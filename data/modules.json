@@ -951,14 +951,14 @@
           "explanation": "A small lip wipes the old pollen off. New pollen comes after that, deeper in."
         },
         {
-          "questionText": "Why did people let irises grow on top of straw roofs?",
+          "questionText": "What do irises do for a straw roof when they grow on top of it?",
           "options": [
-            "The flowers keep the birds away",
-            "The leaves lead the rain down",
-            "The roots hold the top together"
+            "Their flowers keep the birds away",
+            "Their leaves lead the rain down",
+            "Their roots hold the top together"
           ],
           "correctIndex": 2,
-          "explanation": "That worked in Japan and in Normandy."
+          "explanation": "You could see such roofs in Japan and in Normandy."
         }
       ]
     }
