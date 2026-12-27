@@ -112,7 +112,7 @@ def gardener(pelvis, neck, hands, knees, feet, look, twist=0.0):
         cuff = el + (w - el) * 0.34
         loft(s, [el, cuff], [0.044, 0.045], white, 16, folds=0.05)
         loft(s, [cuff - (w - el) * 0.09, cuff + (w - el) * 0.02], [0.0485, 0.0495], white, 16)
-        loft(parts["skin"], [el, (el + w) / 2, w], [0.036, 0.036, 0.026], white, 14)
+        loft(parts["skin"], [el, (el + w) / 2, w + unit(el - w) * 0.052], [0.036, 0.036, 0.028], white, 14)  # ends inside the cuff
         glove(parts["glove"], w, h["along"], h["palm"], h.get("grip", 0.3), sg, white, h.get("spread", 0.3), el)
         hip = P + side * sg * 0.088
         kn, ft = np.asarray(knees[i], float), np.asarray(feet[i], float)
