@@ -188,14 +188,14 @@
               "text": "Poppies!"
             }
           ],
-          "speech": "Snowdrops first, then tulips. Both grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.\n\nThen come the big orange poppies. After flowering their leaves die back and leave a gap. Remember that gap for the summer.\n\nLook, don't taste: snowdrops and tulips are harmful if eaten, Oriental Poppies are poisonous. Tulips can also irritate the skin."
+          "speech": "Snowdrops first, then tulips. Both grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.\n\nThen come the big orange poppies. After flowering their leaves die back and leave a gap. Remember that gap for the summer.\n\nLook, don't taste: snowdrops and tulips are harmful if eaten, Oriental Poppies are poisonous. Wear gloves when you handle the bulbs. Tulips can irritate the skin."
         }
       ],
       "page": [
         "# Spring: who gets up first?",
         "Snowdrops and tulips grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.",
         "The Oriental Poppy is the loud one. It flowers when spring turns into summer, then its leaves die back and leave a hole. Remember that hole. Summer is about filling it.",
-        "**Look, don't taste:** snowdrops and tulips are harmful if eaten, Oriental Poppies are poisonous. Tulips can also irritate the skin.",
+        "**Look, don't taste:** snowdrops and tulips are harmful if eaten, Oriental Poppies are poisonous. Wear gloves when you handle the bulbs. Tulips can irritate the skin.",
         "Sources: [RHS, Snowdrop](https://www.rhs.org.uk/plants/7568/galanthus-nivalis/details), [RHS, How to grow tulips](https://www.rhs.org.uk/plants/tulip/growing-guide), [RHS, Oriental Poppy](https://www.rhs.org.uk/plants/12234/papaver-orientale/details), [NC State University, Oriental Poppy](https://plants.ces.ncsu.edu/plants/papaver-orientale/)"
       ],
       "quiz": [
@@ -320,7 +320,7 @@
             },
             {
               "name": "Everlasting Pea",
-              "month": 7.2,
+              "month": 7.1,
               "text": "The pea climbs up what is left of them.",
               "at": [
                 -1.5,
@@ -334,7 +334,7 @@
             },
             {
               "name": "Clematis",
-              "month": 8.3,
+              "month": 7.9,
               "text": "Last comes the clematis.",
               "at": [
                 -1.5,
@@ -347,7 +347,7 @@
               ]
             }
           ],
-          "speech": "The Delphinium has finished. Cut its stems shorter and leave them standing, and a white Everlasting Pea can climb them. When the pea is over, a Clematis is led across.\n\nThis one takes patience. The climbers need several years before they are big enough.\n\nLook, don't taste: Delphinium is poisonous, and Clematis is harmful if eaten and can irritate the skin. Don't eat the pods or seeds of the pea."
+          "speech": "The Delphinium has finished. Cut its stems shorter and leave them standing, and a white Everlasting Pea can climb them. When the pea is over, a Clematis is led across.\n\nThis one takes patience. The climbers need several years before they are big enough.\n\nLook, don't taste: Delphinium is poisonous, and Clematis is harmful if eaten. Both can irritate the skin. Don't eat the pods or seeds of the pea."
         },
         {
           "id": "walk",
@@ -379,15 +379,15 @@
               "text": "And cool again."
             }
           ],
-          "speech": "Take a slow walk along the border. In this film the walk takes three months, from June to September.\n\nIt starts with cool blue. Then the colours warm up to orange and red. At the far end it turns cool again, with purple Michaelmas Daisies. Gertrude Jekyll planned her long border in this order."
+          "speech": "Take a slow walk along the border. In this film the walk takes three months, from June to September.\n\nIt starts with cool blue. Then the colours warm up to orange and red. At the far end it turns cool again, in our border with purple Michaelmas Daisies. Gertrude Jekyll put the colours of her long border in this order."
         }
       ],
       "page": [
         "# Summer: the relay",
         "A plant rarely flowers all summer. So Gertrude Jekyll planted teams. One plant fades and the next one grows over it.",
-        "**Middle of the border:** Oriental Poppy, then Baby's Breath, then Nasturtium.\n\n**Left side:** Delphinium, then white Everlasting Pea, then Clematis.",
+        "**In the middle of our border:** Oriental Poppy, then Baby's Breath, then Nasturtium.\n\n**On its left side:** Delphinium, then white Everlasting Pea, then Clematis.",
         "She also sorted the colours. Cool ones at both ends, the strongest reds and oranges in the middle.",
-        "**Look, don't taste:** Oriental Poppy and Delphinium are poisonous. Baby's Breath and Clematis are harmful if eaten and can irritate the skin. Don't eat the pods or seeds of the pea. Nasturtium can irritate the skin.",
+        "**Look, don't taste:** Oriental Poppy and Delphinium are poisonous. Baby's Breath and Clematis are harmful if eaten. Don't eat the pods or seeds of the pea. Delphinium, Baby's Breath, Clematis and Nasturtium can irritate the skin.",
         "Sources: Gertrude Jekyll, [Colour in the Flower Garden](https://www.gutenberg.org/ebooks/50764), 1908, chapter VI. Hazards: see the plant pages of the [RHS](https://www.rhs.org.uk/plants) and [NC State University](https://plants.ces.ncsu.edu/)"
       ],
       "quiz": [
@@ -447,6 +447,10 @@
             {
               "title": "Royal Horticultural Society: Planting perennials",
               "url": "https://www.rhs.org.uk/advice/profile?pid=867"
+            },
+            {
+              "title": "Iowa State University: How to plant perennials",
+              "url": "https://yardandgarden.extension.iastate.edu/how-to/how-plant-perennials"
             }
           ],
           "speech": "Autumn is a good time to plant. The soil is still warm, and there is usually enough rain. This is a young Michaelmas Daisy.\n\nThe most important step is the quiet one: the plant goes in as deep as it sat in its pot.",
