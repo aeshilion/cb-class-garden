@@ -1,15 +1,16 @@
 """The gardener: an own small figure of overlapping rounded shapes that Blender melts into one body per piece of clothing.
 Hands wear gloves. The figure faces the viewer (-y); all lengths are metres of a 1.70 m adult."""
 import numpy as np
+import man
 from mesh import *
 
 UPPER, FORE, THIGH, SHIN = 0.285, 0.255, 0.43, 0.42
 
 
-def loft(bag, pts, radii, col, m=16, flat=1.0, side=None, ends=True):
-    """A closed rounded shape along a line; flat squeezes it across side."""
+def loft(bag, pts, radii, col, m=16, flat=1.0, side=None, ends=True, folds=0.0):
+    """A closed rounded shape along a line; flat squeezes it across side, folds lays cloth in creases around it."""
     p, r = np.asarray(pts, float), np.asarray(radii, float)
-    k = 7
+    k = 26 if folds else 7
     s = np.linspace(0, len(p) - 1, (len(p) - 1) * k + 1)
     i = np.clip(s.astype(int), 0, len(p) - 2); f = (s - i)[:, None]
     # Catmull-Rom keeps joints soft.
@@ -17,6 +18,8 @@ def loft(bag, pts, radii, col, m=16, flat=1.0, side=None, ends=True):
     a, b, c, d = q[i], q[i + 1], q[i + 2], q[i + 3]
     line = 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3)
     rad = np.interp(s, np.arange(len(r)), r)
+    if folds:
+        m = 48
     t = unit(np.gradient(line, axis=0))
     if ends:
         h = np.linspace(0, np.pi / 2, 6)[:-1]
@@ -29,7 +32,12 @@ def loft(bag, pts, radii, col, m=16, flat=1.0, side=None, ends=True):
     u[bad] = np.cross(t[bad], [0, 1.0, 0])
     u = unit(u); v = np.cross(t, u)
     a = np.arange(m) / m * TAU
-    ring = line[:, None] + rad[:, None, None] * (u[:, None] * np.cos(a)[None, :, None] + v[:, None] * flat * np.sin(a)[None, :, None])
+    if folds:
+        n = np.arange(len(rad))[:, None] / len(rad)
+        rad = rad[:, None] * (1 + folds * (np.sin(n * 44 + 2.6 * np.sin(a[None] + 1.1)) + 0.6 * np.sin(n * 71 - 2.0 * np.sin(a[None] * 2 + 0.4)) * np.sin(n * np.pi)))
+    else:
+        rad = np.broadcast_to(rad[:, None], (len(rad), m))
+    ring = line[:, None] + rad[..., None] * (u[:, None] * np.cos(a)[None, :, None] + v[:, None] * flat * np.sin(a)[None, :, None])
     bag.grid(ring[None], np.asarray(col, float), close=True)
 
 
@@ -65,6 +73,19 @@ def glove(bag, wrist, along_, palm, grip, mirror, col, spread=0.0):
     loft(bag, [at(-0.022, 0.012, 0.006), at(-0.046, 0.038, 0.014 + 0.012 * t), at(-0.046 + 0.018 * t, 0.066, 0.024 + 0.022 * t), at(-0.036 + 0.030 * t, 0.086, 0.028 + 0.028 * t)], [0.017, 0.0145, 0.0128, 0.0105], col, 10, 1.0, y)
 
 
+def collar(bag, N, up, side, front):
+    """A shirt collar, open at the throat: it stands around the neck and folds over into two points."""
+    a = np.linspace(0.30, TAU - 0.30, 90); near = np.exp(-(np.minimum(a, TAU - a) - 0.30) / 0.42)
+    prof = [(0.068, -0.030), (0.069, 0.006), (0.070, 0.028), (0.074, 0.032), (0.079, 0.026), (0.088, 0.002), (0.092, -0.012)]
+    rows = []
+    for i, (r, z) in enumerate(prof):
+        drop = max(0, i - 3) / 3
+        open_ = 1 + 0.10 * near * drop
+        zz = z - 0.034 * near * drop - 0.012 * near - 0.010 * np.cos(a) + 0.004
+        rows.append(N + (side * np.sin(a)[:, None] + front * np.cos(a)[:, None] * 1.06) * (r * open_)[:, None] + up * zz[:, None] + front * (0.012 * near * drop)[:, None])
+    bag.grid(np.stack(rows)[None], np.ones(3))
+
+
 def gardener(pelvis, neck, hands, knees, feet, look, twist=0.0):
     """hands: two dicts (left = -x of the picture first) with at, along, palm, grip. Returns the pieces of clothing by name."""
     P, N = np.asarray(pelvis, float), np.asarray(neck, float)
@@ -72,22 +93,22 @@ def gardener(pelvis, neck, hands, knees, feet, look, twist=0.0):
     side = unit(np.array([np.cos(twist), np.sin(twist), 0.0])); side = unit(side - (side @ up) * up)
     front = np.cross(up, side) * -1  # towards the viewer
     front = front if front[1] < 0 else -front
-    parts = {k: Bag() for k in ("shirt", "trousers", "apron", "glove", "skin", "hat", "band", "sole", "hair")}
+    parts = {k: Bag() for k in ("shirt", "trousers", "apron", "glove", "skin", "hat", "band", "sole", "collar")}
     white = np.ones(3)
     s = parts["shirt"]
     L = np.linalg.norm(N - P)
-    loft(s, [P + up * 0.02, P + up * L * 0.32 - front * 0.012, P + up * L * 0.62 - front * 0.035, P + up * L * 0.86 - front * 0.035, N - up * 0.01 - front * 0.01], [0.150, 0.142, 0.160, 0.150, 0.066], white, 24, 0.70, side)
-    loft(s, [N - up * 0.03, N + up * 0.018 + front * 0.008], [0.060, 0.056], white, 18, 1.0, side)
+    loft(s, [P + up * 0.02, P + up * L * 0.32 - front * 0.012, P + up * L * 0.62 - front * 0.035, P + up * L * 0.86 - front * 0.035, N - up * 0.012 - front * 0.01], [0.146, 0.140, 0.158, 0.146, 0.064], white, 24, 0.70, side, folds=0.012)
+    collar(parts["collar"], N - front * 0.012, up, side, front)
     out = {}
     for i, sg in enumerate((-1, 1)):
         h = hands[i]
         sh = N - up * 0.075 + side * sg * 0.165 - front * 0.008
         w = np.asarray(h["at"], float) - unit(np.asarray(h["along"], float)) * 0.06
         el, w = bend(sh, w, UPPER, FORE, side * sg * 0.75 - front * 0.55 - np.array([0, 0, 0.25]))
-        loft(s, [N - up * 0.06 + side * sg * 0.08 - front * 0.015, sh, (sh + el) / 2, el], [0.070, 0.066, 0.053, 0.049], white, 16)
+        loft(s, [N - up * 0.06 + side * sg * 0.08 - front * 0.015, sh, (sh + el) / 2, el], [0.066, 0.061, 0.050, 0.044], white, 16, folds=0.035)
         cuff = el + (w - el) * 0.34
-        loft(s, [el, cuff], [0.048, 0.050], white, 16)
-        loft(s, [cuff - (w - el) * 0.05, cuff + (w - el) * 0.02], [0.054, 0.054], white, 16)
+        loft(s, [el, cuff], [0.044, 0.045], white, 16, folds=0.05)
+        loft(s, [cuff - (w - el) * 0.09, cuff + (w - el) * 0.02], [0.0485, 0.0495], white, 16)
         loft(parts["skin"], [el, (el + w) / 2, w], [0.036, 0.036, 0.026], white, 14)
         glove(parts["glove"], w, h["along"], h["palm"], h.get("grip", 0.3), sg, white, h.get("spread", 0.3))
         hip = P + side * sg * 0.088
@@ -103,8 +124,8 @@ def gardener(pelvis, neck, hands, knees, feet, look, twist=0.0):
     g = 14
     u = np.linspace(0, 1, 26)
     lap = (np.asarray(knees[0], float) + np.asarray(knees[1], float)) / 2
-    top, mid, low = P + up * L * 0.74 + front * 0.108, P + up * L * 0.18 + front * 0.128, lap + np.array([0, -0.02, 0.075])
-    q = [top, P + up * L * 0.45 + front * 0.118, mid, (mid + low) / 2 + np.array([0, -0.01, 0.03]), low, low + np.array([0, -0.05, -0.07])]
+    top, mid, low = P + up * L * 0.74 + front * 0.120, P + up * L * 0.18 + front * 0.128, lap + np.array([0, -0.02, 0.075])
+    q = [top, P + up * L * 0.45 + front * 0.126, mid, (mid + low) / 2 + np.array([0, -0.01, 0.03]), low, low + np.array([0, -0.05, -0.07])]
     q = np.array(q); s_ = np.linspace(0, len(q) - 1, 40); line = np.stack([np.interp(s_, np.arange(len(q)), q[:, j]) for j in range(3)], -1)
     for _ in range(6):
         line[1:-1] = (line[:-2] + line[2:] + 2 * line[1:-1]) / 4
@@ -112,47 +133,41 @@ def gardener(pelvis, neck, hands, knees, feet, look, twist=0.0):
     v = np.linspace(-1, 1, 21)
     nrm = unit(np.cross(np.gradient(line, axis=0), side)); nrm = nrm * np.where(nrm @ front < 0, -1, 1)[:, None]
     for off in (0.0, 0.006):
-        pts = line[:, None] + side * (wide[:, None] * v)[..., None] + nrm[:, None] * (off - 0.055 * np.abs(v) ** 2.2 + 0.006 * np.sin(v * 9 + s_[:, None]))[..., None]
+        pts = line[:, None] + side * (wide[:, None] * v)[..., None] + nrm[:, None] * (off - 0.055 * np.abs(v) ** 2.2 + 0.006 * np.sin(v * 9 + s_[:, None]) * np.clip(s_[:, None] / 0.8, 0, 1))[..., None]
         parts["apron"].grid(pts[None], white)
     for sg in (-1, 1):
-        a = top + side * sg * 0.075
-        loft(parts["apron"], [a, N - up * 0.06 + side * sg * 0.085 + front * 0.066, N - up * 0.005 + side * sg * 0.080 - front * 0.02, N - up * 0.10 + side * sg * 0.05 - front * 0.135], [0.011] * 4, white, 8, 0.4, side)
-    # Head under a straw hat.
+        a = top + side * sg * 0.070 - up * 0.035 - front * 0.030
+        loft(parts["apron"], [a, top + side * sg * 0.072 + up * 0.004 - front * 0.024, N - up * 0.075 + side * sg * 0.088 + front * 0.080, N - up * 0.012 + side * sg * 0.090 - front * 0.02, N - up * 0.10 + side * sg * 0.05 - front * 0.135], [0.0145] * 5, white, 12, 0.18, side)
+    # Head under a straw hat: the head itself is a finished object, here is only where it sits.
     f = unit(np.asarray(look, float)); hs = unit(np.cross(f, [0, 0, 1.0])); hu = np.cross(hs, f)
-    if hu[2] < 0: hu = -hu
-    H = N + up * 0.05 + np.array([0, 0, 0.075]) + front * 0.03
-    k = parts["skin"]
-    loft(k, [N - up * 0.02, H - hu * 0.05], [0.050, 0.050], white, 16)
-    loft(k, [H - hu * 0.070 + f * 0.030, H - hu * 0.01 + f * 0.012, H + hu * 0.055], [0.052, 0.076, 0.074], white, 22, 1.12, hs)
-    loft(k, [H + f * 0.088 + hu * 0.012, H + f * 0.106 - hu * 0.020], [0.009, 0.0135], white, 12)
-    for sg in (-1, 1):
-        loft(k, [H + hs * sg * 0.079 + hu * 0.012 - f * 0.006, H + hs * sg * 0.079 - hu * 0.022], [0.013, 0.010], white, 10, 0.6, f)
-        loft(k, [H + hs * sg * 0.034 + f * 0.070 - hu * 0.022, H + hs * sg * 0.040 + f * 0.062 - hu * 0.034], [0.018, 0.016], white, 12)
-    loft(parts["hair"], [H + hs * -0.082 + hu * 0.03 - f * 0.02, H - f * 0.075 - hu * 0.005, H + hs * 0.082 + hu * 0.03 - f * 0.02], [0.022, 0.034, 0.022], white, 14)
-    loft(parts["hair"], [H - f * 0.085 - hu * 0.035, H - f * 0.095 - hu * 0.050], [0.036, 0.034], white, 14)
-    hatup = unit(hu - f * 0.10)
-    C = H + hu * 0.050
-    a = np.arange(56) / 56 * TAU
-    fx, fy = hs, unit(np.cross(hatup, hs))
-    prof = [(0.200, -0.020), (0.196, -0.014), (0.150, 0.000), (0.100, 0.010), (0.092, 0.022), (0.088, 0.060), (0.078, 0.092), (0.045, 0.106), (0.001, 0.108)]
+    if hu[2] < 0: hu, hs = -hu, -hs
+    R = np.stack([np.cross(-f, hu), -f, hu], -1)  # his own x, y and z in the scene
+    O = N + up * 0.012 - R @ np.array([0, 0.030, -0.112])
+    parts["head"] = (R, O, np.stack([np.cross(-front, up), -front, up], -1), N + up * 0.006 - front * 0.010)
+    hatup = unit(R @ np.array([0, 0.34, 1.0])); fx = R[:, 0]; fy = np.cross(hatup, fx)
+    C = O + R @ np.array([0, 0.018, 0.092])
+    a = np.arange(72) / 72 * TAU
+    prof = [(0.176, -0.024), (0.173, -0.017), (0.140, -0.002), (0.100, 0.006), (0.0925, 0.014), (0.0905, 0.045), (0.083, 0.078), (0.060, 0.094), (0.030, 0.090), (0.001, 0.086)]
     def ring(r, z, wob=0.0):
-        zz = z + wob * np.sin(a * 2 + 0.6) * (r / 0.2) ** 3
-        return C + fx * (r * np.cos(a))[:, None] + fy * (r * 1.06 * np.sin(a))[:, None] + hatup * np.broadcast_to(zz, a.shape)[:, None]
-    straw = np.stack([ring(r, z, 0.014) for r, z in prof] + [ring(max(r - 0.004, 0.0005), z - 0.005, 0.014) for r, z in prof[::-1]])
-    tone = np.ones((len(straw), 56, 3)) * (1 + 0.10 * np.sin(np.arange(len(straw)) * 2.4))[:, None, None] * (1 + 0.10 * np.sin(np.arange(56) * TAU / 56 * 28))[None, :, None]
-    parts["hat"].grid(straw[None], (lin("#d9b566") * tone)[None], close=True)
-    parts["band"].grid(np.stack([ring(0.0945, 0.018), ring(0.0915, 0.045)])[None], lin("#8c3b2c"), close=True)
+        zz = z + wob * np.sin(a * 2 + 0.6) * (r / 0.18) ** 3
+        return C + fx * (r * np.cos(a))[:, None] + fy * (r * 1.12 * np.sin(a))[:, None] + hatup * np.broadcast_to(zz, a.shape)[:, None]
+    fine = [(np.interp(s, np.arange(len(prof)), [p[0] for p in prof]), np.interp(s, np.arange(len(prof)), [p[1] for p in prof])) for s in np.linspace(0, len(prof) - 1, 64)]
+    straw = np.stack([ring(r, z, 0.012) for r, z in fine] + [ring(max(r - 0.004, 0.0005), z - 0.004, 0.012) for r, z in fine[::-1]])
+    k = np.arange(len(straw))[:, None]
+    tone = 1 + 0.13 * np.sin(k * 1.9) + 0.10 * np.sin(np.arange(72)[None] * TAU / 72 * 24 + (k % 2) * np.pi)
+    parts["hat"].grid(straw[None], np.clip(lin("#dcbc74") * tone[..., None], 0, 1)[None], close=True)
+    parts["band"].grid(np.stack([ring(0.0965, 0.010), ring(0.0945, 0.036)])[None], lin("#8c3b2c"), close=True)
     return parts
 
 
-CLOTH = dict(shirt=("#dfe4e0", 0.9), trousers=("#4a5a6e", 0.92), apron=("#5d7a52", 0.9), glove=("#c98f4e", 0.75), skin=("#c58c69", 0.55), sole=("#5b4033", 0.7), hair=("#8d8f92", 0.8))
+CLOTH = dict(shirt=("#dfe4e0", 0.9), trousers=("#4a5a6e", 0.92), apron=("#5d7a52", 0.9), glove=("#c98f4e", 0.75), skin=("#d3a083", 0.5), sole=("#5b4033", 0.7))
 
 
 def materials(base):
     M = {}
-    for name in ("shirt", "trousers", "apron", "glove", "skin", "hat", "band", "sole", "hair"):
-        c, rough = CLOTH.get(name, ("#ffffff", 0.85))
-        m = base("person-" + name, rough, 0, 0.35 if name in ("shirt", "trousers", "apron", "hat", "band") else 0.12, 260, snow=0, spec=0.25, sheen=0.25 if name in ("shirt", "apron") else 0)
+    for name in ("shirt", "trousers", "apron", "glove", "skin", "hat", "band", "sole", "collar"):
+        c, rough = CLOTH.get("shirt" if name == "collar" else name, ("#ffffff", 0.85))
+        m = base("person-" + name, rough, 0, 0.14 if name in ("shirt", "trousers", "apron", "hat", "band", "collar") else 0.08, 700, snow=0, spec=0.25, sheen=0.25 if name in ("shirt", "apron", "collar") else 0)
         if name not in ("hat", "band"):  # melting drops the colours of the points
             col = next(n for n in m.node_tree.nodes if n.type == "ATTRIBUTE")
             rgb = m.node_tree.nodes.new("ShaderNodeRGB"); rgb.outputs[0].default_value = (*lin(c), 1)
@@ -165,26 +180,48 @@ def materials(base):
     return M
 
 
-VOXEL = dict(shirt=0.009, trousers=0.010, glove=0.0035, skin=0.005, sole=0.008, hair=0.008)
+VOXEL = dict(shirt=0.0055, trousers=0.010, glove=0.0035, skin=0.005, sole=0.008)
 
 
 def place(put, M, parts, offset=(0, 0, 0)):
+    R, O, B, base = parts.pop("head")
+    offset = np.asarray(offset, float)
+    man.stand(put, R, O + offset, B, base + offset)
     for name, bag in parts.items():
-        if parts[name].v if hasattr(bag, "v") else True:
+        if True:
             ob = put("person-" + name, bag, M[name])
             ob.location = offset
+            if name == "collar" and not ob.modifiers:
+                w = ob.modifiers.new("cloth", "SOLIDIFY"); w.thickness, w.offset = 0.0024, 0
+                e = ob.modifiers.new("fine", "SUBSURF"); e.levels = e.render_levels = 1
             if name in VOXEL and not ob.modifiers:
                 r = ob.modifiers.new("melt", "REMESH"); r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", VOXEL[name], True
                 s = ob.modifiers.new("soft", "SMOOTH"); s.factor, s.iterations = 0.5, 7 if name != "glove" else 4
 
 
-def kneel(l, r, look=None, grip=(0.3, 0.3), palm=((0.35, 0.0, -1), (-0.35, 0.0, -1)), along=((0.15, -0.5, -0.75), (-0.15, -0.5, -0.75)), y=0.0, spread=0.3):
-    """Kneeling behind the work; body and head follow the hands."""
-    l, r = np.asarray(l, float), np.asarray(r, float)
+VIEWER = (0.80, -4.75, 1.02)
+
+
+def kneel(left, right, look=None, upright=0.0):
+    """Kneeling behind the work; body and head follow the hands (dicts with at, along, palm, grip)."""
+    l, r = np.asarray(left["at"], float), np.asarray(right["at"], float)
     m = (l + r) / 2
     sx = float(np.clip(m[0] * 0.42, -0.2, 0.2))
-    low = float(np.clip((0.45 - m[2]) / 0.45, 0, 1))
-    neck = np.array([sx, y - 0.33 - 0.10 * low, 0.74 - 0.075 * low])
-    look = unit(m - (neck + [0, -0.03, 0.13]) + [0, -0.12, 0]) if look is None else look
-    hands = [dict(at=l, along=along[0], palm=palm[0], grip=grip[0], spread=spread), dict(at=r, along=along[1], palm=palm[1], grip=grip[1], spread=spread)]
-    return gardener((sx * 0.25, y + 0.02, 0.33), neck, hands, [(-0.15, y - 0.32, 0.075), (0.15, y - 0.32, 0.075)], [(-0.13, y + 0.10, 0.07), (0.13, y + 0.10, 0.07)], look, twist=sx * 0.7)
+    low = float(np.clip((0.45 - m[2]) / 0.45, 0, 1)) * (1 - upright)
+    neck = np.array([sx, -0.33 - 0.10 * low + 0.13 * upright, 0.74 - 0.075 * low + 0.055 * upright])
+    for _ in range(3):  # he leans towards a hand that would not reach
+        for sg, h in ((-1, left), (1, right)):
+            wrist = np.asarray(h["at"], float) - unit(np.asarray(h["along"], float)) * 0.06
+            d = wrist - (neck + [sg * 0.165, 0, -0.07])
+            n = np.linalg.norm(d)
+            neck = neck + d / n * max(0.0, n - 0.525)
+    if look is None:
+        # He bends his head to the work, but never so far that the brim hides his face; at the end he looks at us.
+        d = unit(m - (neck + [0, -0.03, 0.13]) + [0, -0.12, 0])
+        work = unit([np.clip(d[0], -0.3, 0.3) + 0.06, -1, -0.50])
+        look = work * (1 - upright) + unit(np.array(VIEWER) - (neck + [0, -0.03, 0.13])) * upright
+    pelvis = np.array([sx * 0.25, 0.02, 0.33])
+    span = neck - pelvis
+    pelvis = neck - span / np.linalg.norm(span) * float(np.clip(np.linalg.norm(span), 0.50, 0.60))
+    pelvis[2] = max(pelvis[2], 0.30)
+    return gardener(pelvis, neck, [left, right], [(-0.15, -0.32, 0.075), (0.15, -0.32, 0.075)], [(-0.13, 0.10, 0.07), (0.13, 0.10, 0.07)], unit(look), twist=sx * 0.7)

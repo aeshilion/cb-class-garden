@@ -11,4 +11,4 @@ batch() { # name from to extra...
     a=$b
   done
 }
-batch walk 0 289 --walk 5.95,8.95 --per-month 288 --size 1920x1080 && batch thuja 0 745 --shot thuja --size 1600x900 && batch thuja 756 757 --shot thuja --size 1600x900 && batch plant 0 792 --shot planting --size 1600x900 && batch bulbs 0 444 --shot bulbs --size 1600x900
+batch walk 0 289 --walk 5.95,8.95 --per-month 288 --size 1920x1080 && batch thuja 0 745 --shot thuja --size 1600x900 && batch thuja 756 757 --shot thuja --size 1600x900 && batch bulbs 0 444 --shot bulbs --size 1600x900 && batch plant 0 708 --shot planting --size 1600x900 && batch planted 696 792 --shot planted --size 1600x900

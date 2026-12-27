@@ -3,6 +3,7 @@ A picture is a function of its number, so a run can stop and go on at any time."
 import bpy
 import numpy as np
 from mesh import *
+import gardener
 import plants
 from plants import FRONT, ground, at, lin
 
@@ -201,6 +202,19 @@ def spade():
     return steel, wood
 
 
+def trowel():
+    """Blade tip at the origin, handle upwards."""
+    steel, wood = Bag(), Bag()
+    u, v = np.meshgrid(np.linspace(0, 1, 16), np.linspace(-1, 1, 11), indexing="ij")
+    w = 0.046 * np.sqrt(np.clip(1 - (1 - np.minimum(u / 0.45, 1)) ** 2, 0.02, 1)) * (1 - 0.18 * u)
+    for off in (0.0, 0.003):
+        steel.grid(np.stack([w * v, 0.018 * (1 - v ** 2) * (0.4 + 0.6 * u) + off, 0.155 * u], -1)[None], STEEL)
+    tubes(steel, np.array([[[0, 0.012, 0.135], [0, 0.018, 0.17], [0, 0.012, 0.205]]]), 0.008, 0.007, STEEL, m=12)
+    tubes(wood, np.array([[[0, 0.012, 0.19], [0, 0.012, 0.25], [0, 0.012, 0.325]]]), 0.0135, 0.0145, ASH, m=16)
+    balls(wood, np.array([[0, 0.012, 0.325]]), 0.0146, ASH * 0.9)
+    return steel, wood
+
+
 def boot():
     b = Bag()
     col = lin("#4e6b3c")
@@ -281,27 +295,51 @@ def stage(M, scene, month=9.0):
     scene.look(bpy.context.scene.camera, (0.62, -3.55, 1.12), (0.02, -0.36, 0.10), 56)
 
 
+# ---------------------------------------------------------------- hands
+def path(f, *keys):
+    """A hand at picture f: keys are (picture, place, fingers point, palm looks, grip)."""
+    xs = [k[0] for k in keys]
+    row = lambda j: np.array([np.broadcast_to(np.asarray(k[j], float), 3) for k in keys])
+    at_, al, pa, gr = (np.array([move(f, *zip(xs, row(j)[:, i])) for i in range(3)]) for j in (1, 2, 3, 4))
+    return dict(at=at_, along=unit(al), palm=unit(pa), grip=float(gr[0]), spread=0.3)
+
+
+DOWN = (0.0, -0.45, -1.0)
+KNEE = [(-0.155, -0.20, 0.285), (0.155, -0.20, 0.285)]
+
+
+def person(put, G, left, right, upright=0.0, look=None):
+    parts = gardener.kneel(left, right, upright=upright, look=look)
+    gardener.place(put, G, parts)
+
+
 # ---------------------------------------------------------------- film one: plant a perennial
 # Chapter starts in pictures; tools/build.mjs reads the same numbers from data/films.json.
 PLANT = dict(soak=0, dig=84, loosen=228, level=312, fill=396, water=516, mulch=600, wait=696, end=792)
 CROWN = np.array([0.0, FRONT + 0.05, 0.0])
+BUCKET, POT, CAN, TROWEL, CANE = np.array([-0.52, -0.36]), np.array([0.37, -0.57]), np.array([0.345, -0.06]), np.array([0.55, -0.52]), np.array([-0.62, 0.0])
 
 
-def plant_prepare(M, scene):
+def plant_prepare(M, scene, after=False):
+    global REAR
+    REAR = 0.36
     stage(M, scene)
-    soil = Soil(0.17)
+    scene.look(bpy.context.scene.camera, (0.80, -4.75, 1.02), (0.02, -0.36, 0.318), 51)
+    soil = Soil(0.17, 2200)
     rng = np.random.default_rng(41)
     n = 260
-    r, a = 0.115 + 0.18 * np.sqrt(rng.random(n)), rng.uniform(0, TAU, n)
+    r, a = 0.115 + 0.15 * np.sqrt(rng.random(n)), rng.uniform(0, TAU, n)
     chips = dict(xy=np.stack([HOLE[0] + r * np.cos(a), HOLE[1] + r * np.sin(a)], -1), land=rng.uniform(0, 1, n), az=rng.uniform(0, TAU, n), size=rng.uniform(0.016, 0.034, n), tone=vary(rng, lin("#8a5a34"), n, 0.05, 0.22), tilt=rng.normal(0, 0.35, n))
-    keep = (chips["xy"][:, 1] > FRONT + 0.012) & (np.abs(chips["xy"][:, 0]) < W - 0.03)
+    keep = (chips["xy"][:, 1] > FRONT + 0.012) & (np.hypot(*(chips["xy"] - POT).T) > 0.13)
     chips = {k: v[keep] for k, v in chips.items()}
-    return dict(scene=scene, soil=soil, pot=pot(), can=can(), spade=spade(), boot=boot(), chips=chips)
+    return dict(scene=scene, soil=soil, pot=pot(), can=can(), trowel=trowel(), chips=chips, after=after, G=None if after else gardener.materials(scene.material))
 
 
 def plant_step(M, c, f):
-    put, P = c["scene"].put, PLANT
+    """after: the same border some weeks later, without the gardener and his things."""
+    put, P, busy = c["scene"].put, PLANT, not c["after"]
     base = float(ground(0, FRONT + 0.05))
+    high = lambda p: float(ground(p[0], p[1]))
     dug = sum(move(f, (P["dig"] + 14 + 44 * i, 0), (P["dig"] + 24 + 44 * i, 1)) for i in range(3)) / 3
     back = move(f, (P["fill"] + 6, 0), (P["fill"] + 58, 1))
     press = move(f, (P["fill"] + 76, 0), (P["fill"] + 84, 0.55), (P["fill"] + 96, 0.55), (P["fill"] + 104, 1))
@@ -310,75 +348,77 @@ def plant_step(M, c, f):
     wet = move(f, (P["water"] + 22, 0), (P["water"] + 70, 1), (P["wait"], 1), (P["end"] - 30, 0.0))
     c["soil"].draw(put, M, depth, heap, wet)
 
-    # The plant travels: bucket, beside the hole, out of its pot, into the hole.
-    bx, by = -0.52, -0.36
-    floor = float(ground(bx, by))
+    # The plant travels in the hands: bucket, above the hole, out of its pot, into the hole.
+    bx, by = BUCKET
+    floor = high(BUCKET)
     x = move(f, (P["loosen"] - 26, bx), (P["loosen"] + 6, 0.0))
     y = move(f, (P["loosen"] - 26, by), (P["loosen"] + 6, CROWN[1]))
-    z = move(f, (0, floor + 0.62), (30, floor + 0.215), (P["loosen"] - 44, floor + 0.215), (P["loosen"] - 22, floor + 0.62), (P["loosen"] + 6, base + 0.36), (P["level"] + 6, base + 0.36), (P["level"] + 36, base + 0.004))
+    z = move(f, (0, floor + 0.42), (28, floor + 0.215), (P["loosen"] - 44, floor + 0.215), (P["loosen"] - 22, floor + 0.44), (P["loosen"] + 6, base + 0.27), (P["level"] + 6, base + 0.27), (P["level"] + 36, base + 0.004))
     grow = move(f, (P["wait"], 1), (P["end"] - 24, 1.6))
     bl = move(f, (P["wait"] + 4, 0.55), (P["wait"] + 36, 0.05), (P["end"] - 40, 0.1), (P["end"] - 12, 1))
     leaf, bloom = Bag(), Bag()
     a, b = daisy(grow, bl)
-    sway = 0.04 * np.sin(f * 0.14) * (1 if f < P["fill"] else 0)
     for src, dst in ((a, leaf), (b, bloom)):
-        carry(dst, src, (x, y, z), turn("y", sway))
-    wood, clay, steel, rubber, paint, water, drops, crumbs = (Bag() for _ in range(8))
+        carry(dst, src, (x, y, z))
+    wood, clay, steel, paint, water, drops, crumbs = (Bag() for _ in range(7))
     ball, roots = rootball(move(f, (P["loosen"] + 40, 0), (P["loosen"] + 72, 1)))
-    free = f >= P["loosen"] + 8
-    if free:
-        carry(crumbs, ball, (x, y, z), turn("y", sway))
-        carry(wood, roots, (x, y, z), turn("y", sway))
-    down = move(f, (P["loosen"] + 8, 0), (P["loosen"] + 34, 1))
-    if down < 1:
-        carry(clay, c["pot"], (x + 0.5 * max(0, down - 0.45), y - 0.05 * down, z - 0.30 * min(1, down * 1.6)), turn("y", sway + 0.9 * max(0, down - 0.4)))
-        if down > 0.55:
-            s = 1 - (down - 0.55) / 0.45  # it leaves the picture by shrinking into the distance
-            clay = Bag(); carry(clay, _scaled(c["pot"], s), (x + 0.5 * (down - 0.45), y, z - 0.29), turn("y", sway + 0.9 * (down - 0.4)))
-    for i, k in enumerate(np.linspace(0, 1, 1)):
-        carry(wood, newroots(move(f, (P["wait"] + 6, 0), (P["end"] - 20, 1))), (0, 0, 0))
+    if f >= P["loosen"] + 8:
+        carry(crumbs, ball, (x, y, z))
+        carry(wood, roots, (x, y, z))
+    carry(wood, newroots(move(f, (P["wait"] + 6, 0), (P["end"] - 20, 1))), (0, 0, 0))
 
-    # Bucket with water, bubbles while the pot soaks.
-    gone = move(f, (P["loosen"] - 14, 0), (P["loosen"] + 8, 1))
-    if gone < 1:
-        b, w = bucket(0.15 + 0.022 * move(f, (18, 0), (32, 1), (P["loosen"] - 44, 1), (P["loosen"] - 30, 0)))
-        carry(steel, _scaled(b, 1 - gone), (bx, by, floor)); carry(water, _scaled(w, 1 - gone), (bx, by, floor))
-        if 30 < f < P["loosen"] - 44:
+    if busy:
+        # The pot is pulled off and set aside.
+        t0 = P["loosen"]
+        pp = np.array([move(f, (t0 + 20, x), (t0 + 34, POT[0])), move(f, (t0 + 20, y), (t0 + 34, POT[1])),
+                       move(f, (t0 + 8, z), (t0 + 20, base + 0.27 - 0.10), (t0 + 27, base + 0.23), (t0 + 36, high(POT) + POT_H + 0.008))])
+        if f < t0 + 8:
+            pp = np.array([x, y, z])
+        tilt = move(f, (t0 + 8, 0), (t0 + 18, 0.5), (t0 + 34, 0))
+        carry(clay, c["pot"], pp, turn("y", tilt))
+
+        # Bucket with water, bubbles while the pot soaks.
+        b, w = bucket(0.15 + 0.022 * move(f, (18, 0), (30, 1), (t0 - 44, 1), (t0 - 30, 0)))
+        carry(steel, b, (bx, by, floor)); carry(water, w, (bx, by, floor))
+        if 28 < f < t0 - 44:
             rng = np.random.default_rng(3)
             n = 26
             ph, ang = (rng.random(n) + f / rng.uniform(14, 26, n)) % 1, rng.uniform(0, TAU, n)
             r = rng.uniform(0.122, 0.142, n)
             balls(drops, np.stack([bx + r * np.cos(ang), by + r * np.sin(ang), np.full(n, floor + 0.173)], -1), 0.0065 * np.sin(np.pi * ph) * np.clip(1.2 - (f - 30) / 110, 0.15, 1), lin("#dceff6"), a=5, b=8)
 
-    # Three spades of soil.
-    s0 = P["dig"]
-    if s0 - 14 < f < s0 + 150:
+        # Three trowels of soil.
+        s0 = P["dig"]
         i = int(np.clip((f - s0) // 44, 0, 2)); g = f - s0 - 44 * i
         sx = [-0.05, 0.06, 0.0][i]
         side = move(g, (24, 0), (36, 1), (41, 1), (52 if i < 2 else 60, 0))
-        lift = move(g, (2, 0.34), (14, -0.17), (17, -0.17), (30, 0.20), (41, 0.20), (52, 0.34))
+        lift = move(g, (2, 0.16), (14, -0.165), (17, -0.165), (30, 0.15), (41, 0.15), (52, 0.16))
         tip = move(g, (34, 0), (40, 1), (52, 0))
-        enter = move(f, (s0 - 14, 1.0), (s0 + 2, 0)) + move(f, (s0 + 128, 0), (s0 + 150, 1.0))
-        px, py = sx * (1 - side) + (HEAP[0] - 0.06) * side, (HOLE[1] - 0.012) * (1 - side) + HEAP[1] * side
-        place = np.array([px, py, base + lift + enter * 0.9])
-        rot = turn("y", 0.25 * side + 1.15 * tip) @ turn("x", -0.16 - 0.5 * side * (1 - tip))
-        st, wd = c["spade"]
-        carry(steel, st, place, rot); carry(wood, wd, place, rot)
-        load = move(g, (15, 0), (20, 1), (36, 1), (41, 0))
+        away = max(move(f, (s0 - 16, 1.0), (s0 + 2, 0)), move(f, (s0 + 128, 0), (s0 + 146, 1.0)))
+        dig = np.array([sx * (1 - side) + (HEAP[0] - 0.08) * side, (HOLE[1] - 0.012) * (1 - side) + HEAP[1] * side, base + lift])
+        still = np.array([*TROWEL, high(TROWEL) - 0.085])
+        tp = dig * (1 - away) + still * away + np.array([0, 0, 0.16 * np.sin(np.pi * away)])
+        rot = turn("y", (0.25 * side + 1.15 * tip) * (1 - away) + 0.22 * away) @ turn("x", (-0.16 - 0.5 * side * (1 - tip)) * (1 - away))
+        st, wd = c["trowel"]
+        carry(steel, st, tp, rot); carry(wood, wd, tp, rot)
+        haft = tp + rot @ np.array([0, 0.012, 0.262])
+        load = move(g, (15, 0), (20, 1), (36, 1), (41, 0)) if s0 < f < s0 + 132 else 0
         if load > 0.02:
             rng = np.random.default_rng(7 + i)
-            q = np.stack([rng.normal(0, 0.026, 60), -0.022 + rng.normal(0, 0.014, 60), rng.uniform(0.03, 0.15, 60)], -1)
-            fall = tip * np.array([0, 0, -0.10])
-            balls(crumbs, q @ rot.T + place + fall, rng.uniform(0.010, 0.024, 60) * load, vary(rng, lin("#4d3828"), 60, 0.04, 0.2), a=5, b=8, rough=0.4)
+            q = np.stack([rng.normal(0, 0.020, 50), -0.018 + rng.normal(0, 0.012, 50), rng.uniform(0.02, 0.12, 50)], -1)
+            balls(crumbs, q @ rot.T + tp + tip * np.array([0, 0, -0.10]), rng.uniform(0.010, 0.022, 50) * load, vary(rng, lin("#4d3828"), 50, 0.04, 0.2), a=5, b=8, rough=0.4)
 
-    # A cane across the hole: the crown has to sit exactly at the level of the ground.
-    cane = move(f, (P["level"] + 34, 1), (P["level"] + 50, 0), (P["fill"] - 6, 0), (P["fill"] + 8, 1))
-    if cane < 1:
-        q = np.array([[-0.36, 0, 0], [0, 0, 0], [0.36, 0, 0]]) + [0, FRONT - 0.012, base + 0.013 + 0.5 * cane]
+        # A cane across the hole: the crown has to sit exactly at the level of the ground.
+        l0 = P["level"]
+        k = move(f, (l0 + 44, 0), (l0 + 60, 1), (l0 + 78, 1), (l0 + 94, 0))
+        mid = np.array([*CANE, high(CANE) + 0.012]) * (1 - k) + np.array([0, FRONT - 0.012, base + 0.013]) * k + np.array([0, 0, 0.30 * np.sin(np.pi * k)])
+        ang = 0.87 * (1 - k)
+        d = np.array([np.cos(ang), np.sin(ang), 0])
+        q = mid + np.array([-0.36, 0, 0.36])[:, None] * d
         tubes(wood, q[None], 0.0075, 0.0075, lin("#d8b56a"), m=12)
-        balls(wood, q[0] + np.outer(np.array([0.09, 0.24, 0.48, 0.63]), [1, 0, 0]), np.tile([0.0045, 0.0095, 0.0095], (4, 1)), lin("#b98f45"), a=6, b=10)
+        balls(wood, q[0] + np.outer(np.array([0.09, 0.24, 0.48, 0.63]), d), 0.0092, lin("#b98f45"), a=6, b=10)
 
-    # Soil flies back.
+    # Soil goes back under the hands.
     if 0 < back < 1:
         rng = np.random.default_rng(23)
         n = 230
@@ -386,28 +426,21 @@ def plant_step(M, c, f):
         a0 = rng.uniform(0, TAU, n)
         ziel = np.stack([HOLE[0] + 0.14 * np.cos(a0), HOLE[1] + np.abs(0.1 * np.sin(a0)), np.full(n, base - 0.10 + 0.1 * back)], -1)
         von = np.stack([HEAP[0] + rng.normal(0, 0.05, n), HEAP[1] + rng.normal(0, 0.05, n), np.full(n, base + 0.10 * (1 - back))], -1)
-        q = von * (1 - k[:, None]) + ziel * k[:, None] + np.array([0, 0, 0.8]) * (k * (1 - k))[:, None]
+        q = von * (1 - k[:, None]) + ziel * k[:, None] + np.array([0, 0, 0.35]) * (k * (1 - k))[:, None]
         ok = (k > 0.01) & (k < 0.99)
         if ok.any():
             balls(crumbs, q[ok], (0.007 + 0.014 * rng.random(n) ** 2)[ok], vary(rng, lin("#4d3828"), n, 0.04, 0.2)[ok], a=4, b=6, rough=0.45)
 
-    # The boot, left and right of the plant.
-    g = f - P["fill"]
-    if 58 < g < 122:
-        side = move(g, (84, -1), (96, 1))
-        hop = move(g, (60, 0.9), (76, 0.05), (84, 0.0), (90, 0.12), (96, 0.05), (104, 0.0), (108, 0.0), (121, 0.9))
-        z0 = base + 0.012 - 0.018 * move(g, (76, 0), (84, 1), (90, 0), (97, 0), (104, 1))
-        carry(rubber, c["boot"], (0.165 * side, HOLE[1] + 0.075, z0 + hop), turn("x", -0.12 * min(1, hop * 6)))
-
     # Water, then mulch.
-    g = f - P["water"]
-    if -12 < g < 84:
-        away = move(g, (-12, 1), (8, 0), (66, 0), (83, 1))
+    if busy:
+        g = f - P["water"]
+        away = move(g, (-10, 1), (8, 0), (66, 0), (82, 1))
         tilt = move(g, (6, 0), (20, 0.62), (58, 0.62), (68, 0))
         body, mouth, d = c["can"]
         rot = turn("y", -tilt)
-        place = np.array([0.44 + 0.9 * away, HOLE[1] - 0.01, base + 0.46 + 0.25 * away])
-        carry(paint, body, place, rot)
+        cp = np.array([0.44, HOLE[1] - 0.01, base + 0.44]) * (1 - away) + np.array([*CAN, high(CAN)]) * away + np.array([0, 0, 0.12 * np.sin(np.pi * away)])
+        carry(paint, body, cp, rot)
+        bow = cp + rot @ np.array([0.080, 0, 0.196])
         if 16 < g < 64:
             rng = np.random.default_rng(31)
             n = 340
@@ -416,7 +449,7 @@ def plant_step(M, c, f):
             born = g - ph * life
             ok = (born > 17) & (born < 57)
             u = rot @ d
-            start = rot @ mouth + place + rng.normal(0, 0.012, (n, 3))
+            start = rot @ mouth + cp + rng.normal(0, 0.012, (n, 3))
             v = u * 0.22 + rng.normal(0, 0.05, (n, 3))
             q = start + v * ph[:, None] + np.array([0, 0, -1.0]) * (0.52 * ph ** 2)[:, None]
             ok &= q[:, 2] > base + 0.004
@@ -426,14 +459,50 @@ def plant_step(M, c, f):
     if g > 0:
         m = c["chips"]
         t0 = m["land"] * 56
-        k = np.clip((g - t0) / 11, 0, 1)
+        k = np.clip((g - t0) / 8, 0, 1)
         ok = k > 0
         if ok.any():
-            q = np.stack([m["xy"][:, 0], m["xy"][:, 1], c["soil"].height(m["xy"][:, 0], m["xy"][:, 1], depth, heap) + 0.012 + 0.014 * m["land"] + 0.6 * (1 - k ** 2)], -1)
+            q = np.stack([m["xy"][:, 0], m["xy"][:, 1], c["soil"].height(m["xy"][:, 0], m["xy"][:, 1], depth, heap) + 0.012 + 0.014 * m["land"] + 0.20 * (1 - k ** 2)], -1)
             age = move(f, (P["wait"], 0), (P["end"], 0.35))
             blades(wood, q[ok], (m["az"] + 5 * (1 - k))[ok], (m["tilt"] * (1 + 4 * (1 - k)))[ok], m["size"][ok] * 1.5, m["size"][ok] * 0.75, 0.25, prof=strap, c0=mix(m["tone"], lin("#5d4a38"), age)[ok], nu=3, nv=1, roll=m["tilt"][ok])
-    for name, bag, mat in (("leaf", leaf, "leaf"), ("bloom", bloom, "bloom"), ("wood", wood, "wood"), ("clay", clay, "clay"), ("steel", steel, "steel"), ("rubber", rubber, "rubber"), ("paint", paint, "paint"), ("waterline", water, "water"), ("drops", drops, "drop"), ("loose", crumbs, "soil")):
+    for name, bag, mat in (("leaf", leaf, "leaf"), ("bloom", bloom, "bloom"), ("wood", wood, "wood"), ("clay", clay, "clay"), ("steel", steel, "steel"), ("paint", paint, "paint"), ("waterline", water, "water"), ("drops", drops, "drop"), ("loose", crumbs, "soil")):
         put(name, bag, M[mat])
+    if not busy:
+        return
+
+    # ---- his two hands
+    A = np.array
+    here = A([x, y, z])
+    rim = lambda s: here + A([s * 0.132, 0.0, 0.005])                          # both hands at the rim of the pot
+    flank = lambda s, h: here + A([s * 0.122, 0.01, -0.055 + h])               # at the ball of roots
+    wave = 0.030 * np.sin((f - P["loosen"]) * 0.5) * move(f, (P["loosen"] + 40, 0), (P["loosen"] + 46, 1), (P["loosen"] + 72, 1), (P["loosen"] + 78, 0))
+    low = move(f, (P["level"] + 14, 0), (P["level"] + 34, 1))                  # near the ground the hands slide up to the stems
+    ball_ = lambda s: flank(s, s * wave) + A([-s * 0.030, 0.02, 0.105]) * low
+    grab = lambda p, s: p - A([s * 0.004, -0.028, 0.0])
+    F, T = P["fill"], P["water"]
+    sweep = lambda s, ph: (1 - np.cos((f - F - 6 - ph) / 52 * TAU * 3)) / 2
+    shove = lambda s, ph: (A([0.50, -0.34, base + 0.13]) if s > 0 else A([-0.27, -0.56, base + 0.07])) * (1 - sweep(s, ph)) + A([s * 0.15, -0.63, base + 0.07]) * sweep(s, ph)
+    dent = move(f, (F + 66, 0.09), (F + 76, 0), (F + 84, 0), (F + 88, 0.05), (F + 92, 0.05), (F + 96, 0), (F + 104, 0), (F + 112, 0.07))
+    flat = lambda s: A([s * 0.125, HOLE[1] + 0.045, base + 0.034 - depth * 0.5 + dent])
+    sprinkle = lambda s: A([s * 0.14 + 0.05 * np.sin(f * 0.20 + s), HOLE[1] + 0.06 + 0.045 * np.cos(f * 0.20 + s), base + 0.255 + 0.012 * np.sin(f * 0.9 + s)])
+    cane = lambda u: mid + d_ * u + A([0, 0.03, 0.022])
+    d_ = A([np.cos(ang), np.sin(ang), 0])
+    IN = lambda s: (-s * 1.0, -0.1, -0.15)
+    FW = lambda s: (-s * 0.12, -0.75, -0.65)
+    FLOOR = (0, -0.25, -1.0)
+    s0, lo, le, mu = P["dig"], P["loosen"], P["level"], P["mulch"]
+    lean = A([-0.27, -0.52, base + 0.036])
+    left = path(f, (0, rim(-1), DOWN, IN(-1), 0.35), (34, rim(-1), DOWN, IN(-1), 0.35), (58, lean, FW(-1), FLOOR, 0.1), (lo - 58, lean, FW(-1), FLOOR, 0.1), (lo - 44, rim(-1), DOWN, IN(-1), 0.35),
+                (lo + 6, rim(-1), FW(-1), IN(-1), 0.35), (lo + 14, here + A([-0.040, 0.03, 0.045]), FW(-1), IN(-1), 0.75), (lo + 32, here + A([-0.040, 0.03, 0.045]), FW(-1), IN(-1), 0.75), (lo + 40, ball_(-1), FW(-1), IN(-1), 0.35),
+                (le + 36, ball_(-1), FW(-1), IN(-1), 0.35), (le + 45, cane(-0.20), FW(-1), FLOOR, 0.75), (le + 94, cane(-0.20), FW(-1), FLOOR, 0.75), (F + 20, shove(-1, 6), FW(-1), (0.8, -0.2, -0.5), 0.3), (F + 58, shove(-1, 6), FW(-1), (0.8, -0.2, -0.5), 0.3),
+                (F + 68, flat(-1), FW(-1), FLOOR, 0.1), (F + 108, flat(-1), FW(-1), FLOOR, 0.1), (F + 120, KNEE[0], (0.1, -1, -0.45), FLOOR, 0.2), (mu - 10, KNEE[0], (0.1, -1, -0.45), FLOOR, 0.2),
+                (mu + 2, sprinkle(-1), FW(-1), FLOOR, 0.5), (mu + 48, sprinkle(-1), FW(-1), FLOOR, 0.5), (mu + 64, KNEE[0], (0.1, -1, -0.45), FLOOR, 0.2))
+    right = path(f, (0, rim(1), DOWN, IN(1), 0.35), (34, rim(1), DOWN, IN(1), 0.35), (s0 - 18, grab(haft, 1), FW(1), IN(1), 0.95), (s0 + 146, grab(haft, 1), FW(1), IN(1), 0.95), (lo - 44 + 24, rim(1), DOWN, IN(1), 0.35) if False else (lo - 2, rim(1), FW(1), IN(1), 0.35),
+                 (lo + 8, pp + A([0.13, 0.01, -0.02]), FW(1), IN(1), 0.35), (lo + 36, pp + A([0.13, 0.01, -0.02]), FW(1), IN(1), 0.35), (lo + 44, ball_(1), FW(1), IN(1), 0.35),
+                 (le + 36, ball_(1), FW(1), IN(1), 0.35), (le + 58, cane(0.20), FW(1), FLOOR, 0.75), (le + 79, cane(0.20), FW(1), FLOOR, 0.75), (F + 7, shove(1, 0), FW(1), (-0.8, -0.2, -0.5), 0.3), (F + 58, shove(1, 0), FW(1), (-0.8, -0.2, -0.5), 0.3),
+                 (F + 68, flat(1), FW(1), FLOOR, 0.1), (F + 105, flat(1), FW(1), FLOOR, 0.1) , (T - 9, bow + A([0, 0.02, 0.028]), FW(1), FLOOR, 0.85), (T + 82, bow + A([0, 0.02, 0.028]), FW(1), FLOOR, 0.85),
+                 (mu + 6, sprinkle(1), FW(1), FLOOR, 0.5), (mu + 48, sprinkle(1), FW(1), FLOOR, 0.5), (mu + 64, KNEE[1], (-0.1, -1, -0.45), FLOOR, 0.2))
+    person(put, c["G"], left, right, upright=move(f, (mu + 46, 0), (mu + 66, 1)))
 
 
 def _scaled(bag, s):
@@ -534,4 +603,4 @@ def _thuja(name):
     return call
 
 
-SHOTS = dict(planting=(plant_prepare, plant_step), bulbs=(bulb_prepare, bulb_step), thuja=(_thuja("prepare"), _thuja("step")))
+SHOTS = dict(planting=(plant_prepare, plant_step), planted=(lambda M, s: plant_prepare(M, s, True), plant_step), bulbs=(bulb_prepare, bulb_step), thuja=(_thuja("prepare"), _thuja("step")))
