@@ -19,3 +19,10 @@ python3 tools/cover.py /path/for/pictures/year assets/cover.jpg
 ```
 
 Rendering takes a few hours. `render.sh` runs one Blender at a time and keeps finished pictures.
+
+## Good to know
+
+- Learners never see the module `README.md` in the Class Builder, only the text of each slide. Safety notes belong into `speech` in `data/modules.json`.
+- `shared/border.css` and `shared/year.js` serve all slides. After a change look at desktop, phone and the print view (no script).
+- Words on a film sit away from the action: `"words": "up"` in `data/modules.json` moves them to the top right.
+- Before a long render, make a few coarse pictures over the whole film and look at them.
