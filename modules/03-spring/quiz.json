@@ -26,10 +26,10 @@
     "questionText": "What does the Oriental Poppy leave behind after flowering?",
     "options": [
       "A gap in the border",
-      "Green leaves until winter",
+      "A thick carpet of leaves",
       "New flowers all summer long"
     ],
     "correctIndex": 0,
-    "explanation": "Its leaves die back. Somebody else has to fill the hole."
+    "explanation": "Its leaves die back after flowering. In summer another plant fills the gap."
   }
 ]

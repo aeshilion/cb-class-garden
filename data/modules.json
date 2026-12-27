@@ -24,7 +24,7 @@
           "start": 5.5,
           "speed": 0.6,
           "poster": "shared/poster.jpg",
-          "speech": "This is a border: a long bed of plants along a wall, a path or a lawn. Drag the picture and a whole year goes by. Tap a plant to learn its name.\n\nIn winter the border looks empty. But look at the front, where the soil is cut open: bulbs and roots are waiting there. The snowdrops are the first to come up.\n\nSome of these plants are poisonous. Look, don't taste any of them.\n\nThe months fit a garden with cold winters in Central Europe or England."
+          "speech": "This is a border: a long bed of plants along a wall, a path or a lawn. The idea comes from the English gardener Gertrude Jekyll, who planned borders over a hundred years ago. One plant covers the gap another one leaves.\n\nDrag the picture and a whole year goes by. Tap a plant to learn its name.\n\nIn winter the border looks empty. But look at the front, where the soil is cut open: roots are waiting there, and bulbs, which look like small onions. The snowdrops are the first to flower.\n\nSome of these plants are harmful if eaten. Look, don't taste any of them.\n\nThe months fit a garden with cold winters in Central Europe or England."
         }
       ],
       "page": [
@@ -53,7 +53,7 @@
             "Snowdrop"
           ],
           "correctIndex": 2,
-          "explanation": "The snowdrop comes up while everything else is still in bed."
+          "explanation": "It flowers in February, when the other plants are still below ground."
         },
         {
           "questionText": "The border looks empty in January. What happened?",
@@ -63,7 +63,7 @@
             "The plants were moved to a greenhouse"
           ],
           "correctIndex": 1,
-          "explanation": "Bulbs and roots sit in the soil until it gets warmer."
+          "explanation": "They wait as bulbs and roots until their time comes."
         }
       ]
     },
@@ -87,13 +87,13 @@
               "url": "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/arbor-vitae/"
             }
           ],
-          "speech": "Before the border there was an old hedge of thuja. It comes out by hand. Its roots grow wide and flat, so you dig a ring around the trunk. The trick is the tall trunk: it is your lever.\n\nLook for birds' nests first. In the UK the main nesting season runs from early March to early August. Other countries have their own rules, so check yours. Check that no cables or pipes run where you dig.\n\nWear strong shoes, thick gloves and eye protection. Thuja is poisonous if eaten, also for animals, and its sap can irritate skin and eyes. Tall hedge, or a house close by? Ask someone who does this for a living."
+          "speech": "Before the border there was an old hedge of thuja, a plant that stays green all year. It comes out by hand. Its roots grow wide and flat, so you dig a ring around the trunk. The trick is the tall trunk: it is your lever.\n\nLook for birds' nests first. In the UK the main nesting season runs from early March to early August. Other countries have their own rules, so check yours. Check that no cables or pipes run where you dig.\n\nWear strong shoes, thick gloves and eye protection. Thuja is poisonous if eaten, also for animals, and its sap can irritate skin and eyes. Tall hedge, or a house close by? Ask someone who does this for a living."
         },
         {
           "id": "gardener",
           "kind": "real",
           "title": "Now for real",
-          "text": "One man, one trunk, one spade.",
+          "text": "The same job in a real garden.",
           "poster": "assets/thuja-out.jpg",
           "yt": "tSgfvSwTFaM",
           "film": "Thuja entfernen mit Wurzel, alles von Hand",
@@ -106,7 +106,7 @@
               "url": "https://www.youtube.com/watch?v=tSgfvSwTFaM"
             }
           ],
-          "speech": "A gardener does the same job in his own garden. The film is in German, but you will follow it: dig around, cut the roots, rock the trunk, and over it goes.\n\nThe film comes from YouTube, which may show ads."
+          "speech": "A gardener does the same job in his own garden. The film is in German, but you will follow it: dig around, cut the roots, rock the trunk, and over it goes. He works alone, but a second pair of hands makes it safer.\n\nThe film comes from YouTube, which may show ads."
         }
       ],
       "instructions": [
@@ -146,7 +146,7 @@
           "options": [
             "Wide and flat",
             "Straight down, like a carrot",
-            "In a tight ball, right under the trunk"
+            "Only on the side that gets sun"
           ],
           "correctIndex": 0,
           "explanation": "That is why you dig a ring around the trunk, not a deep shaft."
@@ -177,7 +177,7 @@
             },
             {
               "at": 2.6,
-              "text": "Green noses everywhere."
+              "text": "Tulip leaves already."
             },
             {
               "at": 3.6,
@@ -188,14 +188,14 @@
               "text": "Poppies!"
             }
           ],
-          "speech": "Snowdrops first, then tulips. Both grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.\n\nThen come the big orange poppies. After flowering their leaves die back and leave a gap. Remember that gap for the summer.\n\nLook, don't taste: snowdrops and tulips are harmful if eaten, Oriental Poppies are poisonous. Wear gloves when you handle the bulbs. Tulips can irritate the skin."
+          "speech": "Snowdrops first, then tulips. Both grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.\n\nThen come the big orange poppies. After flowering their leaves die back and leave a gap. Remember that gap for the summer.\n\nLook, don't taste: all three are harmful if eaten. Wear gloves when you handle the bulbs. Tulips can irritate the skin."
         }
       ],
       "page": [
         "# Spring: who gets up first?",
         "Snowdrops and tulips grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.",
         "The Oriental Poppy is the loud one. It flowers when spring turns into summer, then its leaves die back and leave a hole. Remember that hole. Summer is about filling it.",
-        "**Look, don't taste:** snowdrops and tulips are harmful if eaten, Oriental Poppies are poisonous. Wear gloves when you handle the bulbs. Tulips can irritate the skin.",
+        "**Look, don't taste:** all three are harmful if eaten. Wear gloves when you handle the bulbs. Tulips can irritate the skin.",
         "Sources: [RHS, Snowdrop](https://www.rhs.org.uk/plants/7568/galanthus-nivalis/details), [RHS, How to grow tulips](https://www.rhs.org.uk/plants/tulip/growing-guide), [RHS, Oriental Poppy](https://www.rhs.org.uk/plants/12234/papaver-orientale/details), [NC State University, Oriental Poppy](https://plants.ces.ncsu.edu/plants/papaver-orientale/)"
       ],
       "quiz": [
@@ -223,11 +223,11 @@
           "questionText": "What does the Oriental Poppy leave behind after flowering?",
           "options": [
             "A gap in the border",
-            "Green leaves until winter",
+            "A thick carpet of leaves",
             "New flowers all summer long"
           ],
           "correctIndex": 0,
-          "explanation": "Its leaves die back. Somebody else has to fill the hole."
+          "explanation": "Its leaves die back after flowering. In summer another plant fills the gap."
         }
       ]
     },
@@ -278,7 +278,7 @@
             {
               "name": "Nasturtium",
               "month": 8.85,
-              "text": "And climbs on, when that turns brown.",
+              "text": "Then the nasturtium takes over.",
               "at": [
                 0.05,
                 0.0,
@@ -290,7 +290,7 @@
               ]
             }
           ],
-          "speech": "The poppy flowers and leaves a hole. Baby's Breath stands next to it and spreads its white cloud over the gap. When the cloud turns brown, a Nasturtium climbs over it.\n\nThree plants, one place, flowers from early summer to the first frost. This is Gertrude Jekyll's trick.\n\nLook, don't taste: Oriental Poppies are poisonous, and Baby's Breath is harmful if eaten. Baby's Breath and Nasturtium can irritate the skin."
+          "speech": "The poppy flowers and leaves a hole. Baby's Breath stands next to it and spreads its white cloud over the gap. A Nasturtium climbs over the cloud and hides it when it turns brown.\n\nThree plants, one place, flowers from early summer to the first frost. This is Gertrude Jekyll's trick.\n\nLook, don't taste: Oriental Poppies and Baby's Breath are harmful if eaten. Baby's Breath and Nasturtium can irritate the skin."
         },
         {
           "id": "climbers",
@@ -347,7 +347,7 @@
               ]
             }
           ],
-          "speech": "The Delphinium has finished. Cut its stems shorter and leave them standing, and a white Everlasting Pea can climb them. When the pea is over, a Clematis is led across.\n\nThis one takes patience. The climbers need several years before they are big enough.\n\nLook, don't taste: Delphinium is poisonous, and Clematis is harmful if eaten. Both can irritate the skin. Don't eat the pods or seeds of the pea."
+          "speech": "The Delphinium has finished. Cut its stems shorter and leave them standing, and a white Everlasting Pea can climb them. When the pea stops flowering, a Clematis takes its place on the same stems.\n\nThis one takes patience. The climbers need several years before they are big enough.\n\nLook, don't taste: all three are harmful if eaten. With the pea it is mainly the seeds. Delphinium and Clematis can also irritate the skin."
         },
         {
           "id": "walk",
@@ -364,11 +364,11 @@
           "moments": [
             {
               "at": 0,
-              "text": "Cool at the start."
+              "text": "Cool colours first."
             },
             {
               "at": 0.36,
-              "text": "Warmer."
+              "text": "Then warmer."
             },
             {
               "at": 0.6,
@@ -379,7 +379,7 @@
               "text": "And cool again."
             }
           ],
-          "speech": "Take a slow walk along the border. In this film the walk takes three months, from June to September.\n\nIt starts with cool blue. Then the colours warm up to orange and red. At the far end it turns cool again, in our border with purple Michaelmas Daisies. Gertrude Jekyll put the colours of her long border in this order."
+          "speech": "Take a slow walk along the border. In this film the walk takes three months, from June to September.\n\nIt starts with cool blue. Then the colours warm up to orange and red. At the far end it turns cool again, in our border with purple Michaelmas Daisies. Gertrude Jekyll put the colours of her long border in this order: the strongest reds and oranges in the middle.\n\nThe big red flowers are dahlias. They are harmful if eaten and can irritate the skin."
         }
       ],
       "page": [
@@ -387,7 +387,7 @@
         "A plant rarely flowers all summer. So Gertrude Jekyll planted teams. One plant fades and the next one grows over it.",
         "**In the middle of our border:** Oriental Poppy, then Baby's Breath, then Nasturtium.\n\n**On its left side:** Delphinium, then white Everlasting Pea, then Clematis.",
         "She also sorted the colours. Cool ones at both ends, the strongest reds and oranges in the middle.",
-        "**Look, don't taste:** Oriental Poppy and Delphinium are poisonous. Baby's Breath and Clematis are harmful if eaten. Don't eat the pods or seeds of the pea. Delphinium, Baby's Breath, Clematis and Nasturtium can irritate the skin.",
+        "**Look, don't taste:** Oriental Poppy, Baby's Breath, Delphinium, Clematis, dahlia and the seeds of the pea are harmful if eaten. Delphinium, Baby's Breath, Clematis and Nasturtium can irritate the skin.",
         "Sources: Gertrude Jekyll, [Colour in the Flower Garden](https://www.gutenberg.org/ebooks/50764), 1908, chapter VI. Hazards: see the plant pages of the [RHS](https://www.rhs.org.uk/plants) and [NC State University](https://plants.ces.ncsu.edu/)"
       ],
       "quiz": [
@@ -404,7 +404,7 @@
         {
           "questionText": "The Delphinium has flowered. What are its old stems good for?",
           "options": [
-            "They flower again in September",
+            "They keep the slugs away",
             "They keep the soil dry",
             "They hold up the next plant"
           ],
@@ -412,14 +412,14 @@
           "explanation": "Cut them shorter, leave them standing, and the pea has a ladder."
         },
         {
-          "questionText": "Where did she put the strongest reds and oranges?",
+          "questionText": "Where did Gertrude Jekyll put the strongest reds and oranges?",
           "options": [
             "At the left end",
             "In the middle",
             "At both ends"
           ],
           "correctIndex": 1,
-          "explanation": "Cool, hot, cool. The middle is the loud part."
+          "explanation": "Cool colours at both ends, hot ones in the middle."
         }
       ]
     },
@@ -435,7 +435,7 @@
           "after": "assets/morning.jpg",
           "beforeAlt": "The border in autumn: orange nasturtiums, dark red dahlias, purple daisies.",
           "afterAlt": "The same border after a night of frost: dahlias and nasturtiums hang down brown.",
-          "speech": "One cold night, and the border is a different one. Dahlias and nasturtiums can't stand frost. Their leaves hang down brown the next morning. Lamb's Ears stays as it is.\n\nThe nasturtium is finished. The dahlia isn't dead: its thick root, the tuber, is cut free, dug up and dried. It spends the winter indoors, where it doesn't freeze.\n\nWear gloves. Dahlias can irritate the skin, and they are harmful if eaten."
+          "speech": "One cold night, and the border is a different one. Dahlias and nasturtiums can't stand frost. Their leaves hang down brown the next morning. Lamb's Ears, the plant with the silver leaves in front, stays as it is.\n\nThe nasturtium is finished. The dahlia isn't dead: its thick root, the tuber, is still alive. Cut the brown plant down, dig the tuber up carefully and let it dry. It spends the winter indoors, where it doesn't freeze.\n\nWear gloves. Dahlias and nasturtiums can irritate the skin, and dahlias are harmful if eaten."
         },
         {
           "id": "plant",
@@ -457,7 +457,7 @@
               "url": "https://www.gardenersworld.com/how-to/grow-plants/how-to-plant-outdoors/"
             }
           ],
-          "speech": "Autumn is a good time to plant. The soil is still warm, and there is usually enough rain. This is a young Michaelmas Daisy.\n\nThe most important step is the quiet one: the plant goes in as deep as it sat in its pot.",
+          "speech": "Autumn is a good time to plant. The soil is still warm, and there is usually enough rain. This is a young Michaelmas Daisy, a tall purple flower for autumn.\n\nThe plant goes in as deep as it sat in its pot. That is the most important step.",
           "words": "up"
         },
         {
@@ -527,7 +527,7 @@
             "Ten times its own height"
           ],
           "correctIndex": 1,
-          "explanation": "Deep enough to stand well and sleep well."
+          "explanation": "A bulb 5 centimetres tall goes 10 to 15 centimetres deep."
         }
       ]
     },
@@ -567,7 +567,7 @@
               "text": "Good morning."
             }
           ],
-          "speech": "Snow on top, and nothing to see. Now look at the front, where the soil is cut open. The bulbs are awake. Their shoots climb through the soil while the border still looks empty.\n\nLeave some old stems standing until the new shoots come. Insects shelter in them, and birds eat the seeds.\n\nThen the first snowdrop is up, and the year starts again. Your turn: pick a pot or a square metre of ground, and take a photo of it in every season."
+          "speech": "Snow on top, and a few dry stems. Now look at the front, where the soil is cut open. The bulbs are awake. Their shoots climb through the soil while the border still looks empty.\n\nLeave some old stems standing until the new shoots come. Insects shelter in them, and birds eat the seeds.\n\nThen the first snowdrop is up, and the year starts again. Your turn: pick a pot or a square metre of ground, and take a photo of it in every season."
         }
       ],
       "page": [
@@ -596,7 +596,7 @@
             "Thrown away, they live for one summer"
           ],
           "correctIndex": 0,
-          "explanation": "The tubers spend the winter in a frost-free place. In spring they go out again."
+          "explanation": "The tubers spend the winter in a frost-free place. They go out again in late spring, when no more frost is expected."
         },
         {
           "questionText": "Why can old stems stay standing in winter?",

@@ -1,6 +1,6 @@
 # Winter
 
-Snow on top, and nothing to see. Now look at the front, where the soil is cut open. The bulbs are awake. Their shoots climb through the soil while the border still looks empty.
+Snow on top, and a few dry stems. Now look at the front, where the soil is cut open. The bulbs are awake. Their shoots climb through the soil while the border still looks empty.
 
 Leave some old stems standing until the new shoots come. Insects shelter in them, and birds eat the seeds.
 

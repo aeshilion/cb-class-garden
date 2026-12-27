@@ -19,7 +19,7 @@
       "Snowdrop"
     ],
     "correctIndex": 2,
-    "explanation": "The snowdrop comes up while everything else is still in bed."
+    "explanation": "It flowers in February, when the other plants are still below ground."
   },
   {
     "kind": "Final",
@@ -30,6 +30,6 @@
       "The plants were moved to a greenhouse"
     ],
     "correctIndex": 1,
-    "explanation": "Bulbs and roots sit in the soil until it gets warmer."
+    "explanation": "They wait as bulbs and roots until their time comes."
   }
 ]

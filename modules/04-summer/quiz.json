@@ -14,7 +14,7 @@
     "kind": "Final",
     "questionText": "The Delphinium has flowered. What are its old stems good for?",
     "options": [
-      "They flower again in September",
+      "They keep the slugs away",
       "They keep the soil dry",
       "They hold up the next plant"
     ],
@@ -23,13 +23,13 @@
   },
   {
     "kind": "Final",
-    "questionText": "Where did she put the strongest reds and oranges?",
+    "questionText": "Where did Gertrude Jekyll put the strongest reds and oranges?",
     "options": [
       "At the left end",
       "In the middle",
       "At both ends"
     ],
     "correctIndex": 1,
-    "explanation": "Cool, hot, cool. The middle is the loud part."
+    "explanation": "Cool colours at both ends, hot ones in the middle."
   }
 ]

@@ -1,4 +1,4 @@
-# Plant a perennial
+# Plant a Michaelmas Daisy
 
 Spoken text for later. The film has no voice yet.
 
@@ -18,7 +18,7 @@ Slide the plant out of its pot. If the roots run in circles, pull them apart gen
 
 Set it in. It should sit exactly as deep as it did in the pot.
 
-## 00:16 to 00:21 Fill and firm
+## 00:16 to 00:21 Fill and press
 
 Fill in the soil around it, and press it down firmly.
 
