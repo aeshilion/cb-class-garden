@@ -203,13 +203,18 @@ def snowcap(b, x, y, z):
         b.grid(np.stack([ax[:, None] + nx * bulge, ay[:, None] + ny * bulge, az[:, None] * (1 - down) + low[:, None] * down], -1)[None], lin("#e6edf5"))
 
 
+def thin(amount):
+    """Sinks the first and the last snow into the soil, so that its patches grow and shrink instead of popping up."""
+    return 0.06 * (1 - float(np.clip(amount / 0.25, 0, 1))) ** 1.5
+
+
 def snowfall(M, amount, caps, height):
     b = Bag()
     if amount > 0.01:
         x, y = np.meshgrid(np.linspace(-HALF + 0.004, HALF - 0.004, 420), np.linspace(FRONT + 0.004, 0.73, 150), indexing="ij")
         q = np.stack([x * 6, y * 6, 0 * x], -1)
         edge = np.minimum(1, np.minimum(np.minimum(x + HALF, HALF - x), y - FRONT) / 0.05 + 0.35)
-        lift = (0.085 * amount * (0.75 + 0.35 * fbm(q, 3, 40)) - 0.045 * (1 - amount) * (0.6 + 0.9 * fbm(q * 0.7, 3, 44))) * edge
+        lift = (0.085 * amount * (0.75 + 0.35 * fbm(q, 3, 40)) - 0.045 * (1 - amount) * (0.6 + 0.9 * fbm(q * 0.7, 3, 44)) - thin(amount)) * edge
         snowcap(b, x, y, ground(x, y) + 0.006 + lift)
         P = np.array([[c, 0.835, height + 0.012 * amount - 0.02 * (1 - amount)] for c, _ in caps])
         S = np.array([[w * 1.0, 0.30, 0.075 * amount + 0.002] for _, w in caps])

@@ -342,7 +342,7 @@ def plant_step(M, c, f):
     high = lambda p: float(ground(p[0], p[1]))
     dug = sum(move(f, (P["dig"] + 14 + 44 * i, 0), (P["dig"] + 24 + 44 * i, 1)) for i in range(3)) / 3
     back = move(f, (P["fill"] + 6, 0), (P["fill"] + 58, 1))
-    press = move(f, (P["fill"] + 76, 0), (P["fill"] + 84, 0.55), (P["fill"] + 96, 0.55), (P["fill"] + 104, 1))
+    press = move(f, (P["fill"] + 76, 0), (P["fill"] + 84, 0.55), (P["fill"] + 92, 0.55), (P["fill"] + 100, 1))
     depth = 0.176 * dug * (1 - back) - 0.022 * back * (1 - press) + 0.006 * press
     heap = move(f, (P["dig"] + 30, 0), (P["dig"] + 40, 0.34), (P["dig"] + 74, 0.34), (P["dig"] + 84, 0.68), (P["dig"] + 118, 0.68), (P["dig"] + 128, 1)) * (1 - back)
     wet = move(f, (P["water"] + 22, 0), (P["water"] + 70, 1), (P["wait"], 1), (P["end"] - 30, 0.0))
@@ -391,10 +391,11 @@ def plant_step(M, c, f):
         # Three trowels of soil.
         s0 = P["dig"]
         i = int(np.clip((f - s0) // 44, 0, 2)); g = f - s0 - 44 * i
-        sx = [-0.05, 0.06, 0.0][i]
-        side = move(g, (24, 0), (36, 1), (41, 1), (52 if i < 2 else 60, 0))
-        lift = move(g, (2, 0.16), (14, -0.165), (17, -0.165), (30, 0.15), (41, 0.15), (52, 0.16))
-        tip = move(g, (34, 0), (40, 1), (52, 0))
+        # The way back from the heap runs into the next scoop, so it is counted over all three.
+        sx = move(f - s0, (41, -0.05), (51, 0.06), (85, 0.06), (95, 0.0))
+        side = max(move(f - s0 - 44 * j, (24, 0), (36, 1), (41, 1), (51 if j < 2 else 60, 0)) for j in range(3))
+        lift = move(g, *((2, 0.16), (14, -0.165)) if i == 0 else ((6, 0.15), (15, -0.165)), (17, -0.165), (30, 0.15), (41, 0.15), (52, 0.16 if i == 2 else 0.15))
+        tip = max(move(f - s0 - 44 * j, (34, 0), (40, 1), (51, 0)) for j in range(3))
         away = max(move(f, (s0 - 16, 1.0), (s0 + 2, 0)), move(f, (s0 + 128, 0), (s0 + 146, 1.0)))
         dig = np.array([sx * (1 - side) + (HEAP[0] - 0.08) * side, (HOLE[1] - 0.012) * (1 - side) + HEAP[1] * side, base + lift])
         still = np.array([*TROWEL, high(TROWEL) - 0.085])
@@ -435,7 +436,7 @@ def plant_step(M, c, f):
     # Water, then mulch.
     if busy:
         g = f - P["water"]
-        away = move(g, (-10, 1), (8, 0), (66, 0), (82, 1))
+        away = move(g, (-3, 1), (12, 0), (66, 0), (82, 1))
         tilt = move(g, (6, 0), (20, 0.62), (58, 0.62), (68, 0))
         body, mouth, d = c["can"]
         rot = turn("y", -tilt)
@@ -502,7 +503,7 @@ def plant_step(M, c, f):
     right = path(f, (0, rim(1), DOWN, IN(1), 0.35), (34, rim(1), DOWN, IN(1), 0.35), (s0 - 18, grab(haft, 1), FW(1), IN(1), 0.95), (s0 + 146, grab(haft, 1), FW(1), IN(1), 0.95), (lo - 44 + 24, rim(1), DOWN, IN(1), 0.35) if False else (lo - 2, rim(1), FW(1), IN(1), 0.35),
                  (lo + 8, pp + A([0.13, 0.01, -0.02]), FW(1), IN(1), 0.35), (lo + 36, pp + A([0.13, 0.01, -0.02]), FW(1), IN(1), 0.35), (lo + 44, ball_(1), FW(1), IN(1), 0.35),
                  (le + 36, ball_(1), FW(1), IN(1), 0.35), (le + 58, cane(0.20), FW(1), FLOOR, 0.75), (le + 79, cane(0.20), FW(1), FLOOR, 0.75), (F + 7, shove(1, 0), FW(1), (-0.8, -0.2, -0.5), 0.3), (F + 58, shove(1, 0), FW(1), (-0.8, -0.2, -0.5), 0.3),
-                 (F + 68, flat(1), FW(1), FLOOR, 0.1), (F + 105, flat(1), FW(1), FLOOR, 0.1) , (T - 9, bow + A([0, 0.02, 0.028]), FW(1), FLOOR, 0.85), (T + 82, bow + A([0, 0.02, 0.028]), FW(1), FLOOR, 0.85),
+                 (F + 68, flat(1), FW(1), FLOOR, 0.1), (F + 100, flat(1), FW(1), FLOOR, 0.1), (T - 3, bow + A([0, 0.02, 0.028]), FW(1), FLOOR, 0.85), (T + 82, bow + A([0, 0.02, 0.028]), FW(1), FLOOR, 0.85),
                  (mu + 6, sprinkle(1), FW(1), FLOOR, 0.5), (mu + 48, sprinkle(1), FW(1), FLOOR, 0.5), (mu + 64, KNEE[1], (-0.1, -1, -0.45), FLOOR, 0.2))
     person(put, c["G"], left, right, upright=move(f, (mu + 46, 0), (mu + 66, 1)))
 
@@ -570,10 +571,10 @@ def bulb_step(M, c, f):
         plants.tulip(leaf, bloom, t, ROW)
     if f < 92:
         i = int(np.clip(f // 34, 0, 1)); g = f - 34 * i
-        sx = [-0.2, 0.2][i]
-        side = move(g, (20, 0), (28, 1), (31, 1), (40 if i == 0 else 48, 0))
-        lift = move(g, (2, 0.34), (13, -0.165), (15, -0.165), (24, 0.20), (31, 0.20), (40, 0.34))
-        tip = move(g, (26, 0), (31, 1), (40, 0))
+        sx = move(f, (31, -0.2), (41, 0.2))
+        side = max(move(f, (20, 0), (28, 1), (31, 1), (41, 0)), move(f, (54, 0), (62, 1), (65, 1), (82, 0)))
+        lift = move(f, (2, 0.34), (13, -0.165), (15, -0.165), (24, 0.20), (31, 0.20), (39, 0.22), (47, -0.165), (49, -0.165), (58, 0.20), (65, 0.20), (74, 0.34))
+        tip = max(move(f, (26, 0), (31, 1), (40, 0)), move(f, (60, 0), (65, 1), (74, 0)))
         enter = move(f, (68, 0), (90, 1.0))
         place = np.array([sx * (1 - side) + (HEAP[0] - 0.06) * side, (HOLE[1] - 0.012) * (1 - side) + HEAP[1] * side, float(g0[2]) + lift + enter * 0.9])
         rot = turn("y", 0.25 * side + 1.15 * tip) @ turn("x", -0.16 - 0.5 * side * (1 - tip))
@@ -597,7 +598,7 @@ def bulb_step(M, c, f):
     if s > 0.01:
         x, y = np.meshgrid(np.linspace(-W + 0.004, W - 0.004, 200), np.linspace(FRONT + 0.004, REAR - 0.004, 100), indexing="ij")
         q = np.stack([x * 6, y * 6, 0 * x], -1)
-        zz = ground(x, y) + 0.006 + 0.075 * s * (0.75 + 0.35 * fbm(q, 3, 40)) - 0.045 * (1 - s) * (0.6 + 0.9 * fbm(q * 0.7, 3, 44))
+        zz = ground(x, y) + 0.006 + 0.075 * s * (0.75 + 0.35 * fbm(q, 3, 40)) - 0.045 * (1 - s) * (0.6 + 0.9 * fbm(q * 0.7, 3, 44)) - scene.thin(s)
         scene.snowcap(snow, x, y, zz)
     for name, bag, mat in (("leaf", leaf, "leaf"), ("bloom", bloom, "bloom"), ("wood", wood, "wood"), ("steel", steel, "steel"), ("loose", crumbs, "soil"), ("snow", snow, "snow")):
         put(name, bag, M[mat])
