@@ -637,7 +637,7 @@
           "title": "The iris",
           "poster": "assets/iris.jpg",
           "turn": 120,
-          "way": 1,
+          "way": -1,
           "open": 167,
           "shut": 191,
           "end": 407,
@@ -645,15 +645,15 @@
           "coming": "Here comes a bee.",
           "stops": [
             {
-              "at": 246,
+              "at": 240,
               "text": "It lands on the lower petal."
             },
             {
-              "at": 300,
+              "at": 262,
               "text": "A small lip wipes old pollen off its back."
             },
             {
-              "at": 350,
+              "at": 300,
               "text": "Deeper in, it gets new pollen."
             }
           ],
@@ -697,11 +697,11 @@
               "text": "Tightly rolled."
             },
             {
-              "at": 0.3,
+              "at": 0.2,
               "text": "It lets go."
             },
             {
-              "at": 0.6,
+              "at": 0.76,
               "text": "Three down, three up."
             },
             {

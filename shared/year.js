@@ -235,7 +235,7 @@ function flower() {
     next = null; line.textContent = '';
     if (!stop) say(data.away);
     film(stop ? stop.at : end, () => {
-      if (!stop) { show(0); mark(0); return; }
+      if (!stop) { show(0); mark(0); say(title, 'Drag to turn it.'); return; }
       say(stop.text, 'Tap to go on.');
       next = () => fly(i + 1);
     });
@@ -266,7 +266,7 @@ function flower() {
     const by = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, Home: 0 }[e.key];
     if (by === undefined) return;
     e.preventDefault(); mark(0); say(title);
-    if (f >= turn) rest(() => round(by)); else { cancelAnimationFrame(raf); round(by ? f + data.way * by : 0); }
+    if (f >= turn) rest(() => round(data.way * by)); else { cancelAnimationFrame(raf); round(by ? f + data.way * by : 0); }
   });
   whenSeen(() => { if (calm) { show(0); say(title, 'Drag to turn it.'); } else spin(); });
 }

@@ -20,7 +20,7 @@ work() { ffmpeg -nostdin -v error -y -framerate 24 -i "$in/$1/%04d.png" $silence
   -map "[v]" -map 2:a $x264 -crf 19 -g 24 -c:a aac -b:a 32k -shortest modules/05-autumn/instructions/plant.mp4
 [ -d "$in/bulbs" ] && work bulbs modules/05-autumn/instructions/bulbs.mp4
 last=$(node -p "String(Math.round(require('./data/films.json').divide.seconds * 24) - 1).padStart(4, 0)")
-if [ -f "$in/divide/$last.png" ]; then poster divide/0600 divide && work divide modules/07-iris/instructions/divide.mp4
+if [ -f "$in/divide/$last.png" ]; then poster divide/0108 divide && work divide modules/07-iris/instructions/divide.mp4
 elif [ -d "$in/divide" ]; then echo "divide skipped: no picture $last.png. Does \"seconds\" in data/films.json fit?"; fi
 # the hedge film ends in the bare border and then in the same border in July
 [ -d "$in/thuja" ] && ffmpeg -nostdin -v error -y -framerate 24 -i "$in/thuja/%04d.png" -framerate 24 -loop 1 -t 3.5 -i "$in/thuja/0756.png" -framerate 24 -loop 1 -t 4.5 -i "$in/year/0307.png" $silence -filter_complex \
