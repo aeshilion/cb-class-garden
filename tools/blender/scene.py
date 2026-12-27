@@ -276,7 +276,7 @@ def draw(M, t, caps, height):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--out", required=True); a.add_argument("--months"); a.add_argument("--frames"); a.add_argument("--per-month", type=int, default=48)
-    a.add_argument("--size", default="1920x1080"); a.add_argument("--samples", type=int, default=128); a.add_argument("--shot"); a.add_argument("--every", type=int, default=1); a.add_argument("--walk", type=float)
+    a.add_argument("--size", default="1920x1080"); a.add_argument("--samples", type=int, default=128); a.add_argument("--shot"); a.add_argument("--every", type=int, default=1); a.add_argument("--walk")
     a.add_argument("--eye"); a.add_argument("--target"); a.add_argument("--lens", type=float)
     a = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
     os.makedirs(a.out, exist_ok=True)
@@ -303,11 +303,13 @@ def main():
             lo, hi = map(int, a.frames.split(":"))
             jobs = [(f"{i:04d}", i / a.per_month) for i in range(lo, hi, a.every)]
         run = lambda t: draw(M, t, caps, height)
-        if a.walk is not None:  # one moment in the year, the camera walks along the border; --per-month is the length
-            draw(M, a.walk, caps, height)
+        if a.walk:  # "from,to": the camera walks along the border while the months pass; --per-month is the length
+            m0, m1 = map(float, a.walk.split(","))
             def run(k):
-                x = -1.75 + 3.5 * k
-                look(sc.camera, (x + 0.22, -2.75, 0.86), (x, 0.1, 0.40), 34)
+                draw(M, m0 + (m1 - m0) * k, caps, height)
+                x, q = -1.75 + 3.5 * k, min(k / 0.38, 1.0)
+                tall = 1 - q * q * (3 - 2 * q)  # the blue towers need more room above
+                look(sc.camera, (x + 0.22, -2.75 - 0.75 * tall, 0.86 + 0.1 * tall), (x + 0.12 * tall, 0.1, 0.40 + 0.2 * tall), 34)
                 sc.camera.data.dof.use_dof = True
                 sc.camera.data.dof.focus_distance, sc.camera.data.dof.aperture_fstop = 2.75, 0.9
     for name, x in jobs:

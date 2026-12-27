@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "Final",
+    "questionText": "The old hedge has to go. What do you look for before you cut?",
+    "options": [
+      "Ripe seeds",
+      "Birds' nests",
+      "Yellow needles"
+    ],
+    "correctIndex": 1,
+    "explanation": "If birds are nesting in it, the hedge waits."
+  },
+  {
+    "kind": "Final",
+    "questionText": "Why do you leave a tall piece of trunk standing?",
+    "options": [
+      "So that the roots stay moist",
+      "So that new branches can grow",
+      "So that you have a lever to rock the roots loose"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cut it short and you have nothing left to push."
+  },
+  {
+    "kind": "Final",
+    "questionText": "How do thuja roots grow?",
+    "options": [
+      "Wide and flat",
+      "Straight down, like a carrot",
+      "In a tight ball, right under the trunk"
+    ],
+    "correctIndex": 0,
+    "explanation": "That is why you dig a ring around the trunk, not a deep shaft."
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "fps": 24,
+  "thuja": {
+    "title": "Dig out an old thuja hedge by hand",
+    "head": "First, the old hedge goes",
+    "file": "modules/02-room/instructions/thuja.mp4",
+    "chapters": [
+      {"at": 0, "word": "Look for nests", "text": "Birds at home? Then the hedge waits. The main nesting season runs from early March to early August.", "speech": "An old hedge of thuja stands where the border will be. Before anything else, look inside. If birds are nesting, the hedge waits."},
+      {"at": 48, "word": "Branches off", "text": "Wear gloves and eye protection: thuja is poisonous and its sap irritates. Leave the trunks tall, about 1.2 metres. You will need them.", "speech": "Gloves on, glasses on. Thuja is poisonous, and its sap irritates skin and eyes. Take the branches off, and leave the trunks tall."},
+      {"at": 204, "word": "Dig a ring", "text": "Dig a trench around the trunk. Thuja roots sit wide and flat, so go around, not down. Stop if you meet a cable or a pipe.", "speech": "Now dig a ring around the trunk. Thuja roots sit wide and flat. So you go around, not down."},
+      {"at": 324, "word": "Cut the roots", "text": "Cut every thick root you find with a saw or long-handled cutters.", "speech": "Every thick root you find gets cut. One after the other, all the way round."},
+      {"at": 420, "word": "Rock it", "text": "Push the tall trunk back and forth. It is your lever. Where it still holds, there is one more root.", "speech": "Now you know why the trunk is still tall. It is your lever. Rock it. If it still holds, there is one more root."},
+      {"at": 528, "word": "Out it comes", "text": "The flat plate of roots tips over in one piece. It is heavy: work in pairs and stand to the side.", "speech": "And over it goes. The whole plate of roots, in one piece. It is heavy, so do this in pairs."},
+      {"at": 624, "word": "Fill and wait", "text": "Fill the hole with soil and tread it down. Let it settle for some weeks, then top it up.", "speech": "Fill the hole, tread it down, and let it settle for a few weeks. Then top it up."},
+      {"at": 744, "word": "Room for a border", "text": "Loosen the soil and mix in compost. Now there is space for something new.", "speech": "Loosen the soil, mix in compost. There. Room for a border."}
+    ],
+    "seconds": 37
+  },
+  "planting": {
+    "title": "Plant a perennial",
+    "head": "Plant a daisy",
+    "file": "modules/05-autumn/instructions/plant.mp4",
+    "chapters": [
+      {"at": 0, "word": "Soak it", "text": "Stand the pot in water until the soil in it is wet through.", "speech": "First, a drink. Stand the pot in water until the soil inside is wet through."},
+      {"at": 84, "word": "Dig", "text": "Make the hole as deep as the pot and a bit wider.", "speech": "Dig a hole. As deep as the pot, and a bit wider."},
+      {"at": 228, "word": "Loosen the roots", "text": "Slide the plant out. If the roots run in circles, pull them apart gently.", "speech": "Slide the plant out of its pot. If the roots run in circles, pull them apart gently."},
+      {"at": 312, "word": "Same level", "text": "The plant sits exactly as deep as it sat in its pot.", "speech": "Set it in. It should sit exactly as deep as it did in the pot."},
+      {"at": 396, "word": "Fill and firm", "text": "Fill in the soil and press it down, so that no air pockets stay around the roots.", "speech": "Fill in the soil around it, and press it down firmly."},
+      {"at": 516, "word": "Water", "text": "Water it well, even if it is about to rain.", "speech": "Now water it well. Yes, even if it looks like rain."},
+      {"at": 600, "word": "Tuck it in", "text": "Spread 5 to 7 centimetres of mulch, a loose layer of bark or compost. Keep it about 10 centimetres away from the stems.", "speech": "Last, a blanket of mulch, five to seven centimetres thick. Keep it away from the stems."},
+      {"at": 696, "word": "Roots do the rest", "text": "Below ground the plant is already moving in.", "speech": "You see nothing now. But below ground, it is already moving in."}
+    ],
+    "seconds": 33
+  },
+  "bulbs": {
+    "title": "Plant tulip bulbs",
+    "head": "Bury some tulips",
+    "file": "modules/05-autumn/instructions/bulbs.mp4",
+    "chapters": [
+      {"at": 0, "word": "Dig deep", "text": "The hole is two to three times as deep as the bulb is tall. Wear gloves: tulip bulbs can irritate the skin.", "speech": "Tulips go in deep. Two to three times as deep as the bulb is tall."},
+      {"at": 96, "word": "Pointed end up", "text": "Set the bulbs with the pointed end up and at least two bulb widths apart.", "speech": "The pointed end looks up. And leave a little space between them."},
+      {"at": 192, "word": "Cover", "text": "Fill in the soil and press it down gently.", "speech": "Cover them, press gently, done."},
+      {"at": 276, "word": "Now wait for April", "text": "Roots first, then a shoot. The flower follows in spring.", "speech": "Now winter works for you. First roots, then a shoot. And in April, this."}
+    ],
+    "seconds": 18.5
+  }
+}

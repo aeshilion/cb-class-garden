@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "Final",
+    "questionText": "How can snowdrops and tulips start so early?",
+    "options": [
+      "Their leaves stay green all winter",
+      "Their food is stored in a bulb",
+      "Their seeds sprout under the snow"
+    ],
+    "correctIndex": 1,
+    "explanation": "The bulb was filled the year before."
+  },
+  {
+    "kind": "Final",
+    "questionText": "Someone wants to taste a snowdrop. What do you say?",
+    "options": [
+      "Yes, but only the white petals",
+      "Yes, once it has been washed",
+      "No, it is harmful if eaten"
+    ],
+    "correctIndex": 2,
+    "explanation": "Several plants in this border are. Look, don't taste."
+  },
+  {
+    "kind": "Final",
+    "questionText": "What does the Oriental Poppy leave behind after flowering?",
+    "options": [
+      "A gap in the border",
+      "Green leaves until winter",
+      "New flowers all summer long"
+    ],
+    "correctIndex": 0,
+    "explanation": "Its leaves die back. Somebody else has to fill the hole."
+  }
+]

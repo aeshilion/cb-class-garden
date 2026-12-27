@@ -1,1 +1,185 @@
-{"schema":"class-builder-mapping/1","type":"gardening","slug":"one-border-four-seasons","course":{"title":"One Border, Four Seasons","description":"Stub.","level":"Beginner","language":"en","free":true,"lastUpdated":"2026-12-27","image":"assets/cover.jpg","setupRequirements":[]},"modules":[{"number":1,"id":"01-year","title":"The year","knowledge":"modules/01-year/README.md","slides":["modules/01-year/slides/01-year.html"],"narration":["modules/01-year/slides/01-year.md"],"instructions":[{"title":"Plant","video":"modules/01-year/instructions/plant.mp4","index":"modules/01-year/instructions/plant.vtt"}],"quiz":"modules/01-year/quiz.json"}]}
+{
+  "schema": "class-builder-mapping/1",
+  "type": "gardening",
+  "slug": "one-border-four-seasons",
+  "course": {
+    "title": "One Border, Four Seasons",
+    "description": "course.md",
+    "level": "Beginner",
+    "language": "en",
+    "free": true,
+    "lastUpdated": "2026-12-27",
+    "passingScorePercent": 60,
+    "image": "assets/cover.jpg",
+    "setupRequirements": []
+  },
+  "modules": [
+    {
+      "number": 1,
+      "id": "01-year",
+      "title": "A whole year in your hand",
+      "knowledge": "modules/01-year/README.md",
+      "slides": [
+        "modules/01-year/slides/year.html"
+      ],
+      "narration": [
+        "modules/01-year/slides/year.md"
+      ],
+      "quiz": "modules/01-year/quiz.json"
+    },
+    {
+      "number": 2,
+      "id": "02-room",
+      "title": "Make room",
+      "knowledge": "modules/02-room/README.md",
+      "slides": [
+        {
+          "file": "modules/02-room/slides/hedge.html",
+          "sources": [
+            {
+              "title": "Royal Horticultural Society: Stump removal",
+              "url": "https://www.rhs.org.uk/plants/types/trees/stump-removal"
+            },
+            {
+              "title": "German Federal Institute for Risk Assessment: Arbor vitae",
+              "url": "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/arbor-vitae/"
+            }
+          ]
+        },
+        {
+          "file": "modules/02-room/slides/gardener.html",
+          "sources": [
+            {
+              "title": "Film by Garten-mit-Rendite on YouTube: Thuja entfernen mit Wurzel, alles von Hand",
+              "url": "https://www.youtube.com/watch?v=tSgfvSwTFaM"
+            }
+          ]
+        }
+      ],
+      "narration": [
+        "modules/02-room/slides/hedge.md",
+        "modules/02-room/slides/gardener.md"
+      ],
+      "instructions": [
+        {
+          "title": "Dig out an old thuja hedge by hand",
+          "video": "modules/02-room/instructions/thuja.mp4",
+          "index": "modules/02-room/instructions/thuja.vtt"
+        }
+      ],
+      "quiz": "modules/02-room/quiz.json"
+    },
+    {
+      "number": 3,
+      "id": "03-spring",
+      "title": "Spring: who gets up first?",
+      "knowledge": "modules/03-spring/README.md",
+      "slides": [
+        "modules/03-spring/slides/spring.html"
+      ],
+      "narration": [
+        "modules/03-spring/slides/spring.md"
+      ],
+      "quiz": "modules/03-spring/quiz.json"
+    },
+    {
+      "number": 4,
+      "id": "04-summer",
+      "title": "Summer: the relay",
+      "knowledge": "modules/04-summer/README.md",
+      "slides": [
+        {
+          "file": "modules/04-summer/slides/relay.html",
+          "sources": [
+            {
+              "title": "Gertrude Jekyll: Colour in the Flower Garden, 1908, chapter VI",
+              "url": "https://www.gutenberg.org/ebooks/50764"
+            }
+          ]
+        },
+        {
+          "file": "modules/04-summer/slides/climbers.html",
+          "sources": [
+            {
+              "title": "Gertrude Jekyll: Colour in the Flower Garden, 1908, chapter VI",
+              "url": "https://www.gutenberg.org/ebooks/50764"
+            }
+          ]
+        },
+        {
+          "file": "modules/04-summer/slides/walk.html",
+          "sources": [
+            {
+              "title": "Gertrude Jekyll: Colour in the Flower Garden, 1908, chapter VI",
+              "url": "https://www.gutenberg.org/ebooks/50764"
+            }
+          ]
+        }
+      ],
+      "narration": [
+        "modules/04-summer/slides/relay.md",
+        "modules/04-summer/slides/climbers.md",
+        "modules/04-summer/slides/walk.md"
+      ],
+      "quiz": "modules/04-summer/quiz.json"
+    },
+    {
+      "number": 5,
+      "id": "05-autumn",
+      "title": "Autumn: one cold night",
+      "knowledge": "modules/05-autumn/README.md",
+      "slides": [
+        "modules/05-autumn/slides/frost.html",
+        {
+          "file": "modules/05-autumn/slides/plant.html",
+          "sources": [
+            {
+              "title": "Royal Horticultural Society: Planting perennials",
+              "url": "https://www.rhs.org.uk/advice/profile?pid=867"
+            }
+          ]
+        },
+        {
+          "file": "modules/05-autumn/slides/bulbs.html",
+          "sources": [
+            {
+              "title": "Royal Horticultural Society: How to grow tulips",
+              "url": "https://www.rhs.org.uk/plants/tulip/growing-guide"
+            }
+          ]
+        }
+      ],
+      "narration": [
+        "modules/05-autumn/slides/frost.md",
+        "modules/05-autumn/slides/plant.md",
+        "modules/05-autumn/slides/bulbs.md"
+      ],
+      "instructions": [
+        {
+          "title": "Plant a perennial",
+          "video": "modules/05-autumn/instructions/plant.mp4",
+          "index": "modules/05-autumn/instructions/plant.vtt"
+        },
+        {
+          "title": "Plant tulip bulbs",
+          "video": "modules/05-autumn/instructions/bulbs.mp4",
+          "index": "modules/05-autumn/instructions/bulbs.vtt"
+        }
+      ],
+      "quiz": "modules/05-autumn/quiz.json"
+    },
+    {
+      "number": 6,
+      "id": "06-winter",
+      "title": "Winter: look below",
+      "knowledge": "modules/06-winter/README.md",
+      "slides": [
+        "modules/06-winter/slides/below.html"
+      ],
+      "narration": [
+        "modules/06-winter/slides/below.md"
+      ],
+      "quiz": "modules/06-winter/quiz.json"
+    }
+  ]
+}

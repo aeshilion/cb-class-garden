@@ -1,0 +1,105 @@
+/* One stage of 1280 x 720 for every slide. The class player draws it at about a third of its size, a phone at a fifth. */
+:root { --ink: #2A1C12; --paper: #F4EBDD; --soil: #2E1E13; --leaf: #38562C; font-size: 44px; }
+:root.phone { font-size: 70px; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--soil); }
+main { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; color: var(--ink); font: 500 1rem/1.25 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+video, .still, .shade { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; object-fit: cover; pointer-events: none; }
+h1 { font: 700 2.35rem/1 ui-serif, "New York", Georgia, serif; letter-spacing: -.02em; text-wrap: balance; }
+.says { position: absolute; left: 44px; top: 34px; right: 44px; pointer-events: none; }
+.says p { margin-top: .3rem; min-height: 1.25em; }
+.phone .says { left: 32px; top: 22px; right: 32px; }
+.phone h1 { font-size: 1.75rem; }
+/* over the border the words keep to the right: the tall blue towers stand on the left */
+.year .says, .relay .says { display: flex; flex-direction: row-reverse; align-items: baseline; gap: .8rem; text-align: right; }
+.year .says p { margin: 0; }
+.year .says > * { white-space: nowrap; }
+.relay h1 { max-width: 760px; font-size: 1.6rem; }
+button, .go { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.go { display: inline-flex; align-items: center; justify-content: center; min-height: 128px; padding: 0 1.5rem; background: var(--leaf); color: #fff; font-weight: 650; text-decoration: none; }
+.phone .go { min-height: 210px; }
+:focus-visible { outline: 8px solid #fff; outline-offset: -8px; box-shadow: inset 0 0 0 12px var(--ink); }
+[hidden] { display: none !important; }
+
+/* the year: drag anywhere */
+.drag { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline-offset: -8px; }
+.drag:active { cursor: grabbing; }
+.track { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: linear-gradient(transparent, rgb(46 30 19 / .82) 65%); pointer-events: none; }
+.track ol { display: flex; list-style: none; padding: 0; position: absolute; inset: 0; color: #fff; }
+.track li { flex: 1; text-align: center; padding-top: 30px; font-size: .84rem; font-weight: 550; opacity: .75; }
+.track li.now { opacity: 1; font-weight: 800; }
+.track i { position: absolute; bottom: 0; left: 0; height: 12px; width: 100%; transform-origin: 0 0; background: #E9B44C; }
+.phone .track { height: 60px; }
+.phone .track li { visibility: hidden; }
+.phone .track i { height: 26px; }
+.name { position: absolute; pointer-events: none; padding: .12rem .5rem .2rem; background: var(--soil); color: #fff; max-width: 640px; line-height: 1.15; }
+.name b { display: block; font-weight: 700; }
+.name span { font-size: .8rem; }
+.phone .name { max-width: 1000px; }
+.name::after { content: ""; position: absolute; left: var(--foot, 50%); top: 100%; width: 6px; height: 46px; margin-left: -3px; background: var(--soil); }
+.below video { transform: scale(1.62); transform-origin: 50% 88%; }
+
+/* the walk: the words stand on the dark soil */
+.walk .says { z-index: 2; top: auto; bottom: 44px; color: #fff; display: flex; align-items: baseline; gap: .8rem; }
+.walk .says p { margin: 0; }
+.walk .track, .film::after { height: 280px; }
+.phone .walk .says { bottom: 48px; }
+
+/* where the picture is busy, the words get a dark ground */
+.film::after, .below::before, .real::before { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+.film::after { bottom: 0; background: linear-gradient(transparent, rgb(30 19 11 / .86) 62%); }
+.below::before, .real::before { top: 0; height: 230px; z-index: 1; background: linear-gradient(rgb(30 19 11 / .86) 45%, transparent); }
+.real::before { height: 100%; background: linear-gradient(90deg, rgb(30 19 11 / .88) 30%, transparent 75%); }
+.below .says, .real .says, .real .go, .film .says, .film .steps { z-index: 2; }
+.below .says, .real .says, .film .says, .film .big { color: #fff; }
+.film .says { top: auto; bottom: 108px; }
+.film .says h1 { font-size: 1.75rem; }
+.real .credit, .real .screen { z-index: 3; }
+.phone .film .says { top: auto; bottom: 130px; }
+
+/* the relay */
+.steps { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 4px; height: 150px; }
+.steps button { flex: 1 1 0; min-width: 0; background: var(--soil); color: #fff; line-height: 1.12; font-weight: 600; transition: background .25s; }
+.steps button small { display: block; font-size: .8rem; font-weight: 500; opacity: .85; }
+.steps button[aria-current] { background: #E9B44C; color: var(--ink); font-weight: 750; }
+.phone .steps { height: 215px; }
+.phone .steps button { font-size: .78rem; }
+.phone .steps small { display: none; }
+.shade { transition: opacity .5s; opacity: 0; }
+.shade.on { opacity: 1; }
+.relay .says { transition: color .5s; }
+.phone .relay h1 { max-width: 1000px; font-size: 1.3rem; }
+.shade.on ~ .says { color: #fff; }
+
+/* the working films */
+.film .steps { height: 74px; }
+.film .steps button { position: relative; background: rgb(46 30 19 / .8); }
+.film .steps button[aria-current] { background: rgb(46 30 19 / .8); }
+.film .steps button::after { content: ""; position: absolute; inset: 0; background: #E9B44C; transform: scaleX(var(--done, 0)); transform-origin: 0 0; }
+.film .steps button:not(:first-child) { box-shadow: -4px 0 #cbb89c; }
+.phone .film .steps { height: 100px; }
+/* films with free sky above: the words go there, so that the hole stays in sight */
+.up::after { content: none; }
+.film.up .says, .film.up .big { top: 34px; bottom: auto; left: auto; right: 44px; color: var(--ink); text-align: right; }
+.film.up .says h1, .film.up .big { max-width: 480px; }
+.phone .film.up .says, .phone .film.up .big { right: 32px; }
+.phone .film.up .big { font-size: 1.4rem; }
+.film .says, .film .big { z-index: 2; }
+.tap { position: absolute; inset: 0; width: 100%; height: 646px; }
+.big { position: absolute; left: 44px; bottom: 108px; pointer-events: none; }
+.phone .big { left: 32px; bottom: 130px; }
+
+/* before and after */
+.cut { clip-path: inset(0 0 0 var(--x)); }
+.bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 10px; margin-left: -5px; background: #fff; pointer-events: none; }
+.bar::after { content: "↔"; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 1.6rem; font-weight: 700; }
+.side { position: absolute; bottom: 40px; color: #fff; font-weight: 700; padding: .1rem .5rem .18rem; background: var(--soil); pointer-events: none; }
+
+/* a real gardener */
+.screen { position: absolute; inset: 0; background: #000; }
+.screen iframe { position: absolute; left: 0; top: 0; border: 0; width: calc(100% / 2.6); height: calc(100% / 2.6); transform: scale(2.6); transform-origin: 0 0; }
+.phone .screen iframe { width: 25%; height: 25%; transform: scale(4); }
+.credit { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 44px 22px; background: var(--soil); color: #fff; font-size: .82rem; }
+.credit a { color: inherit; }
+.phone .credit { padding: 10px 32px 14px; font-size: .62rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

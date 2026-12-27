@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "Final",
+    "questionText": "First frost. Which plant hangs down brown the next morning?",
+    "options": [
+      "Lamb's Ears",
+      "The dahlia",
+      "None of them"
+    ],
+    "correctIndex": 1,
+    "explanation": "Its leaves can't stand frost. The tuber below can be saved."
+  },
+  {
+    "kind": "Final",
+    "questionText": "How deep does a Michaelmas Daisy from a pot go into the ground?",
+    "options": [
+      "As deep as it sat in its pot",
+      "Twice as deep as its pot",
+      "Half as deep as its pot"
+    ],
+    "correctIndex": 0,
+    "explanation": "Same level as before. Then press the soil down and water it."
+  },
+  {
+    "kind": "Final",
+    "questionText": "Which way does a tulip bulb go into the hole?",
+    "options": [
+      "Flat end up",
+      "On its side",
+      "Pointed end up"
+    ],
+    "correctIndex": 2,
+    "explanation": "The shoot comes out of the point."
+  },
+  {
+    "kind": "Final",
+    "questionText": "How deep do you plant a tulip bulb?",
+    "options": [
+      "Just under the surface",
+      "Two to three times its own height",
+      "Ten times its own height"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deep enough to stand well and sleep well."
+  }
+]

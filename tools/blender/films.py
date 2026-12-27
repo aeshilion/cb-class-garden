@@ -316,7 +316,7 @@ def plant_step(M, c, f):
     x = move(f, (P["loosen"] - 26, bx), (P["loosen"] + 6, 0.0))
     y = move(f, (P["loosen"] - 26, by), (P["loosen"] + 6, CROWN[1]))
     z = move(f, (0, floor + 0.62), (30, floor + 0.215), (P["loosen"] - 44, floor + 0.215), (P["loosen"] - 22, floor + 0.62), (P["loosen"] + 6, base + 0.36), (P["level"] + 6, base + 0.36), (P["level"] + 36, base + 0.004))
-    grow = move(f, (P["wait"], 1), (P["end"] - 24, 1.95))
+    grow = move(f, (P["wait"], 1), (P["end"] - 24, 1.6))
     bl = move(f, (P["wait"] + 4, 0.55), (P["wait"] + 36, 0.05), (P["end"] - 40, 0.1), (P["end"] - 12, 1))
     leaf, bloom = Bag(), Bag()
     a, b = daisy(grow, bl)
@@ -527,4 +527,11 @@ def bulb_step(M, c, f):
         put(name, bag, M[mat])
 
 
-SHOTS = dict(planting=(plant_prepare, plant_step), bulbs=(bulb_prepare, bulb_step))
+def _thuja(name):
+    def call(*a):
+        import thuja
+        return getattr(thuja, name)(*a)
+    return call
+
+
+SHOTS = dict(planting=(plant_prepare, plant_step), bulbs=(bulb_prepare, bulb_step), thuja=(_thuja("prepare"), _thuja("step")))

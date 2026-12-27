@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "Final",
+    "questionText": "The poppy is gone and leaves a hole. What did Gertrude Jekyll do?",
+    "options": [
+      "She let the plant next to it grow over the gap",
+      "She sowed new poppies in the same place",
+      "She covered the gap with stones"
+    ],
+    "correctIndex": 0,
+    "explanation": "Baby's Breath spreads over the gap, and later a Nasturtium spreads over Baby's Breath."
+  },
+  {
+    "kind": "Final",
+    "questionText": "The Delphinium has flowered. What are its old stems good for?",
+    "options": [
+      "They flower again in September",
+      "They keep the soil dry",
+      "They hold up the next plant"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cut them shorter, leave them standing, and the pea has a ladder."
+  },
+  {
+    "kind": "Final",
+    "questionText": "Where did she put the strongest reds and oranges?",
+    "options": [
+      "At the left end",
+      "In the middle",
+      "At both ends"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cool, hot, cool. The middle is the loud part."
+  }
+]

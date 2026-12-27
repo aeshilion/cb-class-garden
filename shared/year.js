@@ -1,1 +1,205 @@
-document.title="js ok";
+'use strict';
+const root = document.documentElement, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
+root.classList.toggle('phone', Math.min(screen.width, screen.height) < 600);
+const stage = $('main'), data = JSON.parse($('#data').textContent);
+let scale = 1;
+function fit() {
+  scale = Math.min(innerWidth / 1280, innerHeight / 720) || 1;
+  stage.style.transform = `translate(${(innerWidth - 1280 * scale) / 2}px, ${(innerHeight - 720 * scale) / 2}px) scale(${scale})`;
+}
+addEventListener('resize', fit); fit();
+
+/** Runs once the slide is really on screen: the player may load it in the background. */
+function whenSeen(run) {
+  const eye = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { eye.disconnect(); run(); } }, { threshold: 0.4 });
+  eye.observe(stage);
+}
+
+/** Shows any second of a film without letting jumps pile up. */
+function seeker(video) {
+  let want = null;
+  const go = () => { if (want !== null && !video.seeking && video.readyState) { const t = want; want = null; if (Math.abs(video.currentTime - t) > 0.012) video.currentTime = t; } };
+  video.addEventListener('seeked', go);
+  video.addEventListener('loadeddata', go);
+  return (t) => { want = clamp(t, 0, (video.duration || 1e6) - 0.02); go(); };
+}
+
+// ---------- the year in the border: drag it, tap a plant ----------
+function year() {
+  const video = $('video'), seek = seeker(video), { from, to, moments, plants, zoom } = data, span = to - from;
+  const head = $('h1'), line = $('.says p'), drag = $('.drag'), fill = $('.track i'), letters = $$('.track li'), tag = $('.name');
+  let t = data.start ?? from, raf = 0, touched = false;
+  const second = (m) => ((m % 12 + 12) % 12) * data.perMonth + 0.02;
+
+  function words() {
+    const m = Math.floor(((t % 12) + 12) % 12);
+    head.textContent = moments ? moments.findLast((x) => t >= x.at - 0.001)?.text ?? moments[0].text : MONTHS[m];
+    letters.forEach((l) => l.classList.toggle('now', Number(l.dataset.m) === m));
+    fill.style.transform = `scaleX(${clamp((t - from) / span, 0, 1)})`;
+    drag.setAttribute('aria-valuenow', (t - from).toFixed(1));
+    drag.setAttribute('aria-valuetext', MONTHS[m]);
+  }
+  function show(m) { t = clamp(m, from, to - 0.02); seek(second(t)); words(); }
+  function hush() { cancelAnimationFrame(raf); raf = 0; video.pause(); }
+  function hint(text) { line.textContent = text; }
+
+  /** Plays by the clock, so a season may run across New Year. */
+  function play(until, speed, done) {
+    hush();
+    const began = performance.now(), t0 = t;
+    const step = (now) => {
+      const m = t0 + (now - began) / 1000 * speed;
+      show(m);
+      if (m < until) raf = requestAnimationFrame(step); else done?.();
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  const alive = (p, m) => { const x = ((m % 12) + 12) % 12; return x >= p.seen[0] && x <= p.seen[1]; };
+  function name(x, y) {
+    let best = null, near = root.classList.contains('phone') ? 230 : 130;
+    for (const p of plants) if (alive(p, t)) for (const s of p.spots) {
+      const sx = zoom ? 640 + (s[0] - 640) * zoom : s[0], sy = zoom ? 633.6 + (s[1] - 633.6) * zoom : s[1];
+      const d = Math.hypot(sx - x, (sy - y) * 0.8);
+      if (d < near) { near = d; best = [p, sx, sy]; }
+    }
+    if (!best) { tag.hidden = true; return; }
+    const [p, sx, sy] = best;
+    tag.innerHTML = '<b></b><span></span>';
+    tag.firstChild.textContent = p.name; tag.lastChild.textContent = p.note; tag.lastChild.hidden = !p.note;
+    tag.hidden = false;
+    const w = tag.offsetWidth, h = tag.offsetHeight, left = clamp(sx - w / 2, 16, 1264 - w);
+    tag.style.left = `${left}px`; tag.style.top = `${clamp(sy - h - 46, 8, 640)}px`;
+    tag.style.setProperty('--foot', `${clamp(sx - left, 12, w - 12)}px`);
+  }
+
+  let down = null;
+  drag.addEventListener('pointerdown', (e) => { if (e.button) return; hush(); down = { x: e.clientX, y: e.clientY, t, moved: false }; try { drag.setPointerCapture(e.pointerId); } catch { /* gone already */ } });
+  drag.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = (e.clientX - down.x) / scale;
+    if (!down.moved && Math.abs(dx) < 14) return;
+    if (!down.moved) { down.moved = true; tag.hidden = true; if (!touched) { touched = true; hint('Tap a plant.'); } }
+    show(down.t + dx / 1160 * span);
+  });
+  const up = (e) => {
+    if (!down) return;
+    const box = stage.getBoundingClientRect(), tapped = !down.moved && e.type === 'pointerup';
+    down = null;
+    if (tapped) { name((e.clientX - box.left) / scale, (e.clientY - box.top) / scale); if (!tag.hidden && touched) hint(''); }
+  };
+  drag.addEventListener('pointerup', up); drag.addEventListener('pointercancel', up);
+  drag.addEventListener('keydown', (e) => {
+    const by = { ArrowRight: 0.25, ArrowUp: 0.25, ArrowLeft: -0.25, ArrowDown: -0.25, PageUp: 1, PageDown: -1, Home: -99, End: 99 }[e.key];
+    if (by === undefined) return;
+    e.preventDefault(); hush(); tag.hidden = true; show(t + by);
+  });
+  whenSeen(() => {
+    if (calm) { show(t); return hint('Drag the picture.'); }
+    show(from);
+    play(data.rest ?? to, data.speed, () => hint('Drag the picture.'));
+  });
+}
+
+// ---------- three plants share one place ----------
+function relay() {
+  const video = $('video'), seek = seeker(video), buttons = $$('.steps button'), shade = $('.shade'), line = $('h1');
+  let raf = 0, m = data.steps[0].month;
+  function to(i, quick) {
+    cancelAnimationFrame(raf);
+    buttons.forEach((b, n) => b.toggleAttribute('aria-current', n === i));
+    const s = data.steps[i], a = m, began = performance.now(), long = quick || calm ? 1 : 1100 + Math.abs(s.month - a) * 420;
+    shade.classList.remove('on');
+    line.textContent = s.text;
+    const step = (now) => {
+      const k = clamp((now - began) / long, 0, 1), e = k * k * (3 - 2 * k);
+      m = a + (s.month - a) * e;
+      seek(m * data.perMonth + 0.02);
+      if (k < 1) { raf = requestAnimationFrame(step); return; }
+      shade.style.background = `radial-gradient(ellipse ${s.r[0]}px ${s.r[1]}px at ${s.at[0]}px ${s.at[1]}px, transparent 72%, rgb(30 19 11 / .62) 100%)`;
+      shade.classList.add('on');
+    };
+    raf = requestAnimationFrame(step);
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => to(i)));
+  whenSeen(() => to(0, true));
+}
+
+// ---------- a film with chapters; tap it to stop and go ----------
+function film() {
+  const video = $('video'), steps = $$('.steps button'), big = $('.big'), head = $('.says'), { chapters, seconds } = data;
+  const end = (i) => chapters[i + 1]?.at ?? seconds;
+  let now = -1;
+  function draw() {
+    const t = video.currentTime, i = Math.max(0, chapters.findLastIndex((c) => t >= c.at - 0.02));
+    steps.forEach((b, n) => b.style.setProperty('--done', n < i ? 1 : n > i ? 0 : clamp((t - chapters[i].at) / (end(i) - chapters[i].at), 0, 1).toFixed(3)));
+    if (i !== now) { now = i; big.textContent = chapters[i].word; steps.forEach((b, n) => b.toggleAttribute('aria-current', n === i)); }
+    if (!video.paused && !video.ended) requestAnimationFrame(draw);
+  }
+  const go = () => video.play().catch(() => {});
+  video.addEventListener('play', () => { head.hidden = true; big.hidden = false; draw(); });
+  video.addEventListener('seeked', draw);
+  steps.forEach((b, i) => b.addEventListener('click', () => { head.hidden = true; big.hidden = false; video.currentTime = chapters[i].at + 0.03; go(); }));
+  $('.tap').addEventListener('click', () => { if (video.paused || video.ended) go(); else video.pause(); });
+  whenSeen(() => { if (!calm) setTimeout(go, 1500); });
+}
+
+// ---------- walk along the border: dragging moves you ----------
+function walk() {
+  const video = $('video'), seek = seeker(video), drag = $('.drag'), head = $('h1'), line = $('.says p'), fill = $('.track i');
+  let k = 0, raf = 0, down = null;
+  function show(x) {
+    k = clamp(x, 0, 1);
+    seek(k * data.seconds);
+    head.textContent = data.moments.findLast((m) => k >= m.at).text;
+    fill.style.transform = `scaleX(${k})`;
+    drag.setAttribute('aria-valuenow', Math.round(k * 100));
+  }
+  const stop = () => { cancelAnimationFrame(raf); };
+  drag.addEventListener('pointerdown', (e) => { if (e.button) return; stop(); down = { x: e.clientX, k }; line.textContent = ''; try { drag.setPointerCapture(e.pointerId); } catch { /* gone already */ } });
+  // The picture is pulled like a cloth: to the left means onward.
+  drag.addEventListener('pointermove', (e) => { if (down) show(down.k - (e.clientX - down.x) / scale / 1500); });
+  for (const n of ['pointerup', 'pointercancel']) drag.addEventListener(n, () => { down = null; });
+  drag.addEventListener('keydown', (e) => { const by = { ArrowRight: 0.05, ArrowLeft: -0.05, Home: -1, End: 1 }[e.key]; if (by === undefined) return; e.preventDefault(); stop(); show(k + by); });
+  whenSeen(() => {
+    show(0);
+    if (calm) { line.textContent = 'Drag the picture.'; return; }
+    const began = performance.now();
+    const step = (now) => { const x = (now - began) / 1000 / data.seconds; show(x); if (x < 1) raf = requestAnimationFrame(step); else line.textContent = 'Drag to walk back.'; };
+    raf = requestAnimationFrame(step);
+  });
+}
+
+// ---------- the night of the first frost ----------
+function frost() {
+  const drag = $('.drag');
+  let x = 60, raf = 0;
+  const show = (v) => { x = clamp(v, 2, 98); stage.style.setProperty('--x', `${x}%`); drag.setAttribute('aria-valuenow', Math.round(x)); };
+  const at = (e) => (e.clientX - stage.getBoundingClientRect().left) / scale / 12.8;
+  let down = false;
+  drag.addEventListener('pointerdown', (e) => { if (e.button) return; cancelAnimationFrame(raf); down = true; show(at(e)); try { drag.setPointerCapture(e.pointerId); } catch { /* gone already */ } });
+  drag.addEventListener('pointermove', (e) => { if (down) show(at(e)); });
+  for (const n of ['pointerup', 'pointercancel']) drag.addEventListener(n, () => { down = false; });
+  drag.addEventListener('keydown', (e) => { const by = { ArrowRight: 5, ArrowLeft: -5, Home: -100, End: 100 }[e.key]; if (by === undefined) return; e.preventDefault(); cancelAnimationFrame(raf); show(x + by); });
+  show(calm ? 50 : 96);
+  if (!calm) whenSeen(() => { const began = performance.now() + 900; const step = (now) => { const k = clamp((now - began) / 2600, 0, 1); show(96 - 46 * (k * k * (3 - 2 * k))); if (k < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); });
+}
+
+// ---------- a real gardener, from YouTube, only after a tap ----------
+function real() {
+  $('.go').addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.title = data.title;
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = `https://www.youtube-nocookie.com/embed/${data.id}?playsinline=1&rel=0&autoplay=1&start=${data.start}&end=${data.end}`;
+    $('.screen').hidden = false;
+    $('.screen').append(frame);
+  });
+}
+
+({ year, relay, film, walk, frost, real })[stage.dataset.kind]();

@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "Final",
+    "questionText": "It is January. Where are the tulips in this border?",
+    "options": [
+      "Above ground, as green leaves",
+      "Below ground, as bulbs",
+      "Nowhere, they have to be sown again"
+    ],
+    "correctIndex": 1,
+    "explanation": "Planted in autumn, up in spring."
+  },
+  {
+    "kind": "Final",
+    "questionText": "And where are the dahlias of this border?",
+    "options": [
+      "Dug up and stored without frost",
+      "In the soil, under the snow",
+      "Thrown away, they live for one summer"
+    ],
+    "correctIndex": 0,
+    "explanation": "The tubers spend the winter in a frost-free place. In spring they go out again."
+  },
+  {
+    "kind": "Final",
+    "questionText": "Why can old stems stay standing in winter?",
+    "options": [
+      "They keep the snow off the soil",
+      "They turn green again in spring",
+      "Insects and birds use them"
+    ],
+    "correctIndex": 2,
+    "explanation": "Insects shelter in the stems, and birds eat the seeds."
+  }
+]

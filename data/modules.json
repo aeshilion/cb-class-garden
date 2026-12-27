@@ -1,0 +1,606 @@
+{
+  "course": {
+    "title": "One Border, Four Seasons",
+    "description": "course.md",
+    "level": "Beginner",
+    "language": "en",
+    "free": true,
+    "lastUpdated": "2026-12-27",
+    "passingScorePercent": 60,
+    "image": "assets/cover.jpg",
+    "setupRequirements": []
+  },
+  "list": [
+    {
+      "id": "01-year",
+      "title": "A whole year in your hand",
+      "slides": [
+        {
+          "id": "year",
+          "kind": "year",
+          "title": "One border. Four seasons.",
+          "from": 0,
+          "to": 12,
+          "start": 5.5,
+          "speed": 0.6,
+          "poster": "shared/poster.jpg",
+          "speech": "This is one border, a bed of plants in front of a wall. Drag the picture and a whole year goes by. Tap a plant to learn its name.\n\nWatch the ground as well. In winter the border looks empty, but look at the front, where the soil is cut open: bulbs and roots are waiting there. The snowdrops are the first to come up."
+        }
+      ],
+      "page": [
+        "# A whole year in your hand",
+        "A border is a long bed of plants along a wall, a path or a lawn. This one has eleven kinds of plants. They take turns, so something happens in almost every month. In winter most of them wait below ground.",
+        "The idea is over a hundred years old. The English gardener Gertrude Jekyll (1843 to 1932) planned borders in which one plant covers the gap another one leaves. We borrowed her best tricks and shrank them. Her own border was about 60 metres long.",
+        "The months fit a garden with cold winters in Central Europe or England. In your garden everything may come a few weeks earlier or later.",
+        "Source: Gertrude Jekyll, [Colour in the Flower Garden](https://www.gutenberg.org/ebooks/50764), 1908"
+      ],
+      "quiz": [
+        {
+          "questionText": "What is a border?",
+          "options": [
+            "A long bed of plants along a wall, a path or a lawn",
+            "A low hedge that divides two neighbouring gardens",
+            "A strip of lawn that is never mown"
+          ],
+          "correctIndex": 0,
+          "explanation": "A bed with something behind or beside it. Ours has a wall."
+        },
+        {
+          "questionText": "Which plant in this border flowers first?",
+          "options": [
+            "Dahlia",
+            "Michaelmas Daisy",
+            "Snowdrop"
+          ],
+          "correctIndex": 2,
+          "explanation": "The snowdrop comes up while everything else is still in bed."
+        },
+        {
+          "questionText": "The border looks empty in January. What happened?",
+          "options": [
+            "All the plants died in the frost",
+            "Many plants are waiting below ground",
+            "The plants were moved to a greenhouse"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bulbs and roots sit in the soil until it gets warmer."
+        }
+      ]
+    },
+    {
+      "id": "02-room",
+      "title": "Make room",
+      "slides": [
+        {
+          "id": "hedge",
+          "kind": "film",
+          "film": "thuja",
+          "title": "First, the old hedge goes",
+          "poster": "assets/thuja.jpg",
+          "sources": [
+            {
+              "title": "Royal Horticultural Society: Stump removal",
+              "url": "https://www.rhs.org.uk/plants/types/trees/stump-removal"
+            },
+            {
+              "title": "German Federal Institute for Risk Assessment: Arbor vitae",
+              "url": "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/arbor-vitae/"
+            }
+          ],
+          "speech": "Before the border there was an old hedge of thuja. It comes out by hand. The trick is the tall trunk: it is your lever.\n\nWear gloves and eye protection. Thuja is poisonous, and its sap irritates skin and eyes. Look for birds' nests first, and check that no cables or pipes run where you dig."
+        },
+        {
+          "id": "gardener",
+          "kind": "real",
+          "title": "Now for real",
+          "text": "One man, one trunk, one spade.",
+          "poster": "assets/thuja-out.jpg",
+          "yt": "tSgfvSwTFaM",
+          "film": "Thuja entfernen mit Wurzel, alles von Hand",
+          "by": "Garten-mit-Rendite",
+          "start": 558,
+          "end": 842,
+          "sources": [
+            {
+              "title": "Film by Garten-mit-Rendite on YouTube: Thuja entfernen mit Wurzel, alles von Hand",
+              "url": "https://www.youtube.com/watch?v=tSgfvSwTFaM"
+            }
+          ],
+          "speech": "A gardener does the same job in his own garden. The film is in German, but you will follow it: dig around, cut the roots, rock the trunk, and over it goes.\n\nThe film comes from YouTube, which may show ads."
+        }
+      ],
+      "instructions": [
+        "thuja"
+      ],
+      "page": [
+        "# Make room",
+        "Thuja is a hedge plant that stays green all year. Its roots spread wide and flat, so an old plant comes out with a spade, a saw and patience.",
+        "**Before you start:** look for nests. In the UK the main nesting season runs from early March to early August. Other countries have their own rules on when a hedge may be cut or removed, so check yours. Find out where cables and pipes run.",
+        "**On your body:** strong shoes, thick gloves, eye protection. Thuja is poisonous if eaten, also for animals. Its sap can irritate skin and eyes.",
+        "**Tall hedge, tight space or a house wall close by?** Then ask someone who does this for a living.",
+        "Sources: [RHS, Stump removal](https://www.rhs.org.uk/plants/types/trees/stump-removal), [RHS, How to trim a hedge](https://www.rhs.org.uk/plants/types/hedges/how-to-trim-a-hedge), [BfR, Arbor vitae](https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/arbor-vitae/)"
+      ],
+      "quiz": [
+        {
+          "questionText": "The old hedge has to go. What do you look for before you cut?",
+          "options": [
+            "Ripe seeds",
+            "Birds' nests",
+            "Yellow needles"
+          ],
+          "correctIndex": 1,
+          "explanation": "If birds are nesting in it, the hedge waits."
+        },
+        {
+          "questionText": "Why do you leave a tall piece of trunk standing?",
+          "options": [
+            "So that the roots stay moist",
+            "So that new branches can grow",
+            "So that you have a lever to rock the roots loose"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cut it short and you have nothing left to push."
+        },
+        {
+          "questionText": "How do thuja roots grow?",
+          "options": [
+            "Wide and flat",
+            "Straight down, like a carrot",
+            "In a tight ball, right under the trunk"
+          ],
+          "correctIndex": 0,
+          "explanation": "That is why you dig a ring around the trunk, not a deep shaft."
+        }
+      ]
+    },
+    {
+      "id": "03-spring",
+      "title": "Spring: who gets up first?",
+      "slides": [
+        {
+          "id": "spring",
+          "kind": "year",
+          "title": "Spring",
+          "from": 0.8,
+          "to": 5.62,
+          "start": 4.3,
+          "speed": 0.42,
+          "poster": "assets/spring.jpg",
+          "moments": [
+            {
+              "at": 0.8,
+              "text": "Still cold."
+            },
+            {
+              "at": 1.45,
+              "text": "Snowdrops!"
+            },
+            {
+              "at": 2.6,
+              "text": "Green noses everywhere."
+            },
+            {
+              "at": 3.6,
+              "text": "Tulips!"
+            },
+            {
+              "at": 4.8,
+              "text": "Poppies!"
+            }
+          ],
+          "speech": "Snowdrops first, then tulips, then the big orange poppies. Each one uses its moment and leaves.\n\nWatch the tulips. They were planted last autumn, and they are gone before summer starts."
+        }
+      ],
+      "page": [
+        "# Spring: who gets up first?",
+        "Snowdrops and tulips grow from bulbs. A bulb is a packed lunch: the plant stored its food last year, so it can start before the others.",
+        "The Oriental Poppy is the loud one. It flowers when spring turns into summer, then its leaves die back and leave a hole. Remember that hole. Summer is about filling it.",
+        "**Look, don't taste:** snowdrops and tulips are harmful if eaten, Oriental Poppies are poisonous. Tulips can also irritate the skin.",
+        "Sources: [RHS, Snowdrop](https://www.rhs.org.uk/plants/7568/galanthus-nivalis/details), [RHS, How to grow tulips](https://www.rhs.org.uk/plants/tulip/growing-guide), [RHS, Oriental Poppy](https://www.rhs.org.uk/plants/12234/papaver-orientale/details), [NC State University, Oriental Poppy](https://plants.ces.ncsu.edu/plants/papaver-orientale/)"
+      ],
+      "quiz": [
+        {
+          "questionText": "How can snowdrops and tulips start so early?",
+          "options": [
+            "Their leaves stay green all winter",
+            "Their food is stored in a bulb",
+            "Their seeds sprout under the snow"
+          ],
+          "correctIndex": 1,
+          "explanation": "The bulb was filled the year before."
+        },
+        {
+          "questionText": "Someone wants to taste a snowdrop. What do you say?",
+          "options": [
+            "Yes, but only the white petals",
+            "Yes, once it has been washed",
+            "No, it is harmful if eaten"
+          ],
+          "correctIndex": 2,
+          "explanation": "Several plants in this border are. Look, don't taste."
+        },
+        {
+          "questionText": "What does the Oriental Poppy leave behind after flowering?",
+          "options": [
+            "A gap in the border",
+            "Green leaves until winter",
+            "New flowers all summer long"
+          ],
+          "correctIndex": 0,
+          "explanation": "Its leaves die back. Somebody else has to fill the hole."
+        }
+      ]
+    },
+    {
+      "id": "04-summer",
+      "title": "Summer: the relay",
+      "slides": [
+        {
+          "id": "relay",
+          "kind": "relay",
+          "title": "One gap. Three plants.",
+          "poster": "assets/relay.jpg",
+          "sources": [
+            {
+              "title": "Gertrude Jekyll: Colour in the Flower Garden, 1908, chapter VI",
+              "url": "https://www.gutenberg.org/ebooks/50764"
+            }
+          ],
+          "steps": [
+            {
+              "name": "Oriental Poppy",
+              "month": 5.45,
+              "text": "The poppy shines, then disappears.",
+              "at": [
+                0.05,
+                0.05,
+                0.4
+              ],
+              "r": [
+                300,
+                170
+              ]
+            },
+            {
+              "name": "Baby's Breath",
+              "month": 6.92,
+              "text": "Its neighbour covers the hole.",
+              "at": [
+                0.05,
+                0.05,
+                0.38
+              ],
+              "r": [
+                280,
+                170
+              ]
+            },
+            {
+              "name": "Nasturtium",
+              "month": 8.85,
+              "text": "And climbs on, when that turns brown.",
+              "at": [
+                0.05,
+                0.0,
+                0.35
+              ],
+              "r": [
+                280,
+                170
+              ]
+            }
+          ],
+          "speech": "The poppy flowers and leaves a hole. Baby's Breath stands next to it and spreads its white cloud over the gap. When the cloud turns brown, a Nasturtium climbs over it.\n\nThree plants, one place, flowers from early summer to the first frost. This is Gertrude Jekyll's trick."
+        },
+        {
+          "id": "climbers",
+          "kind": "relay",
+          "title": "Even the old stems work",
+          "poster": "assets/climbers.jpg",
+          "sources": [
+            {
+              "title": "Gertrude Jekyll: Colour in the Flower Garden, 1908, chapter VI",
+              "url": "https://www.gutenberg.org/ebooks/50764"
+            }
+          ],
+          "steps": [
+            {
+              "name": "Delphinium",
+              "month": 5.97,
+              "text": "Blue towers in early summer.",
+              "at": [
+                -1.5,
+                0.25,
+                0.62
+              ],
+              "r": [
+                260,
+                230
+              ]
+            },
+            {
+              "name": "Everlasting Pea",
+              "month": 7.2,
+              "text": "The pea climbs up what is left of them.",
+              "at": [
+                -1.5,
+                0.25,
+                0.45
+              ],
+              "r": [
+                260,
+                200
+              ]
+            },
+            {
+              "name": "Clematis",
+              "month": 8.3,
+              "text": "Last comes the clematis.",
+              "at": [
+                -1.5,
+                0.25,
+                0.45
+              ],
+              "r": [
+                260,
+                200
+              ]
+            }
+          ],
+          "speech": "The Delphinium has finished. Cut its stems shorter and leave them standing, and a white Everlasting Pea can climb them. When the pea is over, a Clematis is led across.\n\nThis one takes patience. The climbers need several years before they are big enough."
+        },
+        {
+          "id": "walk",
+          "kind": "walk",
+          "title": "Walk along it",
+          "poster": "assets/walk.jpg",
+          "seconds": 12,
+          "sources": [
+            {
+              "title": "Gertrude Jekyll: Colour in the Flower Garden, 1908, chapter VI",
+              "url": "https://www.gutenberg.org/ebooks/50764"
+            }
+          ],
+          "moments": [
+            {
+              "at": 0,
+              "text": "Cool at the start."
+            },
+            {
+              "at": 0.36,
+              "text": "Warmer."
+            },
+            {
+              "at": 0.6,
+              "text": "Hot!"
+            },
+            {
+              "at": 0.82,
+              "text": "And cool again."
+            }
+          ],
+          "speech": "Take a slow walk along the border. In this film the walk takes three months, from June to September.\n\nIt starts with cool blue. Then the colours warm up to orange and red. At the far end it turns cool again, with purple Michaelmas Daisies. Gertrude Jekyll planned her long border in this order."
+        }
+      ],
+      "page": [
+        "# Summer: the relay",
+        "A plant rarely flowers all summer. So Gertrude Jekyll planted teams. One plant fades and the next one grows over it.",
+        "**Middle of the border:** Oriental Poppy, then Baby's Breath, then Nasturtium.\n\n**Left side:** Delphinium, then white Everlasting Pea, then Clematis.",
+        "She also sorted the colours. Cool ones at both ends, the strongest reds and oranges in the middle.",
+        "**Look, don't taste:** Oriental Poppy and Delphinium are poisonous. Baby's Breath and Clematis are harmful if eaten and can irritate the skin. Don't eat the pods or seeds of the pea. Nasturtium can irritate the skin.",
+        "Sources: Gertrude Jekyll, [Colour in the Flower Garden](https://www.gutenberg.org/ebooks/50764), 1908, chapter VI. Hazards: see the plant pages of the [RHS](https://www.rhs.org.uk/plants) and [NC State University](https://plants.ces.ncsu.edu/)"
+      ],
+      "quiz": [
+        {
+          "questionText": "The poppy is gone and leaves a hole. What did Gertrude Jekyll do?",
+          "options": [
+            "She let the plant next to it grow over the gap",
+            "She sowed new poppies in the same place",
+            "She covered the gap with stones"
+          ],
+          "correctIndex": 0,
+          "explanation": "Baby's Breath spreads over the gap, and later a Nasturtium spreads over Baby's Breath."
+        },
+        {
+          "questionText": "The Delphinium has flowered. What are its old stems good for?",
+          "options": [
+            "They flower again in September",
+            "They keep the soil dry",
+            "They hold up the next plant"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cut them shorter, leave them standing, and the pea has a ladder."
+        },
+        {
+          "questionText": "Where did she put the strongest reds and oranges?",
+          "options": [
+            "At the left end",
+            "In the middle",
+            "At both ends"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cool, hot, cool. The middle is the loud part."
+        }
+      ]
+    },
+    {
+      "id": "05-autumn",
+      "title": "Autumn: one cold night",
+      "slides": [
+        {
+          "id": "frost",
+          "kind": "frost",
+          "title": "The first frost",
+          "before": "assets/evening.jpg",
+          "after": "assets/morning.jpg",
+          "beforeAlt": "The border in autumn: orange nasturtiums, dark red dahlias, purple daisies.",
+          "afterAlt": "The same border after a night of frost: dahlias and nasturtiums hang down brown.",
+          "speech": "One cold night, and the border is a different one. Dahlias and nasturtiums can't stand frost. Their leaves hang down brown the next morning.\n\nThe dahlia isn't dead. Its thick root, the tuber, is dug up and spends the winter indoors, where it doesn't freeze."
+        },
+        {
+          "id": "plant",
+          "kind": "film",
+          "film": "planting",
+          "title": "Plant a daisy",
+          "poster": "assets/plant.jpg",
+          "sources": [
+            {
+              "title": "Royal Horticultural Society: Planting perennials",
+              "url": "https://www.rhs.org.uk/advice/profile?pid=867"
+            }
+          ],
+          "speech": "Autumn is a good time to plant. The soil is still warm, and there is usually enough rain. This is a young Michaelmas Daisy.\n\nThe most important step is the quiet one: the plant goes in as deep as it sat in its pot.",
+          "words": "up"
+        },
+        {
+          "id": "bulbs",
+          "kind": "film",
+          "film": "bulbs",
+          "title": "Bury some tulips",
+          "poster": "assets/bulbs.jpg",
+          "sources": [
+            {
+              "title": "Royal Horticultural Society: How to grow tulips",
+              "url": "https://www.rhs.org.uk/plants/tulip/growing-guide"
+            }
+          ],
+          "speech": "Tulips for April are planted in autumn. Two to three times as deep as the bulb is tall, with the pointed end up.\n\nThen you wait. Wear gloves, because tulip bulbs can irritate the skin.",
+          "words": "up"
+        }
+      ],
+      "instructions": [
+        "planting",
+        "bulbs"
+      ],
+      "page": [
+        "# Autumn: one cold night",
+        "The first frost sorts the border. Dahlias and nasturtiums collapse. Lamb's Ears and the roots of the others stay.",
+        "**The nasturtium** is finished. It lives for one summer.\n\n**The dahlia** can come back. After the frost, cut it down and dig up the tuber, its thick root. Let it dry and keep it somewhere frost-free.",
+        "**Good time to plant.** Perennials, plants that come back every year, go in now or in spring. Tulip bulbs go in now.",
+        "**Mind your hands:** tulips and dahlias can irritate the skin, so wear gloves. Both are harmful if eaten.",
+        "Sources: [RHS, How to grow dahlias](https://www.rhs.org.uk/plants/dahlia/growing-guide), [RHS, Planting perennials](https://www.rhs.org.uk/advice/profile?pid=867), [RHS, How to grow tulips](https://www.rhs.org.uk/plants/tulip/growing-guide)"
+      ],
+      "quiz": [
+        {
+          "questionText": "First frost. Which plant hangs down brown the next morning?",
+          "options": [
+            "Lamb's Ears",
+            "The dahlia",
+            "None of them"
+          ],
+          "correctIndex": 1,
+          "explanation": "Its leaves can't stand frost. The tuber below can be saved."
+        },
+        {
+          "questionText": "How deep does a Michaelmas Daisy from a pot go into the ground?",
+          "options": [
+            "As deep as it sat in its pot",
+            "Twice as deep as its pot",
+            "Half as deep as its pot"
+          ],
+          "correctIndex": 0,
+          "explanation": "Same level as before. Then press the soil down and water it."
+        },
+        {
+          "questionText": "Which way does a tulip bulb go into the hole?",
+          "options": [
+            "Flat end up",
+            "On its side",
+            "Pointed end up"
+          ],
+          "correctIndex": 2,
+          "explanation": "The shoot comes out of the point."
+        },
+        {
+          "questionText": "How deep do you plant a tulip bulb?",
+          "options": [
+            "Just under the surface",
+            "Two to three times its own height",
+            "Ten times its own height"
+          ],
+          "correctIndex": 1,
+          "explanation": "Deep enough to stand well and sleep well."
+        }
+      ]
+    },
+    {
+      "id": "06-winter",
+      "title": "Winter: look below",
+      "slides": [
+        {
+          "id": "below",
+          "kind": "year",
+          "title": "Winter",
+          "from": 10.4,
+          "to": 14.3,
+          "start": 13.6,
+          "speed": 0.3,
+          "below": true,
+          "poster": "assets/below.jpg",
+          "moments": [
+            {
+              "at": 10.4,
+              "text": "All gone."
+            },
+            {
+              "at": 11.4,
+              "text": "Really?"
+            },
+            {
+              "at": 12.1,
+              "text": "Look below."
+            },
+            {
+              "at": 13.0,
+              "text": "They are already on their way."
+            },
+            {
+              "at": 13.9,
+              "text": "Good morning."
+            }
+          ],
+          "speech": "Snow on top, and nothing to see. Now look at the front, where the soil is cut open. The bulbs are awake. Their shoots climb through the soil while the border still looks empty.\n\nThen the first snowdrop is up, and the year starts again."
+        }
+      ],
+      "page": [
+        "# Winter: look below",
+        "An empty border isn't a dead one. Bulbs push roots and shoots, and roots wait for warmer soil. The dahlia tubers wait in the shed.",
+        "**Leave some old stems standing.** Insects shelter in them, and birds eat the seeds. Cut them back before the new shoots come.",
+        "**Your turn.** Pick a pot, a balcony box or one square metre of ground. Take a photo of it today and one in every season. In a year you have your own film.",
+        "Sources: [RHS, Cutting back perennials](https://www.rhs.org.uk/advice/profile?pid=362), [RHS, How to grow dahlias](https://www.rhs.org.uk/plants/dahlia/growing-guide)"
+      ],
+      "quiz": [
+        {
+          "questionText": "It is January. Where are the tulips in this border?",
+          "options": [
+            "Above ground, as green leaves",
+            "Below ground, as bulbs",
+            "Nowhere, they have to be sown again"
+          ],
+          "correctIndex": 1,
+          "explanation": "Planted in autumn, up in spring."
+        },
+        {
+          "questionText": "And where are the dahlias of this border?",
+          "options": [
+            "Dug up and stored without frost",
+            "In the soil, under the snow",
+            "Thrown away, they live for one summer"
+          ],
+          "correctIndex": 0,
+          "explanation": "The tubers spend the winter in a frost-free place. In spring they go out again."
+        },
+        {
+          "questionText": "Why can old stems stay standing in winter?",
+          "options": [
+            "They keep the snow off the soil",
+            "They turn green again in spring",
+            "Insects and birds use them"
+          ],
+          "correctIndex": 2,
+          "explanation": "Insects shelter in the stems, and birds eat the seeds."
+        }
+      ]
+    }
+  ]
+}
