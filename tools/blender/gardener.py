@@ -54,13 +54,15 @@ def bend(a, c, l1, l2, hint):
     return a + e * x + unit(h) * np.sqrt(max(l1 * l1 - x * x, 0)), c
 
 
-def glove(bag, wrist, along_, palm, grip, mirror, col, spread=0.0):
+def glove(bag, wrist, along_, palm, grip, mirror, col, spread=0.0, elbow=None):
     """Palm points where the hand works; grip 0 is a flat hand, 1 a fist."""
     y = unit(np.asarray(along_, float)); z = unit(np.asarray(palm, float) - (np.asarray(palm, float) @ y) * y); x = np.cross(y, z) * mirror
     w = np.asarray(wrist, float)
     at = lambda a, b, c: w + x * a + y * b + z * c
-    loft(bag, [at(0, -0.055, 0), at(0, -0.02, 0), at(0, 0.03, 0.002), at(0.0, 0.075, 0.004)], [0.036, 0.031, 0.042, 0.040], col, 18, 0.52, x)
-    loft(bag, [at(0, -0.075, 0), at(0, -0.05, 0)], [0.043, 0.038], col, 18, 0.9, x)
+    arm = -y if elbow is None else unit(np.asarray(elbow, float) - w)  # the cuff follows the forearm, not the fingers
+    loft(bag, [w + arm * 0.052, w + (arm - y) * 0.011, at(0, 0.03, 0.002), at(0.0, 0.075, 0.004)], [0.036, 0.032, 0.042, 0.040], col, 18, 0.62, x)
+    flat_ = unit(x - (x @ arm) * arm)
+    loft(bag, [w + arm * 0.074, w + arm * 0.046], [0.041, 0.037], col, 18, 0.92, flat_)
     for i, (o, ln) in enumerate(((-0.030, 0.062), (-0.010, 0.070), (0.011, 0.066), (0.031, 0.052))):
         p, ang = at(o, 0.078, 0.004), 0.12 + 0.12 * grip
         line = [at(o * 0.95, 0.055, 0.002), p]
@@ -111,7 +113,7 @@ def gardener(pelvis, neck, hands, knees, feet, look, twist=0.0):
         loft(s, [el, cuff], [0.044, 0.045], white, 16, folds=0.05)
         loft(s, [cuff - (w - el) * 0.09, cuff + (w - el) * 0.02], [0.0485, 0.0495], white, 16)
         loft(parts["skin"], [el, (el + w) / 2, w], [0.036, 0.036, 0.026], white, 14)
-        glove(parts["glove"], w, h["along"], h["palm"], h.get("grip", 0.3), sg, white, h.get("spread", 0.3))
+        glove(parts["glove"], w, h["along"], h["palm"], h.get("grip", 0.3), sg, white, h.get("spread", 0.3), el)
         hip = P + side * sg * 0.088
         kn, ft = np.asarray(knees[i], float), np.asarray(feet[i], float)
         loft(parts["trousers"], [P + side * sg * 0.04 + up * 0.03, hip, (hip + kn) / 2 + np.array([0, 0, 0.012]), kn], [0.115, 0.104, 0.082, 0.066], white, 18)
