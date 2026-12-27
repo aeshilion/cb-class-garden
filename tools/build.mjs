@@ -65,12 +65,26 @@ ${says(s.steps[0].text)}
 <button class="tap" type="button" aria-label="Play or pause"></button>
 ${says(f.head)}
 <h1 class="big" role="status" hidden></h1>
-<div class="steps">${f.chapters.map((c) => `<button type="button" aria-label="${esc(c.word)}"></button>`).join('')}</div>`, s.words === 'up' ? 'film up' : ''); },
+<div class="steps">${f.chapters.map((c) => `<button type="button" aria-label="${esc(c.word)}"></button>`).join('')}</div>`, s.words ? `film ${s.words}` : ''); },
   walk: (s) => page('walk', s.title, { seconds: s.seconds, moments: s.moments },
     `${video('shared/walk.mp4', s.poster)}
 ${says(s.title)}
 ${slider('Walk along the border', 100)}
 <div class="track" aria-hidden="true"><i></i></div>`),
+  flower: (s) => page('flower', s.title, { fps: films.fps, turn: s.turn, way: s.way, open: s.open, shut: s.shut, end: s.end, inside: s.inside, coming: s.coming, stops: s.stops, away: s.away },
+    `${video('shared/iris.mp4', s.poster)}
+${says(s.title)}
+${slider('Turn the flower', 359)}
+<div class="steps"><button type="button" aria-current="true">Turn it</button><button type="button">Look inside</button><button type="button">Send a bee</button></div>`),
+  scrub: (s) => page('scrub', s.title, { fps: films.fps, last: s.last, seconds: s.seconds, tour: s.tour, down: s.down, hint: s.hint, moments: s.moments },
+    `${video(s.film, s.poster)}
+${says(s.title)}
+${s.label ? `<p class="side" style="right:44px">${esc(s.label)}</p>\n` : ''}${slider(s.drag, 100)}
+<div class="track" aria-hidden="true"><i></i></div>`, s.down ? 'scrub down' : 'scrub'),
+  stories: (s) => page('stories', s.title, {},
+    `${says(s.title)}
+${s.list.map((x) => { const picture = (alt) => (x.image ? `<img src="../../../${x.image}" alt="${esc(alt)}">` : '<i class="blank"></i>');
+      return `<button class="card" type="button"><span class="turn"><span class="front">${x.last ? '' : picture(x.alt)}<b>${esc(x.name)}</b></span><span class="back">${x.last ? '' : picture('')}<span><b>${esc(x.twist)}</b> ${esc(x.text)}</span></span></span></button>`; }).join('\n')}`),
   frost: (s) => page('frost', s.title, {},
     `<img class="still" src="../../../${s.before}" alt="${esc(s.beforeAlt)}">
 <img class="still cut" src="../../../${s.after}" alt="${esc(s.afterAlt)}">

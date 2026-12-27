@@ -206,4 +206,127 @@ function real() {
   });
 }
 
-({ year, relay, film, walk, frost, real })[stage.dataset.kind]();
+// ---------- one flower: turn it, look into its tunnel, send a bee ----------
+function flower() {
+  const video = $('video'), seek = seeker(video), drag = $('.drag'), head = $('h1'), line = $('.says p'), buttons = $$('.steps button');
+  const { turn, open, shut, end, stops } = data, title = head.textContent; // picture 0, turn, shut and end all show the flower at rest
+  let f = 0, raf = 0, next = null, down = null;
+  const say = (text, hint = '') => { head.textContent = text; line.textContent = hint; };
+  const mark = (i) => buttons.forEach((b, n) => b.toggleAttribute('aria-current', n === i));
+  function show(x) {
+    f = x;
+    seek((Math.round(x) + 0.5) / data.fps);
+    const angle = x < turn ? Math.round(x / turn * 360) % 360 : 0;
+    drag.setAttribute('aria-valuenow', angle);
+    drag.setAttribute('aria-valuetext', `${angle} degrees`);
+  }
+  const round = (x) => show((x % turn + turn) % turn);
+  function run(to, ms, done, soft) {
+    cancelAnimationFrame(raf);
+    if (calm || ms <= 0) { show(to); done?.(); return; }
+    const a = f, began = performance.now();
+    const step = (now) => {
+      const k = clamp((now - began) / ms, 0, 1);
+      show(a + (to - a) * (soft ? k * k * (3 - 2 * k) : k));
+      if (k < 1) raf = requestAnimationFrame(step); else done?.();
+    };
+    raf = requestAnimationFrame(step);
+  }
+  const film = (to, done, speed = 1) => run(to, Math.abs(to - f) / data.fps * 1000 / speed, done);
+
+  /** Back to rest from wherever the flower is: turn on, close the tunnel or let the bee fly off. */
+  function rest(then) {
+    next = null;
+    const done = () => { show(0); then?.(); };
+    if (f < turn) { const to = f < turn / 2 ? 0 : turn; run(to, f ? 300 + Math.abs(to - f) * 14 : 0, done, true); }
+    else if (f < open) film(turn, done, 2);
+    else if (f <= shut) film(shut, done, 1.5);
+    else film(end, done, 6);
+  }
+  function spin() { run(turn, 6000, () => { show(0); say(title, 'Drag to turn it.'); }, true); }
+  function fly(i) {
+    const stop = stops[i];
+    next = null; line.textContent = '';
+    if (!stop) say(data.away);
+    film(stop ? stop.at : end, () => {
+      if (!stop) { show(0); mark(0); return; }
+      say(stop.text, 'Tap to go on.');
+      next = () => fly(i + 1);
+    });
+  }
+  buttons[0].addEventListener('click', () => { mark(0); say(title); rest(spin); });
+  buttons[1].addEventListener('click', () => { mark(1); say(data.inside); rest(() => { show(turn); film(open); }); });
+  buttons[2].addEventListener('click', () => {
+    if (next) return next();
+    mark(2); say(data.coming); rest(() => { show(shut + 1); fly(0); });
+  });
+
+  drag.addEventListener('pointerdown', (e) => { if (e.button) return; down = { x: e.clientX, f: 0, moved: false, late: false }; try { drag.setPointerCapture(e.pointerId); } catch { /* gone already */ } });
+  drag.addEventListener('pointermove', (e) => {
+    if (!down || (!down.moved && Math.abs(e.clientX - down.x) / scale < 14)) return;
+    if (!down.moved) {
+      down.moved = true; mark(0); say(title);
+      const mine = down;
+      if (f < turn) { cancelAnimationFrame(raf); next = null; mine.f = f; mine.x = e.clientX; }
+      else { mine.late = true; rest(() => { mine.late = false; mine.x = mine.now; }); }
+    }
+    down.now = e.clientX;
+    if (!down.late) round(down.f + data.way * (e.clientX - down.x) / scale / 1100 * turn);
+  });
+  drag.addEventListener('pointerup', () => { if (down && !down.moved) next?.(); down = null; });
+  drag.addEventListener('pointercancel', () => { down = null; });
+  drag.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next?.(); return; }
+    const by = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, Home: 0 }[e.key];
+    if (by === undefined) return;
+    e.preventDefault(); mark(0); say(title);
+    if (f >= turn) rest(() => round(by)); else { cancelAnimationFrame(raf); round(by ? f + data.way * by : 0); }
+  });
+  whenSeen(() => { if (calm) { show(0); say(title, 'Drag to turn it.'); } else spin(); });
+}
+
+// ---------- a short film under your finger, with words at certain places ----------
+function scrub() {
+  const video = $('video'), seek = seeker(video), drag = $('.drag'), head = $('h1'), line = $('.says p'), fill = $('.track i');
+  let k = 0, raf = 0, pause = 0, down = null;
+  function show(x) {
+    k = clamp(x, 0, 1);
+    seek((Math.round(k * data.last) + 0.5) / data.fps);
+    const { text } = data.moments.findLast((m) => k >= m.at);
+    if (head.textContent !== text) head.textContent = text;
+    fill.style.transform = `scaleX(${k})`;
+    drag.setAttribute('aria-valuenow', Math.round(k * 100));
+    drag.setAttribute('aria-valuetext', text);
+  }
+  function stop() { cancelAnimationFrame(raf); clearTimeout(pause); line.textContent = ''; }
+  function tour([to, ...more]) {
+    if (to === undefined) { line.textContent = data.hint; return; }
+    const a = k, ms = Math.abs(to - a) * data.seconds * 1000, began = performance.now();
+    const step = (now) => {
+      const p = clamp((now - began) / ms, 0, 1);
+      show(a + (to - a) * p * p * (3 - 2 * p));
+      if (p < 1) raf = requestAnimationFrame(step); else pause = setTimeout(() => tour(more), 700);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  drag.addEventListener('pointerdown', (e) => { if (e.button) return; stop(); down = { x: e.clientX, y: e.clientY, k }; try { drag.setPointerCapture(e.pointerId); } catch { /* gone already */ } });
+  drag.addEventListener('pointermove', (e) => { if (down) show(down.k + ((e.clientX - down.x) / 1160 + (data.down ? (e.clientY - down.y) / 460 : 0)) / scale); });
+  for (const n of ['pointerup', 'pointercancel']) drag.addEventListener(n, () => { down = null; });
+  drag.addEventListener('keydown', (e) => {
+    const by = { ArrowRight: 0.05, ArrowDown: data.down ? 0.05 : -0.05, ArrowLeft: -0.05, ArrowUp: data.down ? -0.05 : 0.05, Home: -1, End: 1 }[e.key];
+    if (by === undefined) return;
+    e.preventDefault(); stop(); show(k + by);
+  });
+  whenSeen(() => { show(0); if (calm) line.textContent = data.hint; else tour(data.tour); });
+}
+
+// ---------- old pictures with a twist: a tap turns one over ----------
+function stories() {
+  const cards = $$('.card');
+  root.classList.add('live');
+  const turn = (card, on) => { card.classList.toggle('open', on); card.setAttribute('aria-expanded', on); cards.forEach((c) => { c.inert = on && c !== card; }); };
+  cards.forEach((c) => { turn(c, false); c.addEventListener('click', () => turn(c, !c.classList.contains('open'))); });
+  addEventListener('keydown', (e) => { const card = $('.card.open'); if (e.key === 'Escape' && card) turn(card, false); });
+}
+
+({ year, relay, film, walk, frost, real, flower, scrub, stories })[stage.dataset.kind]();

@@ -107,4 +107,58 @@ button, .go { font: inherit; color: inherit; background: none; border: 0; paddin
 .credit { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 44px 22px; background: var(--soil); color: #fff; font-size: .82rem; }
 .credit a { color: inherit; }
 .phone .credit { padding: 10px 32px 14px; font-size: .62rem; }
+/* the iris: beside the flower the words keep to the free right side */
+.flower .says { left: auto; right: 44px; width: 500px; text-align: right; }
+.flower h1 { font-size: 1.4rem; }
+.phone .flower .says { right: 32px; }
+.phone .flower h1 { font-size: 1.05rem; line-height: 1.05; }
+.phone .flower .says p { font-size: .8rem; }
+
+/* two lines at most, so the hole in the soil stays free */
+.film.slim .says h1, .film.slim .big { font-size: 1.85rem; }
+.phone .film.slim .says h1, .phone .film.slim .big { font-size: 1.25rem; }
+
+/* a film under your finger */
+.scrub .says { right: auto; width: 520px; }
+.scrub h1 { font-size: 1.6rem; }
+.phone .scrub h1 { font-size: 1.2rem; }
+.phone .scrub .says p { font-size: .8rem; }
+.down .drag { touch-action: none; }
+.scrub .side { top: 44px; bottom: auto; }
+
+/* three stories: without a script the twist stands below the picture, with it a tap turns the picture over */
+.stories { background: var(--paper); }
+.card { position: absolute; top: 138px; width: 384px; height: 462px; text-align: left; perspective: 2400px; }
+.card:nth-of-type(1) { left: 44px; }
+.card:nth-of-type(2) { left: 448px; }
+.card:nth-of-type(3) { left: 852px; }
+.card:nth-of-type(4) { left: 44px; top: 614px; width: 1192px; height: 88px; }
+.card b { display: block; }
+.card img, .blank { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; background: #CDBE9F; }
+.card:nth-of-type(2) .blank { background: #B9BBA0; }
+.card:nth-of-type(3) .blank { background: #B4AEBB; }
+.front b { position: absolute; left: 0; right: 0; bottom: 0; padding: .3rem .5rem .4rem; background: var(--soil); color: #fff; line-height: 1.1; }
+.phone .front b { font-size: .8rem; }
+.card:nth-of-type(4) .front b { top: 0; display: grid; align-items: center; padding: 0 .5rem; }
+:root:not(.live) .back { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 16px; background: var(--soil); color: #fff; font-size: 28px; line-height: 1.2; }
+:root:not(.live) .back .blank, :root:not(.live) .back img { display: none; }
+:root:not(.live) .front b { bottom: auto; top: 0; font-size: 34px; }
+:root:not(.live) .card:nth-of-type(4) .front b { right: auto; bottom: 0; width: 384px; font-size: 28px; }
+:root:not(.live) .card:nth-of-type(4) .back { left: 384px; top: 0; padding: 12px 16px; font-size: 26px; }
+:root:not(.live) .card:nth-of-type(4) .back b { display: inline; }
+.live .card { transition: left .7s, top .7s, width .7s, height .7s, z-index 0s .7s; }
+.live .card.open { left: 0; top: 0; width: 1280px; height: 720px; z-index: 5; transition-delay: 0s; }
+.live .turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s; }
+.live .open .turn { transform: rotateY(180deg); }
+.live .front, .live .back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; transition: visibility 0s .7s; }
+.live .back { transform: rotateY(180deg); visibility: hidden; background: var(--soil); color: #fff; }
+.live .open .back { visibility: visible; transition-delay: 0s; }
+.live .open .front { visibility: hidden; }
+.back > :first-child:not(:last-child) { width: 480px; }
+.live .back > span { position: absolute; left: 0; right: 0; top: 0; bottom: 0; padding: 0 60px; display: flex; flex-direction: column; justify-content: center; font-size: 1.1rem; line-height: 1.3; }
+.live .back > * + span { left: 480px; }
+.live .back b { margin-bottom: .5rem; text-wrap: balance; font: 700 1.75rem/1.05 ui-serif, "New York", Georgia, serif; letter-spacing: -.02em; }
+.live.phone .back > span { font-size: .82rem; line-height: 1.2; padding: 0 44px; }
+.live.phone .back b { font-size: 1.35rem; }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
