@@ -640,6 +640,323 @@
           "explanation": "Insects shelter in the stems, and birds eat the seeds."
         }
       ]
+    },
+    {
+      "id": "07-iris",
+      "title": "The gardener's favourite: the iris",
+      "topics": [
+        {"id": "a-flower-with-a-tunnel", "title": "A flower with a tunnel"},
+        {"id": "divide-an-iris", "title": "Divide an iris"},
+        {"id": "back-in-the-sun", "title": "Back in the sun"}
+      ],
+      "slides": [
+        {
+          "id": "flower",
+          "kind": "flower",
+          "title": "The iris",
+          "poster": "assets/iris.jpg",
+          "turn": 120,
+          "way": 1,
+          "open": 167,
+          "shut": 191,
+          "end": 407,
+          "inside": "There is a tunnel.",
+          "coming": "Here comes a bee.",
+          "stops": [
+            {
+              "at": 246,
+              "text": "It lands on the lower petal."
+            },
+            {
+              "at": 300,
+              "text": "A small lip wipes old pollen off its back."
+            },
+            {
+              "at": 350,
+              "text": "Deeper in, it gets new pollen."
+            }
+          ],
+          "away": "Off to the next iris.",
+          "sources": [
+            {
+              "title": "University of Illinois, Digital Flowers: Iridaceae",
+              "url": "https://life.illinois.edu/help/digitalflowers/Iridaceae/11.htm"
+            },
+            {
+              "title": "Penn State Extension: German Bearded Iris",
+              "url": "https://extension.psu.edu/german-bearded-iris"
+            },
+            {
+              "title": "Royal Horticultural Society: Iris germanica",
+              "url": "https://www.rhs.org.uk/plants/9256/iris-germanica/details"
+            },
+            {
+              "title": "Donau-Auen National Park: Siberian Iris",
+              "url": "https://donauauen.at/en/facts/nature-science/flora-engl/siberian-iris"
+            }
+          ],
+          "speech": "You know the whole border now. So let's get to know one plant properly: the bearded iris. Three petals hang down, three stand up.\n\nTurn it and look inside. Under each of three small roofs runs a tunnel. A bee lands on the lower petal and crawls in. First a small lip wipes off the pollen it brought from another flower. Only then, deeper in, it gets new pollen on its back. So this flower gets pollen from its neighbour first.\n\nLook, but don't taste: iris is harmful if eaten, for people and for pets. Wear gloves when you work with it. And if you meet an iris in the wild, don't pick it and don't dig it up. Some wild irises are protected by law."
+        },
+        {
+          "id": "bloom",
+          "kind": "scrub",
+          "title": "From bud to flower",
+          "film": "shared/bloom.mp4",
+          "poster": "assets/bloom.jpg",
+          "last": 143,
+          "seconds": 5,
+          "tour": [
+            1
+          ],
+          "drag": "Open and close the flower",
+          "hint": "Drag the picture.",
+          "moments": [
+            {
+              "at": 0,
+              "text": "Tightly rolled."
+            },
+            {
+              "at": 0.3,
+              "text": "It lets go."
+            },
+            {
+              "at": 0.6,
+              "text": "Three down, three up."
+            },
+            {
+              "at": 0.93,
+              "text": "Open."
+            }
+          ],
+          "sources": [
+            {
+              "title": "Penn State Extension: German Bearded Iris",
+              "url": "https://extension.psu.edu/german-bearded-iris"
+            },
+            {
+              "title": "Royal Horticultural Society: Iris germanica",
+              "url": "https://www.rhs.org.uk/plants/9256/iris-germanica/details"
+            }
+          ],
+          "speech": "Pull the flower open with your finger, as slowly as you like. First everything is tightly rolled. Then the petals let go. Three hang down, three stand up, and the beard comes out: a soft brush of hairs.\n\nOne flower lasts only three to five days. But a stem carries several buds, and they open one after the other. In a garden you see this in May and June."
+        },
+        {
+          "id": "divide",
+          "kind": "film",
+          "film": "divide",
+          "words": "up slim",
+          "title": "Make many from one",
+          "poster": "assets/divide.jpg",
+          "sources": [
+            {
+              "title": "Royal Horticultural Society: Irises: dividing",
+              "url": "https://www.rhs.org.uk/plants/iris/dividing"
+            },
+            {
+              "title": "Royal Horticultural Society: How to grow border irises",
+              "url": "https://www.rhs.org.uk/plants/iris/border/growing-guide"
+            },
+            {
+              "title": "Iowa State University: Transplanting and Dividing Iris",
+              "url": "https://yardandgarden.extension.iastate.edu/how-to/transplanting-and-dividing-iris"
+            },
+            {
+              "title": "University of Wisconsin: Dividing Bearded Iris",
+              "url": "https://hort.extension.wisc.edu/articles/dividing-bearded-iris/"
+            },
+            {
+              "title": "Clemson University: Bearded Iris",
+              "url": "https://hgic.clemson.edu/bearded-iris/"
+            },
+            {
+              "title": "North Carolina Extension: Iris x germanica",
+              "url": "https://plants.ces.ncsu.edu/plants/iris-germanica/"
+            }
+          ],
+          "speech": "After three to five years an iris gets crowded and flowers less. Then you make many from one. Mid-July to the end of August is a good time.\n\nThe thick creeping stem is called a rhizome. Throw the bare old middle away. Keep young pieces from the edge, each with one fan of leaves and its own roots. Then set them on a small hill, with the back in the sun.\n\nWear gloves: iris is harmful if eaten, for people and for pets, and its sap can irritate skin. Take your plants from a garden or a shop, never from the wild. A good one for the garden is Iris pallida, the pale iris.\n\nBe patient. In the first May after that you see few flowers or none. In the second May it is back."
+        },
+        {
+          "id": "depth",
+          "kind": "scrub",
+          "title": "Not too deep",
+          "film": "shared/depth.mp4",
+          "poster": "assets/depth.jpg",
+          "last": 95,
+          "seconds": 3.5,
+          "tour": [
+            1,
+            0
+          ],
+          "down": true,
+          "label": "The second May",
+          "drag": "Lower the iris into the soil",
+          "hint": "Drag it down.",
+          "moments": [
+            {
+              "at": 0,
+              "text": "Back in the sun."
+            },
+            {
+              "at": 0.2,
+              "text": "A bit deeper."
+            },
+            {
+              "at": 0.7,
+              "text": "Too deep: mostly leaves."
+            }
+          ],
+          "sources": [
+            {
+              "title": "Royal Horticultural Society: How to grow border irises",
+              "url": "https://www.rhs.org.uk/plants/iris/border/growing-guide"
+            },
+            {
+              "title": "University of Wisconsin: Dividing Bearded Iris",
+              "url": "https://hort.extension.wisc.edu/articles/dividing-bearded-iris/"
+            },
+            {
+              "title": "University of Wisconsin: Why iris and peonies fail to bloom",
+              "url": "https://hort.extension.wisc.edu/why-iris-peonies-fail-to-bloom/"
+            }
+          ],
+          "speech": "This is the one thing to remember about irises: the back wants the sun. Drag the rhizome down into the soil and look at the plant above it. You see it in the second May after planting.\n\nWith its back free it flowers. Too deep, and you get mostly leaves. It can rot down there, too. Mulch on top does the same harm, so keep it off.\n\nIs your own iris all leaves? Look at its back first. In sandy soil it may sit just below the surface."
+        },
+        {
+          "id": "stories",
+          "kind": "stories",
+          "title": "Three old stories",
+          "list": [
+            {
+              "name": "The flower on the roof",
+              "image": null,
+              "alt": "Old picture of irises",
+              "twist": "It helps to hold the roof.",
+              "text": "In Japan and in Normandy, irises grew on top of straw roofs. Their roots hold the top together."
+            },
+            {
+              "name": "The iris festival",
+              "image": null,
+              "alt": "Old picture of a Japanese roof edge with long leaves, for the festival in May",
+              "twist": "The plant isn't an iris.",
+              "text": "For a festival in May, people in Japan hung long leaves from the roof and put them in the bath, against bad luck. Many call them iris. They are sweet flag."
+            },
+            {
+              "name": "The lily of France",
+              "image": null,
+              "alt": "Old picture of a French king in a robe with golden lilies",
+              "twist": "It looks more like an iris.",
+              "text": "King Clovis is said to have received it from heaven, around the year 500. That story turned up about 850 years later."
+            },
+            {
+              "name": "And the scent of violets?",
+              "last": true,
+              "twist": "It comes from an iris.",
+              "text": "Its dried rhizome smells of violets, but only after years in storage. You find it in expensive perfume."
+            }
+          ],
+          "sources": [
+            {
+              "title": "Edward S. Morse: Japanese Homes and Their Surroundings (1886)",
+              "url": "https://www.gutenberg.org/cache/epub/52868/pg52868-images.html"
+            },
+            {
+              "title": "Japanese Wiki Corpus: Thatch",
+              "url": "https://www.japanesewiki.com/building/Thatch.html"
+            },
+            {
+              "title": "Techno-Science: Chaumière (in French)",
+              "url": "https://www.techno-science.net/fr/definitions/chaumiere"
+            },
+            {
+              "title": "Seattle Japanese Garden: The History of Japanese Children's day",
+              "url": "https://www.seattlejapanesegarden.org/blog/2022/5/05/childrens-day"
+            },
+            {
+              "title": "Kyoto Botanical Garden: plant notes 2022 (in Japanese)",
+              "url": "https://www.pref.kyoto.jp/plant/yomoyama2022.html"
+            },
+            {
+              "title": "Heraldica: The Fleur-de-Lys",
+              "url": "https://www.heraldica.org/topics/fdl.htm"
+            },
+            {
+              "title": "The Heraldry Society: The Fleur de Lys",
+              "url": "https://www.theheraldrysociety.com/articles/the-fleur-de-lys/"
+            },
+            {
+              "title": "Agronomy (2025): Iris pallida and orris",
+              "url": "https://www.mdpi.com/2073-4395/15/7/1719"
+            },
+            {
+              "title": "University of Bristol: Irone",
+              "url": "https://www.chm.bris.ac.uk/motm/irone/origin.htm"
+            }
+          ],
+          "speech": "Tap a picture and it turns around.\n\nIn Japan and in Normandy, irises grew on top of straw roofs. Their roots hold the top of the roof together.\n\nFor a festival in May, people in Japan hung long leaves from the roof and put them in the bath, against bad luck. In English they are often called iris. But the plant is sweet flag, and it isn't even a close relative.\n\nThe lily of the French kings looks more like an iris than a lily. The story says King Clovis received it from heaven, around the year 500. But that story turned up only about 850 years later.\n\nAnd the scent of violets in expensive perfume? It can come from the dried rhizome of an iris. Fresh, it doesn't smell like that. It takes years in storage. Please don't try it at home, the plant is harmful if eaten."
+        }
+      ],
+      "instructions": [
+        "divide"
+      ],
+      "page": [
+        "# The gardener's favourite: the iris",
+        "The bearded iris grows from a rhizome, a thick stem that creeps along the ground. **Its back wants the sun.** Too deep, and you get mostly leaves.",
+        "**Divide it** every three to five years, from mid-July to the end of August. The bare old middle goes. Keep young pieces of 10 to 15 cm, each with one fan of leaves and its own roots. Cut the leaves to about 15 cm and the roots by no more than a third. Set each piece on a small hill in a shallow hole, soil on the roots, back free. Water it, no mulch on top. The first May brings few flowers or none, the second is the good one.",
+        "**Careful:** iris is harmful if eaten, for people and for pets, and its sap can irritate skin. Wear gloves. Don't pick or dig up wild irises, some are protected by law. For the garden, Iris pallida is a good choice.",
+        "Sources: [RHS, Irises: dividing](https://www.rhs.org.uk/plants/iris/dividing), [RHS, How to grow border irises](https://www.rhs.org.uk/plants/iris/border/growing-guide), [RHS, Iris pallida](https://www.rhs.org.uk/plants/9326/iris-pallida/details), [Iowa State University](https://yardandgarden.extension.iastate.edu/how-to/transplanting-and-dividing-iris), [University of Wisconsin](https://hort.extension.wisc.edu/articles/dividing-bearded-iris/)"
+      ],
+      "quiz": [
+        {
+          "questionText": "You plant a bearded iris. How high does the rhizome sit?",
+          "options": [
+            "A hand's width below the soil",
+            "With its back in the sun",
+            "Under a thick layer of mulch"
+          ],
+          "correctIndex": 1,
+          "explanation": "Soil goes on the roots, and the back stays free."
+        },
+        {
+          "questionText": "You have lifted an old iris. Which piece do you plant again?",
+          "options": [
+            "The bare piece from the middle",
+            "A long root without any leaves",
+            "A young piece with a fan of leaves"
+          ],
+          "correctIndex": 2,
+          "explanation": "One fan, one piece, with its own roots. The old middle won't flower again."
+        },
+        {
+          "questionText": "When is a good time to divide an iris?",
+          "options": [
+            "From mid-July to the end of August",
+            "In April, just before it flowers",
+            "In November, after the first frost"
+          ],
+          "correctIndex": 0,
+          "explanation": "That is about six weeks after the flowers, or a little later."
+        },
+        {
+          "questionText": "A bee crawls into the iris. What happens first?",
+          "options": [
+            "It gets new pollen on its back",
+            "It loses the pollen it brought",
+            "The petal closes behind it"
+          ],
+          "correctIndex": 1,
+          "explanation": "A small lip wipes the old pollen off. New pollen comes after that, deeper in."
+        },
+        {
+          "questionText": "Why did people let irises grow on top of straw roofs?",
+          "options": [
+            "The flowers keep the birds away",
+            "The leaves lead the rain down",
+            "The roots hold the top together"
+          ],
+          "correctIndex": 2,
+          "explanation": "That worked in Japan and in Normandy."
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,57 @@
+[
+  {
+    "kind": "Final",
+    "questionText": "You plant a bearded iris. How high does the rhizome sit?",
+    "options": [
+      "A hand's width below the soil",
+      "With its back in the sun",
+      "Under a thick layer of mulch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Soil goes on the roots, and the back stays free."
+  },
+  {
+    "kind": "Final",
+    "questionText": "You have lifted an old iris. Which piece do you plant again?",
+    "options": [
+      "The bare piece from the middle",
+      "A long root without any leaves",
+      "A young piece with a fan of leaves"
+    ],
+    "correctIndex": 2,
+    "explanation": "One fan, one piece, with its own roots. The old middle won't flower again."
+  },
+  {
+    "kind": "Final",
+    "questionText": "When is a good time to divide an iris?",
+    "options": [
+      "From mid-July to the end of August",
+      "In April, just before it flowers",
+      "In November, after the first frost"
+    ],
+    "correctIndex": 0,
+    "explanation": "That is about six weeks after the flowers, or a little later."
+  },
+  {
+    "kind": "Final",
+    "questionText": "A bee crawls into the iris. What happens first?",
+    "options": [
+      "It gets new pollen on its back",
+      "It loses the pollen it brought",
+      "The petal closes behind it"
+    ],
+    "correctIndex": 1,
+    "explanation": "A small lip wipes the old pollen off. New pollen comes after that, deeper in."
+  },
+  {
+    "kind": "Final",
+    "questionText": "Why did people let irises grow on top of straw roofs?",
+    "options": [
+      "The flowers keep the birds away",
+      "The leaves lead the rain down",
+      "The roots hold the top together"
+    ],
+    "correctIndex": 2,
+    "explanation": "That worked in Japan and in Normandy."
+  }
+]
