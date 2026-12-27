@@ -353,7 +353,7 @@ def plant_step(M, c, f):
     floor = high(BUCKET)
     x = move(f, (P["loosen"] - 26, bx), (P["loosen"] + 6, 0.0))
     y = move(f, (P["loosen"] - 26, by), (P["loosen"] + 6, CROWN[1]))
-    z = move(f, (0, floor + 0.42), (28, floor + 0.215), (P["loosen"] - 44, floor + 0.215), (P["loosen"] - 22, floor + 0.44), (P["loosen"] + 6, base + 0.27), (P["level"] + 6, base + 0.27), (P["level"] + 36, base + 0.004))
+    z = move(f, (0, floor + 0.42), (28, floor + 0.215), (P["loosen"] - 44, floor + 0.215), (P["loosen"] - 22, floor + 0.44), (P["loosen"] + 8, base + 0.27), (P["loosen"] + 20, base + 0.35), (P["loosen"] + 32, base + 0.35), (P["loosen"] + 42, base + 0.27), (P["level"] + 6, base + 0.27), (P["level"] + 36, base + 0.004))
     grow = move(f, (P["wait"], 1), (P["end"] - 24, 1.6))
     bl = move(f, (P["wait"] + 4, 0.55), (P["wait"] + 36, 0.05), (P["end"] - 40, 0.1), (P["end"] - 12, 1))
     leaf, bloom = Bag(), Bag()
@@ -370,11 +370,12 @@ def plant_step(M, c, f):
     if busy:
         # The pot is pulled off and set aside.
         t0 = P["loosen"]
-        pp = np.array([move(f, (t0 + 20, x), (t0 + 34, POT[0])), move(f, (t0 + 20, y), (t0 + 34, POT[1])),
-                       move(f, (t0 + 8, z), (t0 + 20, base + 0.27 - 0.10), (t0 + 27, base + 0.23), (t0 + 36, high(POT) + POT_H + 0.008))])
+        # The plant is lifted, the pot goes down until it is clear of the roots, then aside.
+        pp = np.array([move(f, (t0 + 20, x), (t0 + 34, POT[0])), move(f, (t0 + 18, y), (t0 + 30, POT[1])),
+                       move(f, (t0 + 8, base + 0.27), (t0 + 20, base + 0.165), (t0 + 28, base + 0.20), (t0 + 36, high(POT) + POT_H + 0.008))])
         if f < t0 + 8:
             pp = np.array([x, y, z])
-        tilt = move(f, (t0 + 8, 0), (t0 + 18, 0.5), (t0 + 34, 0))
+        tilt = move(f, (t0 + 14, 0), (t0 + 24, 0.18), (t0 + 34, 0))
         carry(clay, c["pot"], pp, turn("y", tilt))
 
         # Bucket with water, bubbles while the pot soaks.
