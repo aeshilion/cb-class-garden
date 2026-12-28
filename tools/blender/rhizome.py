@@ -205,13 +205,14 @@ class Fan:
         cq = np.concatenate([[0], np.cumsum(np.cos((th[1:] + th[:-1]) / 2))]) / 239 * L
         w = l["w"] * spline(fine, (0, 0.86), (0.25, 1.0), (0.55, 0.96), (0.78, 0.70), (0.92, 0.30), (1, 0.01))
         at = lambda y: np.interp(u, fine, y)
-        T = l["T"] * (1 - ramp(u * L, 0.0, 0.14)) + 0.0026 * (1 - 0.65 * u)
+        h = u * L  # at the foot the leaves draw together and vanish in the sheath
+        T = l["T"] * (1 - ramp(h, 0.0, 0.14)) * spline(h, (0, 0.50), (0.018, 0.90), (0.030, 1)) + 0.0026 * (1 - 0.65 * u)
         v = np.cos(a)
-        half = at(w) / 2 * v
+        half = at(w) / 2 * v * spline(h, (0, 0.40), (0.020, 0.74), (0.050, 1))
         thk = T / 2 * np.sin(a)
         ang = at(th)
         ripple = 0.0012 * np.sin(u * 9 + l["id"]) * ramp(u, 0.2, 0.5)
-        return np.stack([l["p"] + at(cp) + np.cos(ang) * half, thk + l["sway"] * u**2 + ripple, at(cq) - np.sin(ang) * half - 0.008 - down], -1), v
+        return np.stack([l["p"] * spline(h, (0, 0.25), (0.045, 1)) + at(cp) + np.cos(ang) * half, thk + l["sway"] * u**2 + ripple, at(cq) - np.sin(ang) * half - 0.008 - down], -1), v
 
     def part(self, l, lo, hi, a, stretch, down, n):
         """lo, hi: shares per angle."""
@@ -254,7 +255,27 @@ class Fan:
                     o = np.roll(e[::-1], 1, 0)
                     part.sheet(np.stack([e, (e + o) / 2]), lin("#c9d8b4"), rest[:2])
             out.append((low, high))
+        out[0][0].join(self.sheath())
         return out
+
+    def sheath(self, n=44, m=64):
+        """The closed pale foot: the leaf bases wrapped round each other and round the young end of the stem."""
+        z = np.linspace(-0.015, 0.034, n)[:, None]
+        a = np.arange(m) / m * TAU
+        x = spline(z, (-0.015, 0.003), (-0.012, 0.0105), (-0.004, 0.0158), (0.004, 0.0156), (0.012, 0.0150), (0.022, 0.0125), (0.034, 0.005))
+        y = spline(z, (-0.015, 0.003), (-0.012, 0.0095), (-0.004, 0.0150), (0.004, 0.0142), (0.012, 0.0116), (0.022, 0.0070), (0.034, 0.002))
+        rib_ = 1 + 0.012 * np.sin(a * 17 + self.seed) + 0.010 * np.sin(a * 31 + z * 40)
+        # two old leaf bases show as low edges that run round slantwise
+        c = mix(lin("#c3a673"), lin("#e9e4c4"), ramp(z + 0.002 * np.sin(a * 2 + self.seed), -0.008, 0.009))
+        for k, (h, t) in enumerate(((0.001, 0.0045), (0.010, 0.0060))):
+            d = z - h - t * np.cos(a - 1.2 - 2.6 * k)
+            rib_ = rib_ + 0.018 * (1 - ramp(d, -0.0006, 0.0010))
+            c = mix(c, lin("#b39a6a"), 0.55 * np.exp(-((d - 0.0008) / 0.0011) ** 2))
+        c = mix(c, lin("#a9bf98"), ramp(z, 0.002, 0.030))
+        b = Part()
+        p = np.stack([x * rib_ * np.cos(a), y * rib_ * np.sin(a), z * np.ones(m)], -1)
+        b.sheet(p, c, np.stack([np.cos(a) * 0.014 * np.ones((n, 1)), z * np.ones(m), np.sin(a) * 0.014 + self.seed * np.ones((n, 1))], -1))
+        return b
 
 
 # ---------------------------------------------------------------- roots
@@ -630,9 +651,11 @@ def depth_step(M, c, f):
         feet.append(q.at + q.R @ q.foot + low)
     place(put, "stem", stem, M["stem"]); place(put, "green", green, M["green"]); place(put, "root", c["roots"].moved(np.eye(3), low), M["root"])
     for i, (fan, H, lean, side, kind, spin, (a, b), left) in enumerate(STALKS):
-        g = float(np.clip((f - a) / (b - a), 0, 1)); g = 1 - (1 - left) * g * g * (3 - 2 * g)  # what there is of it
+        x = float(np.clip((f - a) / (b - a), 0, 1)); ease = lambda t: 1 - float(np.clip(t, 0, 1)) ** 2 * (3 - 2 * float(np.clip(t, 0, 1)))
+        # what there is of the stalk, the open flower, the bud: the flower closes first, the bud goes before the stalk sinks among the leaves
+        g, bloom, bud = (1 - (1 - left) * (1 - ease(x)), 1.0, 0.0) if left else (ease((x - 0.20) / 0.80), ease(x / 0.36), ease((x - 0.22) / 0.30))
         foot = feet[fan] + A([0, 0.011, 0.02])
-        size = g**0.75
+        size = g**0.75 * bloom
         h = H * g + sink
         path_, s = curved([foot, foot + A([lean * 0.10 * g, 0, h * 0.4]), foot + A([lean * 0.55 * g, 0.004 + 0.02 * (1 - g), h * 0.75]), foot + A([lean * g, 0.004 + 0.034 * (1 - g), h])], 60)
         if g > 0.03:
@@ -641,13 +664,17 @@ def depth_step(M, c, f):
             j = int(side[0] * 59)
             up = path_[-1] - path_[-4]
             c["flowers"].set(f"h{i}", kind, path_[-1], tip(up + A([0, -0.10, 0]) * np.linalg.norm(up), spin), 0.79 * size)
+            if not left: c["flowers"].set(f"k{i}", "bud", path_[-1], tip(up + A([0, -0.10, 0]) * np.linalg.norm(up), spin), 0.42 * bud * (1 - bloom))
             b0 = path_[j]
-            d = A([side[1] * 0.062 * g, -0.012 * g, 0.055 * g])
+            d = A([side[1] * 0.062, -0.012, 0.055]) * g * (1 if left else 0.12 + 0.88 * bud)
             twig, _ = curved([b0, b0 + d * [0.45, 0.5, 0.35], b0 + d * [0.9, 1, 1.0], b0 + d * [1.05, 1.1, 1.35]], 30)
             rib(stalk, twig, np.linspace(0.0036, 0.0030, 30) * (0.35 + 0.65 * g), i + 9)
-            c["flowers"].set(f"s{i}", side[2], twig[-1], tip(unit(twig[-1] - twig[-4]) + A([0, -0.12, 0]), spin + 2), 0.73 * size)
+            c["flowers"].set(f"s{i}", side[2], twig[-1], tip(unit(twig[-1] - twig[-4]) + A([0, -0.12, 0]), spin + 2), 0.73 * (size if left or side[2] != "bud" else bud))
+            if not left and side[2] != "bud": c["flowers"].set(f"t{i}", "bud", twig[-1], tip(unit(twig[-1] - twig[-4]) + A([0, -0.12, 0]), spin + 2), 0.40 * bud * (1 - bloom))
         else:
             c["flowers"].set(f"h{i}", kind, path_[-1], np.eye(3), 0); c["flowers"].set(f"s{i}", side[2], path_[-1], np.eye(3), 0)
+            for key in (f"k{i}", f"t{i}"):
+                if key in c["flowers"].head: c["flowers"].set(key, "bud", path_[-1], np.eye(3), 0)
     place(put, "stalk", stalk, M["stalk"])
     c["scene"].look(bpy.context.scene.camera, (0.06, -3.7, 0.46), (0.0, FRONT + 0.0, 0.230), 65)
 
@@ -1080,6 +1107,9 @@ def divide_camera(c, f):
     near = k("n", (-0.46, -2.60, 0.165), (HX, FRONT, 0.0), 0.74, 560, 655)
     back = k("e", (-0.05, -4.2, 0.98), (HX, -0.60, 0.30), 2.60, 700, 580)
     q = keys(f, (108, wide), (166, bench), (284, bench), (312, one), (380, one), (404, trim), (496, trim), (526, hill), (580, hill), (603, carry), (616, carry), (654, near), (746, near), (786, back))
+    if 496 < f < 530:  # from the board to the hill: first back and down, then across, so no soil runs behind the words
+        way = ((496, 518), (496, 518), (496, 518), (500, 526), (504, 530), (504, 530), (496, 514), (502, 528), (496, 526))
+        q = A([move(f, (t0, trim[j]), (t1, hill[j])) for j, (t0, t1) in enumerate(way)])
     eye, target, w, u, v = q[:3], q[3:6], q[6], q[7], q[8]
     cam = bpy.context.scene.camera
     c["scene"].look(cam, tuple(eye), tuple(target), 36 * np.linalg.norm(eye - target) / w)
