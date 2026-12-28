@@ -7,10 +7,13 @@ root.classList.toggle('phone', Math.min(screen.width, screen.height) < 600);
 const stage = $('main'), data = JSON.parse($('#data').textContent);
 let scale = 1;
 function fit() {
+  if (!innerWidth) return;
   scale = Math.min(innerWidth / 1280, innerHeight / 720) || 1;
   stage.style.transform = `translate(${(innerWidth - 1280 * scale) / 2}px, ${(innerHeight - 720 * scale) / 2}px) scale(${scale})`;
 }
-addEventListener('resize', fit); fit();
+fit();
+// also fires when a slide loaded out of sight gets its size, where no resize comes
+new ResizeObserver(fit).observe(root);
 
 /** Runs once the slide is really on screen: the player may load it in the background. */
 function whenSeen(run) {
